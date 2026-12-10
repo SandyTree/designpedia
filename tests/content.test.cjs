@@ -4,11 +4,11 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
-const {articles, variants, createDays} = context.window.Designpedia;
-test('the illustrative quarter contains every date once, with valid values',()=>{
+const {articles, heatmapOptions, createDays, summarizeStreaks} = context.window.Designpedia;
+test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
-  assert.equal(days.length,90);assert.equal(days[0].date,'2026-01-01');assert.equal(days.at(-1).date,'2026-03-31');
-  assert.equal(new Set(days.map(d=>d.date)).size,90);
+  assert.equal(days.length,365);assert.equal(days[0].date,'2026-01-01');assert.equal(days.at(-1).date,'2026-12-31');
+  assert.equal(new Set(days.map(d=>d.date)).size,365);
   days.forEach((day,index)=>{assert.equal(day.date,new Date(Date.UTC(2026,0,index+1)).toISOString().slice(0,10));assert.ok(Number.isInteger(day.value)&&day.value>=0&&day.value<=4);});
   days[0].value=99;assert.notEqual(createDays()[0].value,99);
 });
@@ -19,6 +19,16 @@ test('article links and section identifiers resolve without duplicate entries',(
     assert.equal(new Set(article.sections.map(s=>s.id)).size,article.sections.length);
     article.related.forEach(slug=>assert.ok(articles.some(a=>a.slug===slug),slug));
     article.sources.forEach(([,url])=>assert.equal(new URL(url).protocol,'https:'));
+    assert.ok(article.glyph);
+    article.sections.forEach(section=>[...Object.values(section.paragraphRefs||{}),...Object.values(section.bulletRefs||{})].flat().forEach(number=>assert.ok(article.sources[number-1],'Unresolved citation '+number)));
   });
-  assert.equal(variants.length,6);assert.equal(new Set(variants.map(v=>v.id)).size,6);
+  assert.equal(Object.values(heatmapOptions).reduce((n,options)=>n*options.length,1),27);
+});
+test('streaks distinguish current, longest, breaks, and missing calendar dates',()=>{
+  const records=[1,1,0,1,1,1,0,1,1,1,1,0,1,1].map((value,i)=>({date:`2026-01-${String(i+1).padStart(2,'0')}`,value}));
+  let stats=summarizeStreaks(records);assert.equal(stats.current,2);assert.equal(stats.longest,4);
+  records[11].value=1;stats=summarizeStreaks(records);assert.equal(stats.current,7);assert.equal(stats.longest,7);
+  records[13].value=0;assert.equal(summarizeStreaks(records).current,0);
+  stats=summarizeStreaks([{date:'2026-01-01',value:1},{date:'2026-01-03',value:1}]);assert.equal(stats.current,1);assert.equal(stats.longest,1);
+  assert.equal(summarizeStreaks([]).current,0);
 });

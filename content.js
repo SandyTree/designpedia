@@ -2,7 +2,7 @@
 window.Designpedia = (() => {
   const articles = [
     {
-      slug: 'calendar-heatmap', title: 'Calendar heatmap', category: 'Data visualisation', kind: 'heatmap',
+      slug: 'calendar-heatmap', title: 'Calendar heatmap', category: 'Data visualisation', kind: 'heatmap', glyph:'calendar',
       description: 'See activity over time, one day at a time. Explore the difference between dots, squares, and month-by-month layouts.',
       aliases: ['habit tracker', 'contribution graph', 'activity grid', 'streak calendar'],
       definition: 'A calendar heatmap turns a history of daily activity into a grid. Each mark represents a date; its intensity shows how much happened that day.',
@@ -18,14 +18,14 @@ window.Designpedia = (() => {
         ] },
         { id: 'accessibility', title: 'Accessibility', bullets: ['Offer exact dates and values in an accessible data view. Colour should not be the only way to retrieve the information.', 'If cells are interactive, give them accessible names, visible focus, and keyboard navigation. Do not depend on hover alone.', 'Preserve legibility on small screens. A shorter period, scrollable overview, or separate month blocks can be clearer than tiny marks.'] }
       ],
-      related: ['tabs', 'progressive-disclosure'],
+      related: ['streaks', 'tabs', 'progressive-disclosure'],
       sources: [
         ['GitHub Docs: viewing contributions on your profile', 'https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/viewing-contributions-on-your-profile'],
         ['W3C: understanding use of colour', 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']
       ]
     },
     {
-      slug: 'tabs', title: 'Tabs', category: 'Navigation', kind: 'tabs',
+      slug: 'tabs', title: 'Tabs', category: 'Navigation', kind: 'tabs', glyph:'panel',
       description: 'Switch between related views without leaving the page. Compare automatic and manual keyboard activation.',
       aliases: ['tabbed interface', 'tab panels', 'view switcher'],
       definition: 'Tabs organise related content into labelled panels, with one panel visible at a time. The labels stay available so people can switch views in place.',
@@ -43,7 +43,7 @@ window.Designpedia = (() => {
       sources: [['W3C ARIA Authoring Practices: tabs pattern', 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/']]
     },
     {
-      slug: 'progressive-disclosure', title: 'Progressive disclosure', category: 'Content & interaction', kind: 'disclosure',
+      slug: 'progressive-disclosure', title: 'Progressive disclosure', category: 'Content & interaction', kind: 'disclosure', glyph:'disclosure',
       description: 'Keep the essentials visible and reveal detail when it becomes useful. Try independent and exclusive accordions.',
       aliases: ['accordion', 'expandable content', 'details', 'disclosure'],
       definition: 'Progressive disclosure reveals additional information or controls when someone needs them, keeping the initial view focused on the essentials.',
@@ -61,16 +61,47 @@ window.Designpedia = (() => {
       sources: [['W3C ARIA Authoring Practices: accordion pattern', 'https://www.w3.org/WAI/ARIA/apg/patterns/accordion/'], ['MDN: the details element', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details']]
     }
   ];
-  const variants = [
-    { id: 'squares', label: 'Squares', description: 'The classic contribution grid. Equal-size squares use colour intensity to encode the number of sessions.' },
-    { id: 'dots', label: 'Dots', description: 'Equal-size circular marks leave more breathing room. Colour intensity still carries the value.' },
-    { id: 'rounded', label: 'Rounded', description: 'Rounded squares soften the grid while preserving most of the filled area of each cell.' },
-    { id: 'completion', label: 'Completion', description: 'A two-state calendar: any activity counts as completed. It deliberately hides differences in intensity.' },
-    { id: 'size', label: 'Dot size', description: 'A related calendar dot plot: larger dots mean more sessions. Quantity is encoded by size rather than colour intensity.' },
-    { id: 'months', label: 'Month blocks', description: 'Separate month calendars emphasise familiar date positions and month boundaries.' }
-  ];
-  function createDays() {
-    return Array.from({ length: 90 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), value: ((i * 17 + Math.floor(i / 6) * 11) % 13 < 4 ? 0 : 1 + i * 7 % 4) }));
+  articles.push({
+    slug:'streaks', title:'Streaks', category:'Feedback & motivation', kind:'streaks', glyph:'streak',
+    description:'Make consecutive activity visible. Try breaking and rebuilding a run, and compare the current streak with the longest.',
+    aliases:['habit streak','daily streak','consecutive days','gamification'],
+    definition:'A streak counts consecutive periods in which someone meets a defined goal. It summarises continuity; a calendar heatmap shows the broader history.',
+    sections:[
+      {id:'overview',title:'At a glance',paragraphs:['A daily streak asks whether the goal was met on each consecutive date. Completing more sessions on one day does not add extra days to the streak.','Duolingo is a familiar example: its streak counts consecutive days with a completed lesson. Its streak-freeze feature can protect a run after a missed day, so the displayed streak follows a product rule rather than simply counting uninterrupted activity.']},
+      {id:'when-to-use',title:'When it helps',bullets:['Giving feedback when regular participation is relevant to a person’s goal.','Summarising a run alongside a calendar or an activity history.','Recognising consistency without making someone inspect every day.'],note:'Continuity is only one measure. A missed day does not erase earlier work, and a long streak does not establish quality or progress.'},
+      {id:'decisions',title:'Design decisions',items:[['Define what qualifies','State the action, threshold, period, and time zone. Daily, weekly, and scheduled-day streaks follow different rules.'],['Distinguish current from longest','The current streak ends at the reference period. The longest streak is the largest qualifying run in the recorded history. Neither is the total number of active days.'],['Explain exceptions','If rest days, grace periods, repairs, or freezes protect a streak, explain how they affect the count. The examples here use a strict daily rule with no exceptions.'],['Keep the framing supportive','Use streaks as feedback toward a meaningful goal. Avoid treating a break as loss of all progress or pressuring someone to participate when rest is appropriate.']]},
+      {id:'accessibility',title:'Accessibility',bullets:['Label counts with their units and reference date, rather than using an unexplained flame icon alone.','Show active and inactive days with text or shape cues in addition to colour.','Keep state changes available to screen readers and every action operable with a keyboard.']}
+    ],
+    related:['calendar-heatmap','progressive-disclosure'],
+    sources:[['Duolingo: improving the streak','https://blog.duolingo.com/improving-the-streak/'],['Duolingo: protecting streaks during site issues','https://blog.duolingo.com/protecting-streaks-from-site-issues/'],['W3C: understanding use of colour','https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']]
+  });
+  /* Numbered references are attached to the particular claims they support. */
+  const refs = {
+    'calendar-heatmap':{overview:{paragraphRefs:{1:[1]}},accessibility:{bulletRefs:{0:[2]}}},
+    tabs:{overview:{paragraphRefs:{1:[1]}},accessibility:{bulletRefs:{0:[1],1:[1]}}},
+    'progressive-disclosure':{accessibility:{bulletRefs:{0:[1,2]}}},
+    streaks:{overview:{paragraphRefs:{1:[1,2]}},accessibility:{bulletRefs:{1:[3]}}}
+  };
+  articles.forEach(article=>article.sections.forEach(section=>Object.assign(section,refs[article.slug]?.[section.id]||{})));
+  function summarizeStreaks(records) {
+    let current=0,longest=0,previous=null,run=[];
+    const runs=[];
+    for(const record of records) {
+      const consecutive=previous && new Date(record.date+'T00:00:00Z')-new Date(previous+'T00:00:00Z')===86400000;
+      if(!consecutive || record.value===0){if(run.length)runs.push(run);run=[];current=0;}
+      if(record.value>0){run.push(record.date);current++;longest=Math.max(longest,current);}
+      previous=record.date;
+    }
+    if(run.length)runs.push(run);
+    return {current,longest,runs};
   }
-  return { articles, variants, createDays };
+  const heatmapOptions = {
+    shape: [['dots','Dots'],['squares','Squares'],['rounded','Rounded squares']],
+    encoding: [['completion','Completion'],['heatmap','Heatmap'],['size','Sizes']],
+    layout: [['months','Month blocks'],['year','Annual block'],['period','Period block']]
+  };
+  function createDays() {
+    return Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), value: ((i * 17 + Math.floor(i / 6) * 11) % 13 < 4 ? 0 : 1 + i * 7 % 4) }));
+  }
+  return { articles, heatmapOptions, createDays, summarizeStreaks };
 })();

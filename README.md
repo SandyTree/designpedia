@@ -1,6 +1,6 @@
 # Designpedia
 
-A small interactive design encyclopedia. The first edition documents calendar heatmaps (six variations), tabs, and progressive disclosure, with working demonstrations and original explanations.
+A small interactive design encyclopedia. The current edition documents calendar heatmaps, streaks, tabs, and progressive disclosure, with working demonstrations, representative Hugeicons, original explanations, and numbered citation pills.
 
 ## Run locally
 
@@ -20,8 +20,11 @@ This repository is a buildless static website. In **Settings → Pages**, select
 
 ## Where things live
 
-- `content.js`: article text, sources, related links, demo variation definitions, and a deterministic illustrative dataset.
-- `app.js`: navigation, search, browser-local bookmarks, and the three interactive demos.
+- `content.js`: articles, numbered references, pattern glyphs, independent calendar options, a deterministic illustrative year, and shared streak calculations.
+- `app.js`: navigation, search, browser-local bookmarks, article rendering, tabs and disclosure demos.
+- `calendar.js` and `calendar.css`: a compact calendar playground with independent shape (dots/squares/rounded), encoding (completion/intensity/size), and layout (month/annual/quarter) controls. Additional settings change the quarter, palette, week start, and cell size. Streak highlighting is an independent overlay.
+- `streaks.js` and `patterns.css`: the streak demonstration, pattern glyphs, and numbered citation pills.
+- `icons.js`: the selected, locally bundled Hugeicons. Regenerate with `npm run icons` after changing `scripts/generate-icons.cjs`.
 - `styles.css`: responsive layouts, tokens, and demo styles.
 - `scripts/serve.mjs`: dependency-free local preview server, bound to loopback only.
 - `tests/content.test.cjs`: meaningful dataset and article-link integrity checks.
@@ -44,6 +47,6 @@ Add an entry to the `articles` array in `content.js`, with a unique slug, catego
 
 Article references are linked in the interface. Explanations and illustrative demos were prepared for Designpedia; there are no imported third-party screenshots or personal records. The private design references consulted during development are not included in this repository.
 
-The interface uses a small subset of Lucide icons, distributed under the ISC license; see `THIRD_PARTY_NOTICES.md`.
+The interface uses a small subset of Hugeicons free Stroke Rounded icons, distributed under the MIT license; see `THIRD_PARTY_NOTICES.md`.
 
 No general open-source or content license is assigned yet. The repository owner can choose separate licenses for code and editorial content later.

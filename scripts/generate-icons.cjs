@@ -1,0 +1,23 @@
+/* Keep only the actual Hugeicons SVGs used by this buildless site. */
+const fs = require('node:fs');
+const path = require('node:path');
+const icons = require('@hugeicons/core-free-icons');
+const root = path.resolve(__dirname, '..');
+const selected = {
+  search: 'Search01Icon', library: 'LibraryIcon', bookmark: 'Bookmark02Icon',
+  grid: 'GridViewIcon', layers: 'Layers01Icon', 'mouse-pointer-2': 'Cursor01Icon',
+  'chevron-right': 'ArrowRight01Icon', 'chevron-down': 'ArrowDown01Icon',
+  x: 'Cancel01Icon', plus: 'Add01Icon', check: 'Tick01Icon', book: 'Book01Icon', panel: 'Layout01Icon',
+  calendar: 'Calendar03Icon', streak: 'Fire02Icon', disclosure: 'MenuCollapseIcon'
+};
+const attrName = name => name.replace(/[A-Z]/g, letter => '-'+letter.toLowerCase());
+const escape = value => String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const output = Object.fromEntries(Object.entries(selected).map(([name, exported]) => {
+  if (!icons[exported]) throw new Error('Missing Hugeicon: '+exported);
+  const svg = icons[exported].map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).filter(([key])=>key!=='key').map(([key,value])=>`${attrName(key)}="${escape(value)}"`).join(' ')}></${tag}>`).join('');
+  return [name,svg];
+}));
+fs.writeFileSync(path.join(root,'icons.js'), '// Hugeicons free Stroke Rounded, MIT. See THIRD_PARTY_NOTICES.md.\nwindow.DesignpediaIcons = '+JSON.stringify(output,null,2)+';\n');
+const license=fs.readFileSync(path.join(root,'node_modules/@hugeicons/core-free-icons/LICENSE.md'),'utf8');
+fs.writeFileSync(path.join(root,'THIRD_PARTY_NOTICES.md'),'# Hugeicons free Stroke Rounded\n\nSource: https://hugeicons.com · package @hugeicons/core-free-icons, version '+require('@hugeicons/core-free-icons/package.json').version+'\n\n'+license);
+console.log('Generated '+Object.keys(output).length+' local Hugeicons.');
