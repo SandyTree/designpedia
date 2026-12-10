@@ -42,7 +42,7 @@ window.DesignpediaTimeline = (() => {
     }
     function selectStage(id,focus=false){
       selected=id;
-      root.querySelectorAll('[data-stage]').forEach(button=>{const active=button.dataset.stage===id;button.setAttribute('aria-pressed',String(active));button.tabIndex=active?0:-1;if(active&&focus)button.focus();});
+      root.querySelectorAll('[data-stage]').forEach(button=>{const active=button.dataset.stage===id;button.setAttribute('aria-pressed',String(active));button.tabIndex=active?0:-1;if(active&&focus){button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',inline:'start'});}});
       updateSelection();
     }
     function updateSelection(){

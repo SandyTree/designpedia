@@ -175,7 +175,7 @@ try {
   assert.equal(await page.locator('.timeline-scroll-hint').isVisible(),true);
   await page.locator('[data-stage="reflection"]').focus();
   assert.ok(await page.locator('.timeline-scroll').evaluate(el=>el.scrollLeft)>0,'Keyboard focus reveals the last phase on a phone');
-  await page.locator('[data-stage="foundations"]').focus();
+  await page.keyboard.press('Home');
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:root+'test-results/timeline-phone.png',fullPage:true});
   await page.setViewportSize({width:320,height:740});
