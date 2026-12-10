@@ -12,6 +12,8 @@ npm start
 
 Open http://127.0.0.1:4173. No dependency installation or build step is required. To check content integrity and JavaScript syntax, run `npm test`.
 
+For the browser interaction suite, run `npm ci`, then `npm run test:browser`. The suite uses an installed Google Chrome browser and checks desktop and phone layouts. Set `DESIGNPEDIA_TEST_URL` to test a deployed copy instead of the local files. Screenshots are written to the ignored `test-results/` directory.
+
 ## Publish with GitHub Pages
 
 This repository is a buildless static website. In **Settings → Pages**, select **Deploy from a branch**, then **main / (root)**. All asset paths are relative and article routes use URL hashes, so project subpaths work without rewrite rules. The `.nojekyll` file prevents an unnecessary Jekyll build.

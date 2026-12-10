@@ -5,6 +5,7 @@
   "description": "An interactive design encyclopedia, built for GitHub Pages.",
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "test:browser": "node tests/browser.mjs",
     "test": "node --test tests/content.test.cjs && node --check app.js && node --check content.js"
   },
   "devDependencies": {
