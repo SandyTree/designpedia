@@ -114,7 +114,9 @@ try {
     if(scale==='equal')assert.ok(Math.abs(first.width-second.width)<1,'Equal stages have equal widths');
     else assert.ok(Math.abs(first.width/second.width-2.5)<.02,'Duration widths follow the actual 10:4 ratio');
     assert.equal(await page.locator('.timeline-subsegments:visible').count(),annotations==='brackets'?3:0);
-    assert.equal(await page.locator('.timeline-part-copy:visible').count(),annotations==='minimal'?0:9);
+    assert.equal(await page.locator('.timeline-part-copy:visible').count(),annotations==='labels'?9:0);
+    assert.equal(await page.locator('.timeline-bracket-label:visible').count(),annotations==='brackets'?9:0);
+    if(annotations==='minimal'){assert.equal(await page.locator('.timeline-chart .icon:visible').count(),0);assert.equal(await page.locator('.timeline-hours:visible').count(),0);}
     await noOverflow('Desktop timeline '+[form,scale,annotations].join('/'));
   }
   assert.equal(await page.getByLabel('Completion states',{exact:true}).count(),0);

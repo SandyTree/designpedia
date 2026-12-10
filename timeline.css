@@ -34,3 +34,11 @@
 @media(max-width:1200px){.timeline-controls{grid-template-columns:1fr}}
 
 .timeline-controls{grid-template-columns:1.2fr 1fr 1fr}@media(max-width:1200px){.timeline-controls{grid-template-columns:1fr}}
+
+/* Keep each annotation mode visually distinct. */
+.timeline-demo[data-annotations='minimal'] .timeline-chart .icon,
+.timeline-demo[data-annotations='minimal'] .timeline-hours{display:none}
+.timeline-demo[data-annotations='brackets'] .timeline-part-copy{display:none}
+.timeline-demo[data-annotations='brackets'] .timeline-part{height:44px}
+.timeline-demo[data-form='track'][data-annotations='brackets'] .timeline-part{height:32px}
+.timeline-bracket-label{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center;font-size:11px;line-height:1.4;color:var(--muted)}
