@@ -14,3 +14,23 @@
 @media(max-width:680px){.timeline-demo .demo-header{padding:14px 16px}.timeline-demo .demo-badge{display:none}.timeline-demo .demo-body{padding:16px}.timeline-controls .heatmap-field{display:block}.timeline-controls .heatmap-field legend{float:none;width:auto;padding:0;margin:0 0 6px}.timeline-controls .heatmap-segments{width:100%}.timeline-controls .heatmap-segments button{font-size:11px;padding:9px 5px}.timeline-figure figcaption{align-items:flex-start;flex-wrap:wrap;gap:5px}.timeline-completion-key{width:100%;margin:4px 0 0}#timeline-selection-text>span{display:block;margin:5px 0 0}.timeline-data th,.timeline-data td{padding:9px 4px;font-size:11px;overflow-wrap:anywhere}.timeline-data .data-table{table-layout:fixed}.timeline-demo .demo-bottom{padding:10px 16px}}
 
 .timeline-demo[data-requirements='false'] .timeline-part[data-required='false'] .timeline-part-fill{background-image:none}
+/* Activity names sit on the exact clickable, proportional bar portions. */
+.timeline-controls{grid-template-columns:1.2fr 1fr}
+.timeline-chart{min-width:1000px}
+.timeline-part{height:72px;display:flex;flex-direction:column;justify-content:center;padding:14px 4px 9px}
+.timeline-part-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;max-width:100%;font-size:11px;line-height:1.4;text-align:center}
+.timeline-part-name{font-weight:550;overflow-wrap:normal}
+.timeline-part-copy .timeline-part-hours{opacity:.85}
+.timeline-part-check{position:absolute;top:5px;left:5px;pointer-events:none}
+.timeline-part-check .icon{width:11px;height:11px}
+.timeline-demo[data-annotations='minimal'] .timeline-stage-title{display:inline}
+.timeline-demo[data-annotations='minimal'] .timeline-part-copy{display:none}
+.timeline-demo[data-annotations='minimal'] .timeline-part{height:44px}
+.timeline-demo[data-annotations='labels'] .timeline-subsegments,.timeline-demo[data-annotations='minimal'] .timeline-subsegments{display:none}
+.timeline-demo[data-form='track'] .timeline-part{height:86px;padding:32px 4px 0;color:var(--text);justify-content:flex-start}
+.timeline-demo[data-form='track'] .timeline-part-fill{top:13px;bottom:auto;height:6px}
+.timeline-demo[data-form='track'] .timeline-part-check{top:11px;left:2px;margin:0;color:#fff}
+.timeline-demo[data-form='track'][data-annotations='minimal'] .timeline-part{height:32px}
+@media(max-width:1200px){.timeline-controls{grid-template-columns:1fr}}
+
+.timeline-controls{grid-template-columns:1.2fr 1fr 1fr}@media(max-width:1200px){.timeline-controls{grid-template-columns:1fr}}

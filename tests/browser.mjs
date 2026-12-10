@@ -104,19 +104,23 @@ try {
   assert.equal(await page.locator('#streak-longest').textContent(),'7 days');
   await route('patterns/segmented-timelines');
   const chooseTimeline=(setting,option)=>page.locator(`[data-timeline-setting="${setting}"][data-option="${option}"]`).click();
-  for(const form of ['continuous','blocks','track']) for(const scale of ['duration','equal']) for(const annotations of ['minimal','labels','brackets']) {
-    await chooseTimeline('form',form);await chooseTimeline('scale',scale);await chooseTimeline('annotations',annotations);
+  for(const form of ['continuous','blocks','track']) for(const annotations of ['minimal','labels','brackets']) for(const completion of ['activities','phases']) {
+    const scale='duration';
+    await chooseTimeline('form',form);await chooseTimeline('annotations',annotations);await chooseTimeline('completion',completion);
     assert.equal(await page.locator('[data-stage]').count(),3);
     for(const [key,value] of Object.entries({form,scale,annotations}))assert.equal(await page.locator('.timeline-demo').getAttribute('data-'+key),value);
     const first=await page.locator('[data-stage-id="foundations"]').boundingBox();
     const second=await page.locator('[data-stage-id="practice"]').boundingBox();
     if(scale==='equal')assert.ok(Math.abs(first.width-second.width)<1,'Equal stages have equal widths');
     else assert.ok(Math.abs(first.width/second.width-2.5)<.02,'Duration widths follow the actual 10:4 ratio');
-    assert.equal(await page.locator('.timeline-subsegments:visible').count(),annotations==='minimal'?0:3);
+    assert.equal(await page.locator('.timeline-subsegments:visible').count(),annotations==='brackets'?3:0);
+    assert.equal(await page.locator('.timeline-part-copy:visible').count(),annotations==='minimal'?0:9);
     await noOverflow('Desktop timeline '+[form,scale,annotations].join('/'));
   }
-  await page.getByLabel('Completion states',{exact:true}).check();
-  await chooseTimeline('form','blocks');await chooseTimeline('annotations','brackets');
+  assert.equal(await page.getByLabel('Completion states',{exact:true}).count(),0);
+  assert.equal(await page.getByLabel('Subdivision marks',{exact:true}).count(),0);
+  assert.equal(await page.locator('[data-timeline-setting="scale"]').count(),0);
+  await chooseTimeline('form','blocks');await chooseTimeline('annotations','labels');await chooseTimeline('completion','activities');
   assert.equal(await page.locator('[data-part]').count(),9);
   assert.ok((await page.locator('#timeline-scale-note').textContent()).includes('0 of 17 hours complete'));
   await page.locator('[data-part-label="foundations/introduction"]').click();
@@ -127,6 +131,27 @@ try {
   await page.locator('[data-part="foundations/core-concepts"]').click();
   assert.ok((await page.locator('[data-stage="foundations"]').textContent()).includes('6/10 h'));
   assert.ok((await page.locator('#timeline-scale-note').textContent()).includes('Mandatory: 6 of 12 hours complete'));
+  assert.equal(await page.locator('[data-part="foundations/introduction"] .timeline-part-name').textContent(),'Introduction');
+  assert.equal(await page.locator('.timeline-part-label').count(),0,'No duplicate activity labels below the bars');
+  await chooseTimeline('completion','phases');
+  assert.equal(await page.locator('[data-stage="foundations"]').getAttribute('aria-pressed'),'mixed');
+  await page.locator('[data-stage="foundations"]').click();
+  assert.equal(await page.locator('[data-stage-id="foundations"] [data-part][data-complete="true"]').count(),4);
+  assert.ok((await page.locator('[data-stage="foundations"]').textContent()).includes('10/10 h'));
+  await page.locator('[data-part="foundations/core-concepts"]').click();
+  assert.equal(await page.locator('[data-stage-id="foundations"] [data-part][data-complete="true"]').count(),0);
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('[data-part]:focus').getAttribute('data-part'),'practice/workshop');
+  assert.ok((await page.locator('#timeline-scale-note').textContent()).includes('0 of 17 hours complete'));
+  await page.locator('[data-stage="practice"]').click();
+  assert.equal(await page.locator('[data-stage-id="practice"] [data-part][data-complete="true"]').count(),2);
+  await chooseTimeline('completion','activities');
+  await page.locator('[data-part="practice/review"]').click();
+  assert.equal(await page.locator('[data-part="practice/workshop"]').getAttribute('data-complete'),'true');
+  assert.ok((await page.locator('[data-stage="practice"]').textContent()).includes('3/4 h'));
+  await page.getByRole('button',{name:'Reset example',exact:true}).click();
+  await page.locator('[data-part-label="foundations/introduction"]').click();
+  await page.locator('[data-part-label="foundations/core-concepts"]').click();
   const fill=await page.locator('[data-part="foundations/introduction"] .timeline-part-fill').evaluate(el=>getComputedStyle(el).backgroundColor);
   const empty=await page.locator('[data-part="foundations/discussion"] .timeline-part-fill').evaluate(el=>getComputedStyle(el).backgroundColor);
   assert.notEqual(fill,empty,'Only completed portions are coloured');
@@ -156,11 +181,8 @@ try {
   await page.getByLabel('Requirement markers',{exact:true}).check();
   await chooseTimeline('form','track');
   assert.equal(await page.locator('[data-part="foundations/core-concepts"]').getAttribute('data-complete'),'true');
-  await page.getByLabel('Completion states',{exact:true}).uncheck();
   await page.locator('[data-part="reflection/observe"]').click();
-  assert.equal(await page.locator('[data-part="reflection/observe"]').getAttribute('data-complete'),'false','Inspecting with completion hidden does not edit progress');
-  await page.getByLabel('Subdivision marks',{exact:true}).uncheck();
-  assert.equal(await page.locator('.timeline-bar').first().evaluate(el=>getComputedStyle(el).columnGap),'0px');
+  assert.equal(await page.locator('[data-part="reflection/observe"]').getAttribute('data-complete'),'true');
   await page.getByRole('button',{name:'Reset example',exact:true}).click();
   await page.locator('[data-part-label="foundations/introduction"]').click();
   await page.locator('[data-part-label="foundations/core-concepts"]').click();
@@ -201,9 +223,9 @@ try {
   await page.getByRole('checkbox',{name:/Highlight streaks/}).check();
   await page.screenshot({path:root+'test-results/heatmap-phone.png',fullPage:true});
   await route('patterns/segmented-timelines');
-  for(const form of ['continuous','blocks','track']) for(const scale of ['duration','equal']) for(const annotations of ['minimal','labels','brackets']) {
-    await chooseTimeline('form',form);await chooseTimeline('scale',scale);await chooseTimeline('annotations',annotations);
-    await noOverflow('Phone timeline '+[form,scale,annotations].join('/'));
+  for(const form of ['continuous','blocks','track']) for(const annotations of ['minimal','labels','brackets']) for(const completion of ['activities','phases']) {
+    await chooseTimeline('form',form);await chooseTimeline('annotations',annotations);await chooseTimeline('completion',completion);
+    await noOverflow('Phone timeline '+[form,annotations].join('/'));
   }
   await page.getByRole('button',{name:'Reset example',exact:true}).click();
   assert.equal(await page.locator('.timeline-scroll-hint').isVisible(),true);
