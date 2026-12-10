@@ -90,10 +90,18 @@ window.Designpedia = (() => {
     sources:[['Google Charts: stacked bar charts','https://developers.google.com/chart/interactive/docs/gallery/barchart'],['W3C WAI: text alternatives for complex charts','https://www.w3.org/WAI/tutorials/images/complex/'],['W3C: understanding use of colour','https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']]
   });
   const timelineStages = [
-    {id:'foundations',label:'Foundations',hours:10,glyph:'book',description:'Build a shared foundation before moving into practical work.',parts:[{label:'Introduction',hours:3},{label:'Core concepts',hours:3},{label:'Discussion',hours:2},{label:'Preparation',hours:2}]},
-    {id:'practice',label:'Guided practice',hours:4,glyph:'activity',description:'Apply the concepts with guidance, then review the exercise.',parts:[{label:'Workshop',hours:3},{label:'Review',hours:1}]},
-    {id:'reflection',label:'Reflection',hours:3,glyph:'reflection',description:'Connect the experience to individual observations and next steps.',parts:[{label:'Observe',hours:1},{label:'Discuss',hours:1},{label:'Next steps',hours:1}]}
+    {id:'foundations',label:'Foundations',hours:10,glyph:'book',description:'Build a shared foundation before moving into practical work.',parts:[{id:'introduction',label:'Introduction',hours:3,required:true},{id:'core-concepts',label:'Core concepts',hours:3,required:true},{id:'discussion',label:'Discussion',hours:2,required:false},{id:'preparation',label:'Preparation',hours:2,required:true}]},
+    {id:'practice',label:'Guided practice',hours:4,glyph:'activity',description:'Apply the concepts with guidance, then review the exercise.',parts:[{id:'workshop',label:'Workshop',hours:3,required:true},{id:'review',label:'Review',hours:1,required:false}]},
+    {id:'reflection',label:'Reflection',hours:3,glyph:'reflection',description:'Connect the experience to individual observations and next steps.',parts:[{id:'observe',label:'Observe',hours:1,required:false},{id:'discuss',label:'Discuss',hours:1,required:true},{id:'next-steps',label:'Next steps',hours:1,required:false}]}
   ];
+  articles.find(article=>article.slug==='segmented-timelines').sections.find(section=>section.id==='decisions').items.push(['Separate requirements from completion','Mandatory and optional are properties of an activity; complete and incomplete are its current state. In this example, a red asterisk identifies mandatory activities and hatching identifies optional ones. Each subactivity fills independently, and mandatory hours are counted separately from total hours. Always explain the chosen markers in a legend.']);
+  function timelineProgress(completed) {
+    const phases=timelineStages.map(stage=>{
+      const parts=stage.parts.map(part=>({...part,key:stage.id+'/'+part.id,complete:completed.has(stage.id+'/'+part.id)}));
+      return {id:stage.id,total:stage.hours,completed:parts.reduce((n,p)=>n+(p.complete?p.hours:0),0),mandatoryTotal:parts.reduce((n,p)=>n+(p.required?p.hours:0),0),mandatoryCompleted:parts.reduce((n,p)=>n+(p.required&&p.complete?p.hours:0),0)};
+    });
+    return {phases,total:phases.reduce((n,p)=>n+p.total,0),completed:phases.reduce((n,p)=>n+p.completed,0),mandatoryTotal:phases.reduce((n,p)=>n+p.mandatoryTotal,0),mandatoryCompleted:phases.reduce((n,p)=>n+p.mandatoryCompleted,0)};
+  }
   /* Numbered references are attached to the particular claims they support. */
   const refs = {
     'calendar-heatmap':{overview:{paragraphRefs:{1:[1]}},accessibility:{bulletRefs:{0:[2]}}},
@@ -123,5 +131,5 @@ window.Designpedia = (() => {
   function createDays() {
     return Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), value: ((i * 17 + Math.floor(i / 6) * 11) % 13 < 4 ? 0 : 1 + i * 7 % 4) }));
   }
-  return { articles, heatmapOptions, createDays, summarizeStreaks, timelineStages };
+  return { articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress };
 })();

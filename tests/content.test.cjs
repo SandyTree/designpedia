@@ -4,13 +4,26 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
-const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages} = context.window.Designpedia;
+const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
   assert.equal(days.length,365);assert.equal(days[0].date,'2026-01-01');assert.equal(days.at(-1).date,'2026-12-31');
   assert.equal(new Set(days.map(d=>d.date)).size,365);
   days.forEach((day,index)=>{assert.equal(day.date,new Date(Date.UTC(2026,0,index+1)).toISOString().slice(0,10));assert.ok(Number.isInteger(day.value)&&day.value>=0&&day.value<=4);});
   days[0].value=99;assert.notEqual(createDays()[0].value,99);
+});
+test('individual timeline activities accumulate independently with separate mandatory totals',()=>{
+  const done=new Set();let progress=timelineProgress(done);
+  assert.equal(progress.completed,0);assert.equal(progress.mandatoryTotal,12);
+  done.add('foundations/introduction');progress=timelineProgress(done);
+  assert.equal(progress.completed,3);assert.equal(progress.phases[0].completed,3);
+  done.add('foundations/core-concepts');progress=timelineProgress(done);
+  assert.equal(progress.phases[0].completed,6);assert.equal(progress.mandatoryCompleted,6);
+  done.add('foundations/discussion');progress=timelineProgress(done);
+  assert.equal(progress.completed,8);assert.equal(progress.mandatoryCompleted,6);
+  done.delete('foundations/introduction');progress=timelineProgress(done);
+  assert.equal(progress.phases[0].completed,5);assert.equal(progress.mandatoryCompleted,3);
+  timelineStages.forEach(stage=>stage.parts.forEach(part=>{assert.equal(typeof part.required,'boolean');assert.ok(part.id);}));
 });
 test('article links and section identifiers resolve without duplicate entries',()=>{
   assert.equal(new Set(articles.map(a=>a.slug)).size,articles.length);

@@ -9,7 +9,7 @@ const selected = {
   'chevron-right': 'ArrowRight01Icon', 'chevron-down': 'ArrowDown01Icon',
   x: 'Cancel01Icon', plus: 'Add01Icon', check: 'Tick01Icon', book: 'Book01Icon', panel: 'Layout01Icon',
   calendar: 'Calendar03Icon', streak: 'Fire02Icon', disclosure: 'MenuCollapseIcon',
-  timeline:'TimelineIcon', activity:'Activity01Icon', reflection:'Layers02Icon'
+  timeline:'TimelineIcon', activity:'Activity01Icon', reflection:'Layers02Icon', asterisk:'Asterisk02Icon'
 };
 const attrName = name => name.replace(/[A-Z]/g, letter => '-'+letter.toLowerCase());
 const escape = value => String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
