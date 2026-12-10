@@ -1,0 +1,47 @@
+# Designpedia
+
+A small interactive design encyclopedia. The first edition documents calendar heatmaps (six variations), tabs, and progressive disclosure, with working demonstrations and original explanations.
+
+## Run locally
+
+Install Node.js 22 or newer, then run:
+
+```sh
+npm start
+```
+
+Open http://127.0.0.1:4173. No dependency installation or build step is required. To check content integrity and JavaScript syntax, run `npm test`.
+
+## Publish with GitHub Pages
+
+This repository is a buildless static website. In **Settings → Pages**, select **Deploy from a branch**, then **main / (root)**. All asset paths are relative and article routes use URL hashes, so project subpaths work without rewrite rules. The `.nojekyll` file prevents an unnecessary Jekyll build.
+
+## Where things live
+
+- `content.js`: article text, sources, related links, demo variation definitions, and a deterministic illustrative dataset.
+- `app.js`: navigation, search, browser-local bookmarks, and the three interactive demos.
+- `styles.css`: responsive layouts, tokens, and demo styles.
+- `scripts/serve.mjs`: dependency-free local preview server, bound to loopback only.
+- `tests/content.test.cjs`: meaningful dataset and article-link integrity checks.
+
+## Adding an article
+
+Add an entry to the `articles` array in `content.js`, with a unique slug, category, description, definition, sections, related slugs, and source links. Add a demo renderer in `app.js` if it needs an interactive example. Validate related links with `npm test`.
+
+## Behaviour and scope
+
+- No accounts, analytics, database, or server-side code.
+- Saved patterns use `localStorage` in the visitor’s browser. Calendar changes are in memory only and reset on refresh.
+- Search covers the current collection, including aliases such as “habit tracker”.
+- Calendar cells support keyboard navigation and have date/value labels; the data is also available as a table.
+- Tab demos support automatic and manual keyboard activation; disclosure uses native HTML `details`/`summary`.
+- This is a website, not a MediaWiki installation. It does not automatically import Fandom content, revisions, templates, or files.
+- Source code and content are separated to make a later authoring system possible. Shared accounts, moderation, and online editing are future work.
+
+## Attribution
+
+Article references are linked in the interface. Explanations and illustrative demos were prepared for Designpedia; there are no imported third-party screenshots or personal records. The private design references consulted during development are not included in this repository.
+
+The interface uses a small subset of Lucide icons, distributed under the ISC license; see `THIRD_PARTY_NOTICES.md`.
+
+No general open-source or content license is assigned yet. The repository owner can choose separate licenses for code and editorial content later.
