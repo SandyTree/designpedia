@@ -13,14 +13,14 @@ page.on('console',message=>{if(message.type()==='error')errors.push(message.text
 await mkdir(new URL('../test-results/',import.meta.url),{recursive:true});
 async function route(path='') {
   await page.goto(base+'#/'+path);
-  const expected = path===''?'Explore the patterns':path==='saved'?'Your saved patterns':path==='about'?'An encyclopedia':path==='patterns/calendar-heatmap'?'Calendar heatmap':path==='patterns/segmented-timelines'?'Segmented timelines':path==='patterns/tabs'?'Tabs':path==='patterns/streaks'?'Streaks':path==='patterns/progressive-disclosure'?'Progressive disclosure':'That entry isn’t here yet.';
+  const expected = path===''?'Explore the patterns':path==='saved'?'Your saved patterns':path==='about'?'An encyclopedia':path==='patterns/citation-pills'?'Citation pills':path==='patterns/calendar-heatmap'?'Calendar heatmap':path==='patterns/segmented-timelines'?'Segmented timelines':path==='patterns/tabs'?'Tabs':path==='patterns/streaks'?'Streaks':path==='patterns/progressive-disclosure'?'Progressive disclosure':'That entry isn’t here yet.';
   await page.locator('main h1').filter({hasText:expected}).waitFor();
 }
 async function noOverflow(label) { assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' has page overflow'); }
 try {
   await route();
-  assert.equal(await page.locator('.pattern-card').count(),5);
-  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),5);
+  assert.equal(await page.locator('.pattern-card').count(),6);
+  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),6);
   await noOverflow('Desktop home');
   await page.screenshot({path:root+'test-results/home-desktop.png',fullPage:true});
   await page.getByRole('button',{name:'Find a pattern'}).click();
@@ -241,6 +241,33 @@ try {
   await route('patterns/calendar-heatmap');
   await noOverflow('Small phone heatmap');
   await route('patterns/streaks');await noOverflow('Small phone streaks');
+  await page.setViewportSize({width:1440,height:1000});
+  await route('patterns/citation-pills');
+  for(const marker of ['pill','superscript','bracket'])for(const layout of ['one','two','three'])for(const dates of ['accessed','mixed','hidden']){
+    for(const [key,value] of Object.entries({marker,layout,dates}))await page.locator(`[data-citation-setting="${key}"][data-option="${value}"]`).click();
+    await page.locator('#demo-citation-repeat').click();
+    assert.equal(await page.locator('#demo-reference-1').evaluate(el=>el===document.activeElement),true);
+    await page.locator('[data-return="1"]').click();
+    assert.equal(await page.locator('#demo-citation-repeat').evaluate(el=>el===document.activeElement),true,'Backlink returns to the actual originating citation');
+    assert.equal(await page.locator('.citation-reference-list li').count(),3);
+    assert.equal(await page.locator('.citation-date:visible').count(),dates==='hidden'?0:3);
+    await noOverflow('Citation variations');
+  }
+  await page.locator('[data-citation-reset]').click();
+  assert.equal(await page.locator('.citation-demo').getAttribute('data-marker'),'pill');
+  await page.locator('.citation-demo').screenshot({path:root+'test-results/citations-desktop.png'});
+  for(const width of [390,320]){
+    await page.setViewportSize({width,height:844});
+    for(const layout of ['one','two','three']){
+      await page.locator(`[data-citation-setting="layout"][data-option="${layout}"]`).click();
+      await noOverflow('Phone citations '+width+'/'+layout);
+    }
+  }
+  await page.locator('#demo-citation-second').focus();await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#demo-reference-2').evaluate(el=>el===document.activeElement),true);
+  await page.locator('[data-return="2"]').focus();await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#demo-citation-second').evaluate(el=>el===document.activeElement),true);
+  await page.locator('.citation-demo').screenshot({path:root+'test-results/citations-phone.png'});
   await route('patterns/missing');
   assert.ok((await page.locator('h1').textContent()).includes('isn’t here yet'));
   assert.deepEqual(errors,[]);

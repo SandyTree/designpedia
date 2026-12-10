@@ -52,3 +52,5 @@ Article references are linked in the interface. Explanations and illustrative de
 The interface uses a small subset of Hugeicons free Stroke Rounded icons, distributed under the MIT license; see `THIRD_PARTY_NOTICES.md`.
 
 No general open-source or content license is assigned yet. The repository owner can choose separate licenses for code and editorial content later.
+
+Citation pills & reference lists (`citations.js`, `citations.css`) compares three marker styles, responsive column-major reference layouts, and explicit access-date states. Citation jumps move focus to their source entry; return links remember the actual originating marker, including repeated citations. Mixed verification states are labelled as illustrative. The entry credits the supplied Figma design and links W3C guidance.
