@@ -25,6 +25,7 @@ This repository is a buildless static website. In **Settings → Pages**, select
 - `calendar.js` and `calendar.css`: a compact calendar playground with independent shape (dots/squares/rounded), encoding (completion/intensity/size), and layout (month/annual/quarter) controls. Additional settings change the quarter, palette, week start, and cell size. Streak highlighting is an independent overlay.
 - `streaks.js` and `patterns.css`: the streak demonstration, pattern glyphs, and numbered citation pills.
 - `timeline.js` and `timeline.css`: continuous bars, separated blocks, and milestone tracks with independent duration/equal sizing, annotation depth, subdivision marks, and completion states. Course content is invented; no original attachment is published.
+  Completion states are on by default: click a phase (or use Enter/Space) to toggle it immediately. Arrow keys only inspect phases. Turning completion states off makes clicks inspection-only.
 - `icons.js`: the selected, locally bundled Hugeicons. Regenerate with `npm run icons` after changing `scripts/generate-icons.cjs`.
 - `styles.css`: responsive layouts, tokens, and demo styles.
 - `scripts/serve.mjs`: dependency-free local preview server, bound to loopback only.
