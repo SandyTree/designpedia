@@ -18,7 +18,7 @@ window.Designpedia = (() => {
         ] },
         { id: 'accessibility', title: 'Accessibility', bullets: ['Offer exact dates and values in an accessible data view. Colour should not be the only way to retrieve the information.', 'If cells are interactive, give them accessible names, visible focus, and keyboard navigation. Do not depend on hover alone.', 'Preserve legibility on small screens. A shorter period, scrollable overview, or separate month blocks can be clearer than tiny marks.'] }
       ],
-      related: ['streaks', 'tabs', 'progressive-disclosure'],
+      related: ['streaks', 'segmented-timelines', 'tabs', 'progressive-disclosure'],
       sources: [
         ['GitHub Docs: viewing contributions on your profile', 'https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/viewing-contributions-on-your-profile'],
         ['W3C: understanding use of colour', 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']
@@ -75,12 +75,32 @@ window.Designpedia = (() => {
     related:['calendar-heatmap','progressive-disclosure'],
     sources:[['Duolingo: improving the streak','https://blog.duolingo.com/improving-the-streak/'],['Duolingo: protecting streaks during site issues','https://blog.duolingo.com/protecting-streaks-from-site-issues/'],['W3C: understanding use of colour','https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']]
   });
+  articles.push({
+    slug:'segmented-timelines', title:'Segmented timelines', category:'Data visualisation', kind:'timeline', glyph:'timeline',
+    description:'Break a sequence into meaningful phases. Compare proportional duration bars, equal stages, milestone tracks, and bracketed subsegments.',
+    aliases:['segmented timeline','duration bar','annotated stacked bar','curriculum timeline','phase diagram','milestone track'],
+    definition:'A segmented timeline divides an ordered sequence into labelled phases. Segment length can represent duration, while subdivisions and annotations explain what happens within each phase.',
+    sections:[
+      {id:'overview',title:'At a glance',paragraphs:['Segmented timeline is a descriptive name for a family of interfaces, rather than a single standard component. A course outline, workshop plan, or project journey can all use a sequence of segments to explain the whole and its parts.','When lengths encode quantities, the display also functions as an annotated stacked bar: each segment contributes to a shared total. A segmented duration bar does not automatically imply calendar dates, and equal-sized stages communicate order rather than relative duration.']},
+      {id:'when-to-use',title:'When it helps',bullets:['Explaining a small set of ordered phases, such as course modules or project stages.','Showing how a total duration is divided across activities.','Connecting major phases to smaller topics, requirements, or milestones.'],note:'Use a date-based timeline or Gantt chart when actual start dates, overlaps, dependencies, or delays matter. A simple segmented bar cannot show all those relationships.'},
+      {id:'decisions',title:'Design decisions',items:[['Choose what length means','Proportional segments answer “how much time?”. Equal segments emphasise order and make short phases easier to label. State the choice clearly; equal widths must not masquerade as equal durations.'],['Separate sequence from progress','A stage may appear next in the sequence without being in progress. If completion is shown, label the states explicitly and specify whether progress counts stages, hours, or another measure.'],['Use a readable level of detail','A plain bar communicates the overall structure. Labels explain the phases, while brackets connect them to subactivities. Too many annotations can make the overview harder to scan.'],['Keep small segments honest','Do not enlarge a short segment without explaining that the scale changed. Prefer external labels, a detail panel, or a scrollable diagram when a segment is too narrow.'],['Preserve a shared total','If subdivisions have quantitative widths, they should sum to their parent. Keep units and measurement assumptions consistent across the sequence.']]},
+      {id:'accessibility',title:'Accessibility',bullets:['Provide a text description and a data table containing the sequence, durations, and subdivisions. The diagram should not be the only way to retrieve the information.','Use text or symbols alongside colour for selection and completion. Keep annotations visible without requiring hover.','Make selectable phases keyboard-operable, name them with their position and duration, and preserve focus when settings change.']}
+    ],
+    related:['calendar-heatmap','progressive-disclosure','tabs'],
+    sources:[['Google Charts: stacked bar charts','https://developers.google.com/chart/interactive/docs/gallery/barchart'],['W3C WAI: text alternatives for complex charts','https://www.w3.org/WAI/tutorials/images/complex/'],['W3C: understanding use of colour','https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html']]
+  });
+  const timelineStages = [
+    {id:'foundations',label:'Foundations',hours:10,glyph:'book',description:'Build a shared foundation before moving into practical work.',parts:[{label:'Introduction',hours:3},{label:'Core concepts',hours:3},{label:'Discussion',hours:2},{label:'Preparation',hours:2}]},
+    {id:'practice',label:'Guided practice',hours:4,glyph:'activity',description:'Apply the concepts with guidance, then review the exercise.',parts:[{label:'Workshop',hours:3},{label:'Review',hours:1}]},
+    {id:'reflection',label:'Reflection',hours:3,glyph:'reflection',description:'Connect the experience to individual observations and next steps.',parts:[{label:'Observe',hours:1},{label:'Discuss',hours:1},{label:'Next steps',hours:1}]}
+  ];
   /* Numbered references are attached to the particular claims they support. */
   const refs = {
     'calendar-heatmap':{overview:{paragraphRefs:{1:[1]}},accessibility:{bulletRefs:{0:[2]}}},
     tabs:{overview:{paragraphRefs:{1:[1]}},accessibility:{bulletRefs:{0:[1],1:[1]}}},
     'progressive-disclosure':{accessibility:{bulletRefs:{0:[1,2]}}},
-    streaks:{overview:{paragraphRefs:{1:[1,2]}},accessibility:{bulletRefs:{1:[3]}}}
+    streaks:{overview:{paragraphRefs:{1:[1,2]}},accessibility:{bulletRefs:{1:[3]}}},
+    'segmented-timelines':{overview:{paragraphRefs:{1:[1]}},accessibility:{bulletRefs:{0:[2],1:[3]}}}
   };
   articles.forEach(article=>article.sections.forEach(section=>Object.assign(section,refs[article.slug]?.[section.id]||{})));
   function summarizeStreaks(records) {
@@ -103,5 +123,5 @@ window.Designpedia = (() => {
   function createDays() {
     return Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), value: ((i * 17 + Math.floor(i / 6) * 11) % 13 < 4 ? 0 : 1 + i * 7 % 4) }));
   }
-  return { articles, heatmapOptions, createDays, summarizeStreaks };
+  return { articles, heatmapOptions, createDays, summarizeStreaks, timelineStages };
 })();

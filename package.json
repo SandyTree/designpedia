@@ -7,7 +7,7 @@
     "start": "node scripts/serve.mjs",
     "icons": "node scripts/generate-icons.cjs",
     "test:browser": "node tests/browser.mjs",
-    "test": "node --test tests/content.test.cjs && node --check app.js && node --check content.js && node --check calendar.js && node --check streaks.js && node --check icons.js"
+    "test": "node --test tests/content.test.cjs && node --check app.js && node --check content.js && node --check calendar.js && node --check streaks.js && node --check icons.js && node --check timeline.js"
   },
   "devDependencies": {
     "@hugeicons/core-free-icons": "4.4.0",

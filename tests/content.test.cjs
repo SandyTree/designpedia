@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
-const {articles, heatmapOptions, createDays, summarizeStreaks} = context.window.Designpedia;
+const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
   assert.equal(days.length,365);assert.equal(days[0].date,'2026-01-01');assert.equal(days.at(-1).date,'2026-12-31');
@@ -31,4 +31,13 @@ test('streaks distinguish current, longest, breaks, and missing calendar dates',
   records[13].value=0;assert.equal(summarizeStreaks(records).current,0);
   stats=summarizeStreaks([{date:'2026-01-01',value:1},{date:'2026-01-03',value:1}]);assert.equal(stats.current,1);assert.equal(stats.longest,1);
   assert.equal(summarizeStreaks([]).current,0);
+});
+test('timeline subdivisions reconcile to their parents and the course total',()=>{
+  assert.equal(new Set(timelineStages.map(stage=>stage.id)).size,timelineStages.length);
+  assert.equal(timelineStages.reduce((sum,stage)=>sum+stage.hours,0),17);
+  timelineStages.forEach(stage=>{
+    assert.ok(stage.hours>0);
+    assert.equal(stage.parts.reduce((sum,part)=>sum+part.hours,0),stage.hours);
+    stage.parts.forEach(part=>assert.ok(part.hours>0));
+  });
 });

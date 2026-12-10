@@ -1,6 +1,6 @@
 # Designpedia
 
-A small interactive design encyclopedia. The current edition documents calendar heatmaps, streaks, tabs, and progressive disclosure, with working demonstrations, representative Hugeicons, original explanations, and numbered citation pills.
+A small interactive design encyclopedia. The current edition documents calendar heatmaps, segmented timelines, streaks, tabs, and progressive disclosure, with working demonstrations, representative Hugeicons, original explanations, and numbered citation pills.
 
 ## Run locally
 
@@ -24,6 +24,7 @@ This repository is a buildless static website. In **Settings → Pages**, select
 - `app.js`: navigation, search, browser-local bookmarks, article rendering, tabs and disclosure demos.
 - `calendar.js` and `calendar.css`: a compact calendar playground with independent shape (dots/squares/rounded), encoding (completion/intensity/size), and layout (month/annual/quarter) controls. Additional settings change the quarter, palette, week start, and cell size. Streak highlighting is an independent overlay.
 - `streaks.js` and `patterns.css`: the streak demonstration, pattern glyphs, and numbered citation pills.
+- `timeline.js` and `timeline.css`: continuous bars, separated blocks, and milestone tracks with independent duration/equal sizing, annotation depth, subdivision marks, and completion states. Course content is invented; no original attachment is published.
 - `icons.js`: the selected, locally bundled Hugeicons. Regenerate with `npm run icons` after changing `scripts/generate-icons.cjs`.
 - `styles.css`: responsive layouts, tokens, and demo styles.
 - `scripts/serve.mjs`: dependency-free local preview server, bound to loopback only.

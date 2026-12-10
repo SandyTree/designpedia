@@ -13,14 +13,14 @@ page.on('console',message=>{if(message.type()==='error')errors.push(message.text
 await mkdir(new URL('../test-results/',import.meta.url),{recursive:true});
 async function route(path='') {
   await page.goto(base+'#/'+path);
-  const expected = path===''?'Explore the patterns':path==='saved'?'Your saved patterns':path==='about'?'An encyclopedia':path==='patterns/calendar-heatmap'?'Calendar heatmap':path==='patterns/tabs'?'Tabs':path==='patterns/streaks'?'Streaks':path==='patterns/progressive-disclosure'?'Progressive disclosure':'That entry isn’t here yet.';
+  const expected = path===''?'Explore the patterns':path==='saved'?'Your saved patterns':path==='about'?'An encyclopedia':path==='patterns/calendar-heatmap'?'Calendar heatmap':path==='patterns/segmented-timelines'?'Segmented timelines':path==='patterns/tabs'?'Tabs':path==='patterns/streaks'?'Streaks':path==='patterns/progressive-disclosure'?'Progressive disclosure':'That entry isn’t here yet.';
   await page.locator('main h1').filter({hasText:expected}).waitFor();
 }
 async function noOverflow(label) { assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' has page overflow'); }
 try {
   await route();
-  assert.equal(await page.locator('.pattern-card').count(),4);
-  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),4);
+  assert.equal(await page.locator('.pattern-card').count(),5);
+  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),5);
   await noOverflow('Desktop home');
   await page.screenshot({path:root+'test-results/home-desktop.png',fullPage:true});
   await page.getByRole('button',{name:'Find a pattern'}).click();
@@ -102,6 +102,37 @@ try {
   await page.locator('[data-streak-day="11"]').click();
   assert.equal(await page.locator('#streak-current').textContent(),'7 days');
   assert.equal(await page.locator('#streak-longest').textContent(),'7 days');
+  await route('patterns/segmented-timelines');
+  const chooseTimeline=(setting,option)=>page.locator(`[data-timeline-setting="${setting}"][data-option="${option}"]`).click();
+  for(const form of ['continuous','blocks','track']) for(const scale of ['duration','equal']) for(const annotations of ['minimal','labels','brackets']) {
+    await chooseTimeline('form',form);await chooseTimeline('scale',scale);await chooseTimeline('annotations',annotations);
+    assert.equal(await page.locator('[data-stage]').count(),3);
+    for(const [key,value] of Object.entries({form,scale,annotations}))assert.equal(await page.locator('.timeline-demo').getAttribute('data-'+key),value);
+    const first=await page.locator('[data-stage-id="foundations"]').boundingBox();
+    const second=await page.locator('[data-stage-id="practice"]').boundingBox();
+    if(scale==='equal')assert.ok(Math.abs(first.width-second.width)<1,'Equal stages have equal widths');
+    else assert.ok(Math.abs(first.width/second.width-2.5)<.02,'Duration widths follow the actual 10:4 ratio');
+    assert.equal(await page.locator('.timeline-subsegments:visible').count(),annotations==='brackets'?3:0);
+    await noOverflow('Desktop timeline '+[form,scale,annotations].join('/'));
+  }
+  await page.getByLabel('Completion states',{exact:true}).check();
+  assert.ok((await page.locator('#timeline-scale-note').textContent()).includes('10 of 17 hours complete'));
+  await page.locator('[data-stage="practice"]').click();
+  assert.ok((await page.locator('#timeline-selection-text').textContent()).includes('4 of 17 hours'));
+  await page.getByRole('button',{name:'Mark Guided practice complete',exact:true}).click();
+  assert.ok((await page.locator('#timeline-scale-note').textContent()).includes('14 of 17 hours complete'));
+  await chooseTimeline('form','blocks');
+  assert.equal(await page.locator('[data-stage="practice"]').getAttribute('aria-pressed'),'true');
+  assert.ok((await page.locator('[data-stage="practice"]').getAttribute('aria-label')).endsWith('complete'));
+  await page.locator('[data-stage="practice"]').focus();await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('[data-stage="reflection"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('[data-stage]:focus').getAttribute('data-stage'),'reflection');
+  await page.getByLabel('Subdivision marks',{exact:true}).uncheck();
+  assert.equal(await page.locator('.timeline-ticks:visible').count(),0);
+  await page.getByRole('button',{name:'Reset example',exact:true}).click();
+  assert.equal(await page.locator('[data-stage="foundations"]').getAttribute('aria-pressed'),'true');
+  await page.locator('.timeline-demo').screenshot({path:root+'test-results/timeline-desktop.png'});
+  await page.locator('a.source-pill[data-jump]').first().click();assert.equal(await page.locator(':focus').getAttribute('id'),'source-1');
   await route('patterns/tabs');
   await page.getByRole('tab',{name:'Activity',exact:true}).click();
   assert.equal(await page.locator('[role="tabpanel"]:visible').getAttribute('id'),'reading-panel-1');
@@ -121,7 +152,7 @@ try {
   await page.locator('.example-disclosure summary').nth(2).click();
   assert.equal(await page.locator('.example-disclosure[open]').count(),1);
   await page.setViewportSize({width:390,height:844});
-  for(const path of ['', 'saved', 'about', 'patterns/calendar-heatmap', 'patterns/streaks', 'patterns/tabs', 'patterns/progressive-disclosure']) {
+  for(const path of ['', 'saved', 'about', 'patterns/calendar-heatmap', 'patterns/segmented-timelines', 'patterns/streaks', 'patterns/tabs', 'patterns/progressive-disclosure']) {
     await route(path);
     await noOverflow('Phone '+path);
   }
@@ -135,11 +166,25 @@ try {
   await choose('shape','squares');await choose('encoding','heatmap');await choose('layout','period');
   await page.getByRole('checkbox',{name:/Highlight streaks/}).check();
   await page.screenshot({path:root+'test-results/heatmap-phone.png',fullPage:true});
+  await route('patterns/segmented-timelines');
+  for(const form of ['continuous','blocks','track']) for(const scale of ['duration','equal']) for(const annotations of ['minimal','labels','brackets']) {
+    await chooseTimeline('form',form);await chooseTimeline('scale',scale);await chooseTimeline('annotations',annotations);
+    await noOverflow('Phone timeline '+[form,scale,annotations].join('/'));
+  }
+  await page.getByRole('button',{name:'Reset example',exact:true}).click();
+  assert.equal(await page.locator('.timeline-scroll-hint').isVisible(),true);
+  await page.locator('[data-stage="reflection"]').focus();
+  assert.ok(await page.locator('.timeline-scroll').evaluate(el=>el.scrollLeft)>0,'Keyboard focus reveals the last phase on a phone');
+  await page.locator('[data-stage="foundations"]').focus();
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.screenshot({path:root+'test-results/timeline-phone.png',fullPage:true});
   await page.setViewportSize({width:320,height:740});
+  await noOverflow('Small phone timeline');
+  await route('patterns/calendar-heatmap');
   await noOverflow('Small phone heatmap');
   await route('patterns/streaks');await noOverflow('Small phone streaks');
   await route('patterns/missing');
   assert.ok((await page.locator('h1').textContent()).includes('isn’t here yet'));
   assert.deepEqual(errors,[]);
-  console.log('PASS: 27 independent heatmap combinations on desktop and phone, compact cell geometry, periods, week starts, palette and density, streak highlights and calculations, Hugeicons glyphs, citation pills, editing, keyboard navigation, bookmarks, search, tabs, disclosure and missing routes. No browser console errors.');
+  console.log('PASS: 18 timeline combinations on desktop and phone, duration/equal geometry, annotations, completion, keyboard selection and reset; plus 27 heatmap combinations and existing streaks, search, bookmarks, icons, citations, tabs and disclosure. No browser console errors.');
 } finally { await browser.close(); }
