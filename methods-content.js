@@ -162,8 +162,20 @@
   for(const entry of entries){
     const {overview,use,steps,limit,refs,...article}=entry;
     article.collection??='Methods & techniques';article.entryType??='Method';article.kind='method';article.checked='11 December 2026';
+    if(article.entryType==='Concept'){article.collection='Glossary';article.kind='concept';delete article.variants;}
+    if(article.slug==='assumption-mapping')article.entryType='Technique';
     article.description=entry.definition;
     article.sections=[{id:'overview',title:'At a glance',paragraphs:[overview],paragraphRefs:{0:refs.map((_,i)=>i+1)}},{id:'when-to-use',title:'When it helps',bullets:use},{id:'how-to',title:'How to use it',items:steps},{id:'limits',title:'Limits & evidence',paragraphs:[limit]}];
-    article.sources=refs.map(ref=>sources[ref]);window.Designpedia.articles.push(article);
+    article.sources=refs.map(ref=>sources[ref]);
+    if(article.kind==='concept'){
+      article.sections[1].title='Why it matters';article.sections[2].title='Reasoning with the concept';
+      article.sources.push(['APA Dictionary: confirmation bias','https://dictionary.apa.org/confirmation-bias'],['NN/g: Mental models','https://www.nngroup.com/articles/mental-models/']);
+      const biasRef=article.sources.length-1,modelRef=article.sources.length;
+      article.sections.splice(3,0,{id:'psychology',title:'Connections to psychology',paragraphs:[
+        'A mental model is a person’s understanding of how a system works. Assumptions can sit within that understanding; making a prediction explicit helps reveal what the person expects the system to do.',
+        'Confirmation bias involves favouring evidence that fits an existing expectation while overlooking contradictory evidence. A useful research prompt is: what could we observe that would make us revise this belief?'
+      ],paragraphRefs:{0:[modelRef],1:[biasRef]},note:'The diagram is an explanatory model of reasoning, not a psychological test or a claim that people always think in a fixed sequence.'});
+    }
+    window.Designpedia.articles.push(article);
   }
 })();

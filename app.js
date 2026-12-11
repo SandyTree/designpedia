@@ -10,7 +10,7 @@
   let saved = readSaved();
   let route = '/';
   const categories = [...new Set(articles.map(article => article.category))];
-  const collections=['Patterns','Methods & techniques','Processes'];
+  const collections=['Patterns','Methods & techniques','Processes','Glossary'];
   const collectionOf=article=>article.collection||'Patterns';
   const announce = message => { document.getElementById('announcement').textContent = message; };
   function navigation() {
@@ -19,6 +19,7 @@
     document.getElementById('topic-nav').innerHTML = categories.map((category,i) => `<a class="nav-item ${route==='/topics/'+encodeURIComponent(category)?'active':''}" href="#/topics/${encodeURIComponent(category)}">${icon(['grid','panel','layers','streak','journey','moodboard','scenario','iteration','hypothesis'][i]||'grid')}<span>${escape(category)}</span></a>`).join('');
   }
   function miniature(kind) {
+    if (kind === 'concept') return '<div class="method-preview">'+icon('book')+'<div><strong>Understand the concept.</strong><span>Definitions, diagrams, and related models</span></div></div>';
     if (kind === 'method') return '<div class="method-preview">'+icon('method')+'<div><strong>Make a question tangible.</strong><span>Explore a worked example</span></div></div>';
     if (kind === 'citations') return '<div class="citation-preview" aria-hidden="true">A claim, connected to its source. <span class="citation-reference-number">1</span><div>1 &nbsp; Source title &nbsp; ↗<br>2 &nbsp; Supporting research &nbsp; ↗</div></div>';
     if (kind === 'timeline') return '<div class="timeline-preview" aria-hidden="true"><span><i></i>10 h</span><span><i></i>4 h</span><span><i></i>3 h</span></div>';
@@ -62,6 +63,7 @@
     else if(article.kind==='timeline') window.DesignpediaTimeline.mount(document.getElementById('interactive-example'),{icon,announce});
     else if(article.kind==='citations') window.DesignpediaCitations.mount(document.getElementById('interactive-example'),{icon,announce});
     else if(article.kind==='method') window.DesignpediaMethods.mount(document.getElementById('interactive-example'),{article,icon,announce});
+    else if(article.kind==='concept'){window.DesignpediaConcepts.mount(document.getElementById('interactive-example'),{article,icon});main.querySelector('[data-jump="interactive-example"]').textContent='Explanatory diagram';}
     else disclosureDemo();
   }
   function heatmap() {

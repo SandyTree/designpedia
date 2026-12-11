@@ -8,11 +8,11 @@ const page=await browser.newPage({viewport:{width:1440,height:1000}});const erro
 page.on('pageerror',error=>errors.push(error.message));
 page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
 const slugs=['user-journeys','personas','moodboards','scenarios','projections','rapid-prototyping','iterative-design','comprehension-testing','hypotheses','assumptions','assumption-mapping'];
-async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.locator('.method-demo').waitFor();}
+async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.locator('.method-demo,.concept-diagram').waitFor();}
 async function noOverflow(label){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' page overflow');}
 try{
   await page.goto(base+'#/');await page.locator('.collection-links').waitFor();
-  for(const [collection,count] of [['Patterns',6],['Methods & techniques',10],['Processes',1]]){
+  for(const [collection,count] of [['Patterns',6],['Methods & techniques',8],['Processes',1],['Glossary',2]]){
     await page.locator('.collection-links').getByRole('link',{name:collection,exact:true}).click();
     await page.waitForURL('**#/collections/'+encodeURIComponent(collection));
     await page.getByRole('heading',{name:collection,exact:true,level:1}).waitFor();
@@ -24,7 +24,10 @@ try{
       await visit(slug);await noOverflow(slug+'/'+width);
       assert.equal(await page.locator('.article-glyph svg[data-icon-set="hugeicons"]').count(),1);
       assert.ok(await page.locator('a.source-pill[data-jump]').count()>0);
-      if(!['projections','assumption-mapping'].includes(slug)){
+      if(['assumptions','hypotheses'].includes(slug)){
+        assert.equal(await page.locator('.concept-flow li').count(),4);assert.equal(await page.locator('[data-method-variant],#method-note').count(),0);assert.ok((await page.locator('#psychology').textContent()).includes('Confirmation bias'));
+        if(slug==='assumptions'&&width!==390)await page.screenshot({path:root+'test-results/glossary-'+width+'.png',fullPage:true});
+      }else if(!['projections','assumption-mapping'].includes(slug)){
         const buttons=page.locator('[data-method-variant]');
         const ids=await buttons.evaluateAll(es=>es.map(e=>e.dataset.methodVariant));
         for(const id of ids){await page.locator(`[data-method-variant="${id}"]`).click();assert.equal(await page.locator('.method-example').getAttribute('data-method-example'),id);await noOverflow(slug+'/'+id+'/'+width);}
