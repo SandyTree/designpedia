@@ -13,17 +13,17 @@ page.on('console',message=>{if(message.type()==='error')errors.push(message.text
 await mkdir(new URL('../test-results/',import.meta.url),{recursive:true});
 async function route(path='') {
   await page.goto(base+'#/'+path);
-  const expected = path===''?'Explore the patterns':path==='saved'?'Your saved patterns':path==='about'?'An encyclopedia':path==='patterns/citation-pills'?'Citation pills':path==='patterns/calendar-heatmap'?'Calendar heatmap':path==='patterns/segmented-timelines'?'Segmented timelines':path==='patterns/tabs'?'Tabs':path==='patterns/streaks'?'Streaks':path==='patterns/progressive-disclosure'?'Progressive disclosure':'That entry isn’t here yet.';
+  const expected = path===''?'Explore the ideas':path==='saved'?'Your saved entries':path==='about'?'An encyclopedia':path==='patterns/citation-pills'?'Citation pills':path==='patterns/calendar-heatmap'?'Calendar heatmap':path==='patterns/segmented-timelines'?'Segmented timelines':path==='patterns/tabs'?'Tabs':path==='patterns/streaks'?'Streaks':path==='patterns/progressive-disclosure'?'Progressive disclosure':'That entry isn’t here yet.';
   await page.locator('main h1').filter({hasText:expected}).waitFor();
 }
 async function noOverflow(label) { assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' has page overflow'); }
 try {
   await route();
-  assert.equal(await page.locator('.pattern-card').count(),6);
-  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),6);
+  assert.equal(await page.locator('.pattern-card').count(),17);
+  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),17);
   await noOverflow('Desktop home');
   await page.screenshot({path:root+'test-results/home-desktop.png',fullPage:true});
-  await page.getByRole('button',{name:'Find a pattern'}).click();
+  await page.getByRole('button',{name:'Find an entry'}).click();
   await page.getByRole('searchbox').fill('contribution');
   assert.equal(await page.locator('.search-result').count(),1);
   await page.getByRole('searchbox').press('Enter');

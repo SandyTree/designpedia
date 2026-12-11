@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -53,4 +54,9 @@ test('timeline subdivisions reconcile to their parents and the course total',()=
     assert.equal(stage.parts.reduce((sum,part)=>sum+part.hours,0),stage.hours);
     stage.parts.forEach(part=>assert.ok(part.hours>0));
   });
+});
+
+test('methods have complete, linked entries and honest example metadata',()=>{
+  const entries=articles.filter(a=>a.kind==='method');assert.equal(entries.length,11);
+  entries.forEach(a=>{assert.ok(a.collection);assert.ok(a.entryType);assert.ok(a.sections.some(s=>s.id==='limits'));assert.equal(a.checked,'11 December 2026');if(!['projections','assumption-mapping'].includes(a.slug)){assert.equal(a.variants.length,3);assert.equal(new Set(a.variants.map(v=>v[0])).size,3);}});
 });
