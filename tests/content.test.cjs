@@ -57,6 +57,6 @@ test('timeline subdivisions reconcile to their parents and the course total',()=
 });
 
 test('methods have complete, linked entries and honest example metadata',()=>{
-  const entries=articles.filter(a=>['method','concept'].includes(a.kind));assert.equal(entries.length,11);
+  const entries=articles.filter(a=>['method','concept'].includes(a.kind));assert.equal(entries.length,12);
   entries.forEach(a=>{assert.ok(a.collection);assert.ok(a.entryType);assert.ok(a.sections.some(s=>s.id==='limits'));assert.equal(a.checked,'11 December 2026');if(a.kind==='concept'){assert.equal(a.collection,'Glossary');assert.equal(a.variants,undefined);}else if(!['projections','assumption-mapping'].includes(a.slug)){assert.equal(a.variants.length,3);assert.equal(new Set(a.variants.map(v=>v[0])).size,3);}});
 });

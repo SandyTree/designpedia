@@ -159,6 +159,20 @@
       related:['assumptions','hypotheses','rapid-prototyping'],refs:['mapping'],variants:[]
     }
   ];
+  entries.push({
+    slug:'validation',title:'Validation',entryType:'Concept',category:'Evaluation & learning',glyph:'comprehension',aliases:['validate','design validation','evaluating hypotheses'],
+    definition:'Validation evaluates whether evidence supports a specific claim or whether a design meets a defined need in a given context.',
+    overview:'Choose the claim before choosing a test. Understanding a message, completing a task, and choosing to adopt a service call for different evidence.',
+    use:['Connecting a hypothesis to a suitable evaluation method.','Making the scope and limits of a conclusion explicit.'],
+    steps:[['Define the claim','Name the people, situation, expected outcome, and evidence that would challenge the expectation.'],['Match the method','Use comprehension testing for interpretation, task observation for interaction, and real-world trials for actual choices where appropriate.'],['Interpret and iterate','Record what the evidence supports, what it contradicts, and what remains unresolved. Use the findings to decide what to change.']],
+    limit:'Validation is not a permanent stamp of approval. Evidence from one task, sample, or context cannot establish that an entire design works for everyone.',
+    related:['assumptions','hypotheses','comprehension-testing','iterative-design','assumption-mapping'],refs:['needs','comprehension'],variants:[]
+  });
+  const recommended=[
+    {title:'Testing Business Ideas',author:'David J. Bland & Alexander Osterwalder',format:'Book',url:'https://www.strategyzer.com/library/testing-business-ideas-book',why:'A practical companion for connecting assumptions and hypotheses to experiments. The book focuses on business ideas; adapt the methods to your design question.'},
+    {title:'Start with the most critical hypotheses',author:'Strategyzer',format:'Article',url:'https://www.strategyzer.com/library/how-to-test-your-idea-start-with-the-most-critical-hypotheses',why:'A shorter starting point for choosing which uncertain beliefs to test first.'},
+    {title:'Framework for Innovation',author:'Design Council',format:'Guide',url:'https://www.designcouncil.org.uk/resources/framework-for-innovation',why:'Places testing and iteration in the wider context of exploring and developing a design.'}
+  ];
   for(const entry of entries){
     const {overview,use,steps,limit,refs,...article}=entry;
     article.collection??='Methods & techniques';article.entryType??='Method';article.kind='method';article.checked='11 December 2026';
@@ -167,6 +181,7 @@
     article.description=entry.definition;
     article.sections=[{id:'overview',title:'At a glance',paragraphs:[overview],paragraphRefs:{0:refs.map((_,i)=>i+1)}},{id:'when-to-use',title:'When it helps',bullets:use},{id:'how-to',title:'How to use it',items:steps},{id:'limits',title:'Limits & evidence',paragraphs:[limit]}];
     article.sources=refs.map(ref=>sources[ref]);
+    if(article.kind==='concept'||['assumption-mapping','iterative-design'].includes(article.slug))article.readings=recommended;
     if(article.kind==='concept'){
       article.sections[1].title='Why it matters';article.sections[2].title='Reasoning with the concept';
       article.sources.push(['APA Dictionary: confirmation bias','https://dictionary.apa.org/confirmation-bias'],['NN/g: Mental models','https://www.nngroup.com/articles/mental-models/']);
@@ -178,4 +193,5 @@
     }
     window.Designpedia.articles.push(article);
   }
+  window.Designpedia.articles.find(a=>a.slug==='iterative-design').related.push('validation','assumptions');
 })();

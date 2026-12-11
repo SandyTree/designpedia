@@ -7,16 +7,16 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];
 page.on('pageerror',error=>errors.push(error.message));
 page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
-const slugs=['user-journeys','personas','moodboards','scenarios','projections','rapid-prototyping','iterative-design','comprehension-testing','hypotheses','assumptions','assumption-mapping'];
+const slugs=['user-journeys','personas','moodboards','scenarios','projections','rapid-prototyping','iterative-design','comprehension-testing','hypotheses','assumptions','validation','assumption-mapping'];
 async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.locator('.method-demo,.concept-diagram').waitFor();}
 async function noOverflow(label){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' page overflow');}
 try{
   await page.goto(base+'#/');await page.locator('.collection-links').waitFor();
-  for(const [collection,count] of [['Patterns',6],['Methods & techniques',8],['Processes',1],['Glossary',2]]){
+  for(const [collection,count] of [['Patterns',6],['Methods & techniques',8],['Processes',1],['Glossary',3]]){
     await page.locator('.collection-links').getByRole('link',{name:collection,exact:true}).click();
     await page.waitForURL('**#/collections/'+encodeURIComponent(collection));
     await page.getByRole('heading',{name:collection,exact:true,level:1}).waitFor();
-    assert.equal(await page.locator('.pattern-card').count(),count,collection);
+    assert.equal(await page.locator('.pattern-card').count(),count,collection);if(collection==='Methods & techniques')assert.equal(await page.locator('.technique-preview').count(),count);
   }
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:1000});
@@ -24,8 +24,8 @@ try{
       await visit(slug);await noOverflow(slug+'/'+width);
       assert.equal(await page.locator('.article-glyph svg[data-icon-set="hugeicons"]').count(),1);
       assert.ok(await page.locator('a.source-pill[data-jump]').count()>0);
-      if(['assumptions','hypotheses'].includes(slug)){
-        assert.equal(await page.locator('.concept-flow li').count(),4);assert.equal(await page.locator('[data-method-variant],#method-note').count(),0);assert.ok((await page.locator('#psychology').textContent()).includes('Confirmation bias'));
+      if(['assumptions','hypotheses','validation'].includes(slug)){
+        assert.equal(await page.locator('.concept-flow li').count(),4);assert.equal(await page.locator('.concept-flow h3 a').count(),4);assert.equal(await page.locator('.reading-recommendations article').count(),3);assert.equal(await page.locator('[data-method-variant],#method-note').count(),0);assert.ok((await page.locator('#psychology').textContent()).includes('Confirmation bias'));
         if(slug==='assumptions'&&width!==390)await page.screenshot({path:root+'test-results/glossary-'+width+'.png',fullPage:true});
       }else if(!['projections','assumption-mapping'].includes(slug)){
         const buttons=page.locator('[data-method-variant]');
@@ -44,6 +44,13 @@ try{
       }
     }
   }
+  await page.goto(base+'#/topics/Evaluation%20%26%20learning');await page.locator('.topic-section').first().waitFor();
+  assert.deepEqual(await page.locator('.topic-section-title').allTextContents(),['Techniques','Glossary']);
+  assert.equal(await page.locator('.topic-section[aria-label="Glossary"] .pattern-card').count(),3);
+  await page.screenshot({path:root+'test-results/evaluation-topic.png',fullPage:true});
+  await visit('assumptions');await page.locator('.concept-flow').getByRole('link',{name:'Validation',exact:true}).click();await page.waitForURL('**#/patterns/validation');await page.getByRole('heading',{name:'Validation',level:1,exact:true}).waitFor();
+  assert.equal(await page.locator('.concept-flow a[aria-current="page"]').textContent(),'Validation');
+  await page.locator('.concept-flow').getByRole('link',{name:'Iteration',exact:true}).click();await page.waitForURL('**#/patterns/iterative-design');await page.locator('.method-demo').waitFor();
   await visit('projections');
   async function range(id,value){await page.locator('#'+id).evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));},String(value));}
   assert.ok((await page.locator('#projection-result').textContent()).includes('130 places'));
@@ -65,5 +72,5 @@ try{
   await page.getByRole('button',{name:'Find an entry'}).click();await page.getByRole('searchbox').fill('assumption mapping');
   assert.ok((await page.locator('.search-results,.search-result').allTextContents()).join(' ').includes('Assumption mapping'));
   assert.deepEqual(errors,[]);
-  console.log('PASS: all 11 methods at desktop, 390px and 320px; collections, variants, notes, reset, comprehension rubric, projection calculations, assumption positions, keyboard and search.');
+  console.log('PASS: all 12 method and glossary entries at desktop, 390px and 320px; collections, variants, notes, reset, comprehension rubric, projection calculations, assumption positions, keyboard and search.');
 }finally{await browser.close();}
