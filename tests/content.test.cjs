@@ -5,6 +5,7 @@ const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
+for(const file of ['futures-content.js','readings-content.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -59,4 +60,9 @@ test('timeline subdivisions reconcile to their parents and the course total',()=
 test('methods have complete, linked entries and honest example metadata',()=>{
   const entries=articles.filter(a=>['method','concept'].includes(a.kind));assert.equal(entries.length,12);
   entries.forEach(a=>{assert.ok(a.collection);assert.ok(a.entryType);assert.ok(a.sections.some(s=>s.id==='limits'));assert.equal(a.checked,'11 December 2026');if(a.kind==='concept'){assert.equal(a.collection,'Glossary');assert.equal(a.variants,undefined);}else if(!['projections','assumption-mapping'].includes(a.slug)){assert.equal(a.variants.length,3);assert.equal(new Set(a.variants.map(v=>v[0])).size,3);}});
+});
+
+test('futures, reading pages, recommendations and photographs resolve',()=>{
+ assert.equal(articles.filter(a=>a.kind==='futures').length,3);assert.equal(articles.filter(a=>a.kind==='reading').length,8);
+ for(const a of articles){if(a.readings)for(const r of a.readings)assert.ok(articles.some(item=>item.slug===r.slug&&item.kind==='reading'));if(a.kind==='concept'){assert.ok(a.photo.author&&a.photo.url&&a.photo.license);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.photo.src)));}}
 });

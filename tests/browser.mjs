@@ -19,8 +19,8 @@ async function route(path='') {
 async function noOverflow(label) { assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' has page overflow'); }
 try {
   await route();
-  assert.equal(await page.locator('.pattern-card').count(),18);
-  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),18);
+  assert.equal(await page.locator('.pattern-card').count(),29);
+  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),26);
   await noOverflow('Desktop home');
   await page.screenshot({path:root+'test-results/home-desktop.png',fullPage:true});
   await page.getByRole('button',{name:'Find an entry'}).click();

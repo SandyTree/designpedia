@@ -12,7 +12,7 @@ async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.l
 async function noOverflow(label){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' page overflow');}
 try{
   await page.goto(base+'#/');await page.locator('.collection-links').waitFor();
-  for(const [collection,count] of [['Patterns',6],['Methods & techniques',8],['Processes',1],['Glossary',3]]){
+  for(const [collection,count] of [['Patterns',6],['Methods & techniques',11],['Processes',1],['Glossary',3],['Readings',8]]){
     await page.locator('.collection-links').getByRole('link',{name:collection,exact:true}).click();
     await page.waitForURL('**#/collections/'+encodeURIComponent(collection));
     await page.getByRole('heading',{name:collection,exact:true,level:1}).waitFor();
@@ -22,7 +22,7 @@ try{
     await page.setViewportSize({width,height:1000});
     for(const slug of slugs){
       await visit(slug);await noOverflow(slug+'/'+width);
-      assert.equal(await page.locator('.article-glyph svg[data-icon-set="hugeicons"]').count(),1);
+      assert.equal(await page.locator('.article-glyph svg[data-icon-set="hugeicons"]').count(),['assumptions','hypotheses','validation'].includes(slug)?0:1);
       assert.ok(await page.locator('a.source-pill[data-jump]').count()>0);
       if(['assumptions','hypotheses','validation'].includes(slug)){
         assert.equal(await page.locator('.concept-flow li').count(),4);assert.equal(await page.locator('.concept-flow h3 a').count(),4);assert.equal(await page.locator('.reading-recommendations article').count(),3);assert.equal(await page.locator('[data-method-variant],#method-note').count(),0);assert.ok((await page.locator('#psychology').textContent()).includes('Confirmation bias'));
