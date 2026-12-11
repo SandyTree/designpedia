@@ -66,3 +66,5 @@ test('futures, reading pages, recommendations and photographs resolve',()=>{
  assert.equal(articles.filter(a=>a.kind==='futures').length,3);assert.equal(articles.filter(a=>a.kind==='reading').length,8);
  for(const a of articles){if(a.readings)for(const r of a.readings)assert.ok(articles.some(item=>item.slug===r.slug&&item.kind==='reading'));if(a.kind==='concept'){assert.ok(a.photo.author&&a.photo.url&&a.photo.license);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.photo.src)));}}
 });
+
+test('each reading uses an authentic publication visual',()=>{for(const a of articles.filter(a=>a.kind==='reading')){assert.ok(a.visual.alt&&a.visual.caption&&a.visual.url);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.visual.src)));}const iteration=articles.find(a=>a.slug==='iterative-design');assert.ok(iteration.sections.some(s=>s.film));assert.equal(iteration.sources.filter(s=>s[1].includes('youtube.com')).length,2);});

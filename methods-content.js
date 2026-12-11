@@ -193,5 +193,8 @@
     }
     window.Designpedia.articles.push(article);
   }
-  window.Designpedia.articles.find(a=>a.slug==='iterative-design').related.push('validation','assumptions');
+  const iteration=window.Designpedia.articles.find(a=>a.slug==='iterative-design');
+  iteration.related.push('validation','assumptions');
+  iteration.sources.push(['Movieclips: A New Tail — How to Train Your Dragon (2010)','https://www.youtube.com/watch?v=jFQUE_6Zhn0'],['Movieclips: Learning to Fly — How to Train Your Dragon (2010)','https://www.youtube.com/watch?v=ZDyEERuK31Y']);
+  iteration.sections.splice(1,0,{id:'film-example',title:'In film: designing with Toothless',film:true});
 })();

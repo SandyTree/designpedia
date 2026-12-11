@@ -19,4 +19,15 @@
     if(article.readings)article.readings=article.readings.map(r=>({...r,slug:byUrl.get(r.url)}));
     if(article.readingSlug){const reading=articles.find(a=>a.slug===article.readingSlug);article.readings=[{slug:reading.slug,title:reading.title,author:reading.author,format:reading.format,url:reading.originalUrl,why:reading.description}];}
   }
+  const visuals={
+    'reading-testing-business-ideas':['testing-business-ideas.jpg','Book cover: Testing Business Ideas.','Cover photograph from Strategyzer.'],
+    'reading-critical-hypotheses':['critical-hypotheses.jpg','The article’s photographed Think, Build, Measure, Learn diagram.','Original article illustration from Strategyzer.'],
+    'reading-framework-for-innovation':['framework-for-innovation.png','Photograph of the Design Council Framework for Innovation poster.','Design Council publication image, CC BY 4.0.'],
+    'reading-design-methods':['design-methods.jpg','Book cover: John Chris Jones, Design Methods, second edition.','Cover image from Wiley.'],
+    'reading-service-design-methods':['service-design-methods-cover.jpg','Book cover: This Is Service Design Methods.','Cover image from O’Reilly.'],
+    'reading-futures-cone':['futures-cone.png','Joseph Voros’s original Futures Cone illustration.','Original article illustration: Joseph Voros / The Voroscope.'],
+    'reading-futures-toolkit':['futures-toolkit.jpg','Cover of the 2024 Futures Toolkit.','Cover rendered from the official Government Office for Science PDF.'],
+    'reading-six-pillars':['six-pillars.jpg','Figure 1: The futures triangle, from Six pillars.','Figure 1 from Sohail Inayatullah’s paper, printed page 8.']
+  };
+  for(const [slug,[file,alt,caption]] of Object.entries(visuals)){const article=articles.find(a=>a.slug===slug);article.visual={src:'assets/readings/'+file,alt,caption,url:article.originalUrl};}
 })();
