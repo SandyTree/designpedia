@@ -25,7 +25,7 @@ try{
     assert.equal(await page.locator('.reading-original').getAttribute('target'),'_blank');await noOverflow('Reading '+width);
   }
   await page.setViewportSize({width:1440,height:1000});await page.goto(base+'#/collections/Readings');await page.getByRole('heading',{name:'Readings',exact:true,level:1}).waitFor();
-  assert.equal(await page.locator('.pattern-card').count(),8);assert.equal(await page.locator('.reading-cover-preview').count(),8);const readingLinks=await page.locator('.pattern-card').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+  assert.equal(await page.locator('.pattern-card').count(),9);assert.equal(await page.locator('.reading-cover-preview').count(),9);const readingLinks=await page.locator('.pattern-card').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
   for(const href of readingLinks){await page.goto(base+href);await page.locator('.reading-overview').waitFor();await page.locator('.reading-cover img').evaluate(el=>el.decode());assert.ok(await page.locator('#read-with li').count()>=3);assert.equal(await page.locator('.method-demo,.futures-demo').count(),0);await noOverflow('Reading desktop');}
   await visit('iterative-design');await page.locator('.film-example').waitFor();
   assert.equal(await page.locator('.film-player iframe').count(),0,'Video loads only after deliberate play');
@@ -41,5 +41,5 @@ try{
   await visit('futures-cone');await page.screenshot({path:root+'test-results/futures-cone-desktop.png',fullPage:true});
   await page.goto(base+'#/collections/Glossary');await page.locator('.glossary-preview').first().waitFor();await page.screenshot({path:root+'test-results/glossary-photo-cards.png',fullPage:true});
   await page.setViewportSize({width:390,height:1000});await visit('assumptions');await page.locator('.venn-diagram').waitFor();await page.screenshot({path:root+'test-results/assumption-venn-phone.png',fullPage:true});
-  assert.deepEqual(errors,[]);console.log('PASS: futures interactions, preferable overlay/reset, glossary photographs, Venn, all eight reading pages and local recommendations across desktop and phone.');
+  assert.deepEqual(errors,[]);console.log('PASS: futures interactions, preferable overlay/reset, glossary photographs, Venn, all nine reading pages and local recommendations across desktop and phone.');
 }finally{await browser.close();}
