@@ -35,6 +35,18 @@ This repository is a buildless static website. In **Settings → Pages**, select
 
 Add an entry to the `articles` array in `content.js`, with a unique slug, category, description, definition, sections, related slugs, and source links. Add a demo renderer in `app.js` if it needs an interactive example. Validate related links with `npm test`.
 
+## Page notices and dates
+
+A page that is not finished can carry a notice under its title. Notices live in one list, `notices` in `page-status.js`:
+
+```js
+'personas': ['stub', 'Has one example and one source. It needs steps for making a persona.'],
+```
+
+The first value is `stub`, `cleanup`, `progress` (someone is working on it now), or `recheck` (facts that may be out of date). The second tells readers what is missing. When the page is finished, delete the line: a page without a notice counts as finished. Pages with a notice get a label on their card and are listed at `#/needs-work`.
+
+The “Updated” date on each page comes from Git history. Run `npm run dates` before committing a content change; it rewrites `page-dates.js`. The date changes when the page’s own text, sources, or example change. Tags, related links, styling, and code shared by several examples do not count. A page that is not in the file shows no date. If two branches both changed `page-dates.js`, merge them and run the command again.
+
 ## Behaviour and scope
 
 - No accounts, analytics, database, or server-side code.
