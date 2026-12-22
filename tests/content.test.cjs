@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
-for(const file of ['futures-content.js','readings-content.js','patterns-content.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
+for(const file of ['futures-content.js','readings-content.js','patterns-content.js','experiments-content.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -77,4 +77,16 @@ test('pattern entries have complete sections, demos and icon data',()=>{
   const {ideas,sets}=context.window.DesignpediaIconSets;assert.equal(ideas.length,10);assert.equal(Object.keys(sets).length,8);
   Object.values(sets).forEach(set=>{assert.equal(set.length,10);set.forEach(([attrs,body])=>{assert.ok(attrs.includes('viewBox'));assert.ok(!/<script|\son\w+=/i.test(body));});});
   context.window.DesignpediaMyIcons.forEach(p=>{assert.ok(p.project);p.icons.forEach(i=>assert.ok(i.name&&i.viewBox&&i.body));});
+});
+
+test('experiments have complete test cards, drawings, page citations and honest scope',()=>{
+  vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../experiments.js'),'utf8'),context);
+  const {families,evidenceKinds,times}=context.window.DesignpediaExperiments;const {drawn,preview,groups}=context.window.DesignpediaExperimentDemos;
+  const experiments=articles.filter(a=>a.kind==='experiment');const tools=articles.filter(a=>['experiment-tool','experiment-picker'].includes(a.kind));
+  assert.equal(experiments.length,44);assert.equal(tools.length,15);
+  assert.deepEqual([...drawn].sort(),[...experiments,...tools].map(a=>a.slug).sort());
+  experiments.forEach(a=>{assert.ok(families[a.family]&&evidenceKinds[a.evidence]&&times[a.time],a.slug);assert.match(a.lenses,/^D?F?V?$/);assert.ok(a.lenses);assert.equal(a.card.length,4);assert.ok(a.card.every(Boolean));assert.ok(a.after.length);assert.ok(!a.related.includes(a.slug),a.slug);assert.match(a.sources[0][0],/pp?\. \d+/);});
+  tools.filter(a=>a.kind==='experiment-tool').forEach(a=>{assert.equal(a.variants.length,3);assert.equal(new Set(a.variants.map(v=>v[0])).size,3);});
+  [...experiments,...tools].forEach(a=>{assert.ok(a.sections.some(s=>s.id==='limits'));assert.ok(!/undefined|NaN/.test(preview(a)));assert.equal(new Set(a.related).size,a.related.length,a.slug);});
+  const category=articles.filter(a=>a.category==='Experiments');assert.equal(groups(category).flatMap(([,items])=>Array.from(items)).length,category.length);
 });
