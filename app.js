@@ -10,19 +10,20 @@
   let saved = readSaved();
   let route = '/';
   const categories = [...new Set(articles.map(article => article.category))];
-  const collections=['Patterns','Methods & techniques','Processes','Glossary','Readings'];
+  const collections=['Patterns','Methods & techniques','Processes','Glossary','Readings','Resources'];
   const collectionOf=article=>article.collection||'Patterns';
   const announce = message => { document.getElementById('announcement').textContent = message; };
   function navigation() {
     const currentArticle=articles.find(a=>route==='/patterns/'+a.slug);
     const allActive = route === '/';
     document.getElementById('library-nav').innerHTML = `<a class="nav-item ${allActive ? 'active' : ''}" href="#/" ${route==='/'?'aria-current="page"':''}>${icon('library')}<span>All entries</span><span class="count">${articles.length}</span></a><a class="nav-item ${route==='/saved'?'active':''}" href="#/saved" ${route==='/saved'?'aria-current="page"':''}>${icon('bookmark')}<span>Saved entries</span><span class="count">${saved.length}</span></a>`;
-    document.getElementById('library-nav').insertAdjacentHTML('beforeend',collections.map((name,i)=>`<a class="nav-item ${route==='/collections/'+encodeURIComponent(name)||(currentArticle&&collectionOf(currentArticle)===name)?'active':''}" href="#/collections/${encodeURIComponent(name)}">${icon(['grid','method','iteration','book','library'][i])}<span>${escape(name)}</span></a>`).join(''));
-    document.getElementById('topic-nav').innerHTML = categories.map((category,i) => `<a class="nav-item ${route==='/topics/'+encodeURIComponent(category)?'active':''}" href="#/topics/${encodeURIComponent(category)}">${icon(['grid','panel','layers','streak','journey','moodboard','scenario','iteration','hypothesis'][i]||'grid')}<span>${escape(category)}</span></a>`).join('');
+    document.getElementById('library-nav').insertAdjacentHTML('beforeend',collections.map((name,i)=>`<a class="nav-item ${route==='/collections/'+encodeURIComponent(name)||(currentArticle&&collectionOf(currentArticle)===name)?'active':''}" href="#/collections/${encodeURIComponent(name)}">${icon(['grid','method','iteration','book','library','resource'][i])}<span>${escape(name)}</span></a>`).join(''));
+    document.getElementById('topic-nav').innerHTML = categories.map((category,i) => `<a class="nav-item ${route==='/topics/'+encodeURIComponent(category)?'active':''}" href="#/topics/${encodeURIComponent(category)}">${icon(({'Data visualisation':'grid','Navigation':'panel','Content & interaction':'layers','Feedback & motivation':'streak','Research & synthesis':'journey','Ideation & making':'moodboard','Futures & strategy':'scenario','Design process':'iteration','Evaluation & learning':'hypothesis','Layout':'layout','Comics & sequential art':'balloon','Icons':'shapes'})[category]||'grid')}<span>${escape(category)}</span></a>`).join('');
   }
   function miniature(kind,article) {
     if (kind === 'concept') return `<img class="glossary-preview" src="${escape(article.photo.src)}" alt="${escape(article.photo.alt)}" loading="lazy">`;
     if (kind === 'reading') return `<img class="reading-cover-preview" src="${escape(article.visual.src)}" alt="${escape(article.visual.alt)}" loading="lazy">`;
+    if (kind === 'pattern') return window.DesignpediaPatternDemos.preview(article);
     if (kind === 'method'||kind==='futures') return window.DesignpediaPreviews.method(article);
     if (kind === 'citations') return '<div class="citation-preview" aria-hidden="true">A claim, connected to its source. <span class="citation-reference-number">1</span><div>1 &nbsp; Source title &nbsp; ↗<br>2 &nbsp; Supporting research &nbsp; ↗</div></div>';
     if (kind === 'timeline') return '<div class="timeline-preview" aria-hidden="true"><span><i></i>10 h</span><span><i></i>4 h</span><span><i></i>3 h</span></div>';
@@ -37,7 +38,7 @@
   function footer() { return '<footer class="collection-footer"><span>A growing collection of design knowledge you can try.</span><a href="#/about">About Designpedia</a></footer>'; }
   function topicCards(list,filter){
     if(!filter||filter==='saved'||collections.includes(filter))return '<div class="pattern-list">'+list.map(card).join('')+'</div>';
-    const groups=[['Patterns',list.filter(a=>!a.collection)],['Techniques',list.filter(a=>a.collection==='Methods & techniques')],['Processes',list.filter(a=>a.collection==='Processes')],['Glossary',list.filter(a=>a.collection==='Glossary')],['Readings',list.filter(a=>a.collection==='Readings')]];
+    const groups=[['Patterns',list.filter(a=>!a.collection)],['Techniques',list.filter(a=>a.collection==='Methods & techniques')],['Processes',list.filter(a=>a.collection==='Processes')],['Glossary',list.filter(a=>a.collection==='Glossary')],['Readings',list.filter(a=>a.collection==='Readings')],['Resources',list.filter(a=>a.collection==='Resources')]];
     return groups.filter(([,items])=>items.length).map(([title,items])=>'<section class="topic-section" aria-label="'+title+'"><h3 class="topic-section-title">'+title+'</h3><div class="pattern-list">'+items.map(card).join('')+'</div></section>').join('');
   }
   function home(filter) {
@@ -73,6 +74,7 @@
     main.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=document.getElementById(link.dataset.jump);target.scrollIntoView({behavior:'auto',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}));
     if(article.kind==='heatmap') heatmap();
     else if(article.kind==='tabs') tabsDemo();
+    else if(article.kind==='pattern') window.DesignpediaPatternDemos.mount(document.getElementById('interactive-example'),{article,icon,announce});
     else if(article.kind==='streaks') window.DesignpediaStreaks.mount(document.getElementById('interactive-example'),{icon});
     else if(article.kind==='timeline') window.DesignpediaTimeline.mount(document.getElementById('interactive-example'),{icon,announce});
     else if(article.kind==='citations') window.DesignpediaCitations.mount(document.getElementById('interactive-example'),{icon,announce});
