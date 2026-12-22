@@ -10,7 +10,7 @@ window.DesignpediaCitations = (() => {
     return `<div class="demo typed-citations"><header class="demo-header"><div><h2>Know the source before you follow it.</h2><p>These pills name what kind of source they are. Point at one for a preview, or press to keep it open.</p></div></header><div class="demo-body"><div class="typed-page"><p>The captain’s logbook was finished by someone else. ${pill('book')} On screen the discovery happens at low tide. ${pill('episode')} The author had planned the second writer from the beginning. ${pill('post')} The handwriting belongs to the lamp keeper. ${pill('missing')}</p></div><div id="typed-preview" class="typed-preview" aria-live="polite"></div></div><footer class="demo-bottom"><span>Colour, icon and words all say the same thing. Invented sources.</span></footer></div>`;
   };
   function mountTyped(root,icon){
-    const area=root.querySelector('#typed-preview'),pills=[...root.querySelectorAll('.typed-cite')];let pinned=null,closing;
+    const area=root.querySelector('#typed-preview'),pills=[...root.querySelectorAll('.typed-cite')];let pinned='book',closing;
     const show=id=>{
       clearTimeout(closing);pills.forEach(el=>el.setAttribute('aria-expanded',String(el.dataset.type===id)));
       const item=typed[id];area.innerHTML=item?`<div class="typed-card"><svg class="typed-art" viewBox="0 0 92 118" aria-hidden="true">${item.art}</svg><div><span class="typed-kind">${item.kind}</span><h3>${item.title}</h3><p>${item.text}</p></div></div>`:'<p class="typed-empty">The preview appears here, away from the sentence you are reading.</p>';
@@ -23,7 +23,7 @@ window.DesignpediaCitations = (() => {
       el.addEventListener('keydown',event=>{if(event.key==='Escape'){pinned=null;show(null);}});
     });
     area.addEventListener('pointerenter',()=>clearTimeout(closing));area.addEventListener('pointerleave',()=>show(pinned));
-    show(null);
+    show(pinned);
   }
   function mount(root,{icon,announce}) {
     const sources=window.Designpedia.articles.find(a=>a.kind==='citations').sources.slice(1,4);
