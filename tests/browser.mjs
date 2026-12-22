@@ -20,7 +20,7 @@ async function noOverflow(label) { assert.ok(await page.evaluate(()=>document.do
 try {
   await route();
   assert.equal(await page.locator('.pattern-card').count(),43);
-  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),28);
+  assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),32);
   await noOverflow('Desktop home');
   await page.screenshot({path:root+'test-results/home-desktop.png',fullPage:true});
   await page.getByRole('button',{name:'Find an entry'}).click();
