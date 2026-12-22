@@ -19,7 +19,7 @@ async function route(path='') {
 async function noOverflow(label) { assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' has page overflow'); }
 try {
   await route();
-  assert.equal(await page.locator('.pattern-card').count(),39);
+  assert.equal(await page.locator('.pattern-card').count(),43);
   assert.equal(await page.locator('.pattern-card .pattern-glyph svg[data-icon-set="hugeicons"]').count(),28);
   await noOverflow('Desktop home');
   await page.screenshot({path:root+'test-results/home-desktop.png',fullPage:true});

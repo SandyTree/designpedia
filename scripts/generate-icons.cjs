@@ -10,7 +10,8 @@ const selected = {
   x: 'Cancel01Icon', plus: 'Add01Icon', check: 'Tick01Icon', book: 'Book01Icon', panel: 'Layout01Icon',
   calendar: 'Calendar03Icon', streak: 'Fire02Icon', disclosure: 'MenuCollapseIcon',
   timeline:'TimelineIcon', activity:'Activity01Icon', reflection:'Layers02Icon', asterisk:'Asterisk02Icon', citation:'LinkSquare02Icon', external:'ArrowUpRight01Icon', method:'Idea01Icon', journey:'Route01Icon', persona:'BookUserIcon', moodboard:'PaintBoardIcon', scenario:'WorkflowCircle01Icon', projection:'ChartLineData01Icon', prototype:'Layers02Icon', iteration:'RepeatIcon', comprehension:'BubbleChatQuestionIcon', hypothesis:'TestTube01Icon', assumption:'CircleQuestionMarkIcon', mapping:'GridViewIcon',
-  recipe:'ChefHatIcon', fade:'TextAlignLeftIcon', timer:'Timer01Icon', group:'UserGroupIcon', crumbs:'ArrowRightDoubleIcon', layout:'DashboardSquare01Icon', comic:'BookOpen01Icon', film:'Film01Icon', balloon:'BubbleChatIcon', shapes:'Shapes01Icon', resource:'FolderLibraryIcon', umbrella:'UmbrellaIcon', droplet:'DropletIcon', plant:'Plant01Icon', pause:'PauseIcon', play:'PlayIcon'
+  recipe:'ChefHatIcon', fade:'TextAlignLeftIcon', timer:'Timer01Icon', group:'UserGroupIcon', crumbs:'ArrowRightDoubleIcon', layout:'DashboardSquare01Icon', comic:'BookOpen01Icon', film:'Film01Icon', balloon:'BubbleChatIcon', shapes:'Shapes01Icon', resource:'FolderLibraryIcon', umbrella:'UmbrellaIcon', droplet:'DropletIcon', plant:'Plant01Icon', pause:'PauseIcon', play:'PlayIcon',
+  inspiration:'SparklesIcon', award:'Award01Icon', school:'Mortarboard01Icon', assets:'Package01Icon'
 };
 const attrName = name => name.replace(/[A-Z]/g, letter => '-'+letter.toLowerCase());
 const escape = value => String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
