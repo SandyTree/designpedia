@@ -1,6 +1,6 @@
 # Designpedia
 
-A small interactive design encyclopedia. The current edition documents calendar heatmaps, segmented timelines, streaks, tabs, and progressive disclosure, with working demonstrations, representative Hugeicons, original explanations, and numbered citation pills.
+A small interactive design encyclopedia. The current edition documents calendar heatmaps, segmented timelines, streaks, tabs, progressive disclosure, layouts, comics techniques, and more, with working demonstrations, representative Hugeicons, original explanations, and numbered citation pills.
 
 ## Run locally
 
@@ -64,3 +64,9 @@ Topic pages group techniques before glossary concepts. The shared reasoning diag
 `futures-content.js` and `futures.js` add the Futures cone, Futures wheel (also called Consequence wheel), and Futures triangle. These topics were discovered in the owner’s Notion; public explanations and readings are independently sourced rather than copied from private notes. `readings-content.js` creates eight dedicated reading pages and resolves recommendations to local pages. Glossary previews use licensed local photographs (see `PHOTO_CREDITS.md`), with credits on the entry pages. Assumptions includes a comparison Venn diagram whose overlap represents shared characteristics, not interchangeable evidence status.
 
 Reading cards and pages use authentic publisher covers, publication artwork, or PDF figures, with source captions. `media.js` adds a film example to Iterative design using Movieclips’ A New Tail and Learning to Fly excerpts from How to Train Your Dragon (2010). The player loads only after a deliberate click; each excerpt retains a direct original link. Browser tests verify selection and embed navigation using an intercepted player, rather than claiming to test YouTube playback.
+
+`patterns-content.js` holds nine pattern entries (icon recipe, faded text preview, countdown chips, overlapping portraits, breadcrumbs, layout types, comic & manga page layouts, panel transitions, and balloons, captions & sound effects) and the Icon library resource. Their demos are in `pattern-demos.js`, `layout-demos.js`, and `icon-library.js`, with styles in `pattern-demos.css`. To add a similar entry, use `kind:'pattern'`, register a demo under the same slug on `DesignpediaPatternDemos.demos`, and add a sketch for its card. All artwork in these demos is original. `tests/patterns-browser.mjs` covers the interactions and narrow layouts.
+
+`comics-content.js` adds twelve entries drawn from a full reading of Scott McCloud’s *Understanding Comics* (1993), and a reading page with a chapter guide. Citations give page numbers from the HarperPerennial paperback. Explanations are in our own words, the demos in `comics-demos.js` are original drawings, and no page, panel, or cover from the book is included. The reading page uses `assets/readings/understanding-comics.svg`, an original illustration labelled as such. `tests/comics-browser.mjs` covers the interactions and narrow layouts.
+
+The Icon library compares ten icons from eight open libraries. `icon-sets.js` and `ICON_SET_LICENSES.md` are generated with `npm run icon-sets`, which downloads pinned packages to a temporary folder. Noun Project and Remix Icon are linked, not reproduced. To show your own icons, grouped by project, add them to `my-icons.js`; the shelf appears once the list has an entry.

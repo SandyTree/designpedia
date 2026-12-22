@@ -6,8 +6,9 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "icons": "node scripts/generate-icons.cjs",
-    "test:browser": "node tests/browser.mjs && node tests/methods-browser.mjs && node tests/library-browser.mjs",
-    "test": "node --test tests/content.test.cjs && node --check app.js && node --check content.js && node --check calendar.js && node --check streaks.js && node --check icons.js && node --check timeline.js && node --check citations.js && node --check methods-content.js && node --check methods.js && node --check concepts.js && node --check previews.js && node --check futures-content.js && node --check futures.js && node --check readings-content.js && node --check media.js"
+    "icon-sets": "node scripts/generate-icon-sets.cjs",
+    "test:browser": "node tests/browser.mjs && node tests/methods-browser.mjs && node tests/library-browser.mjs && node tests/patterns-browser.mjs && node tests/comics-browser.mjs",
+    "test": "node --test tests/content.test.cjs && node --check app.js && node --check content.js && node --check calendar.js && node --check streaks.js && node --check icons.js && node --check timeline.js && node --check citations.js && node --check methods-content.js && node --check methods.js && node --check concepts.js && node --check previews.js && node --check futures-content.js && node --check futures.js && node --check readings-content.js && node --check media.js && node --check patterns-content.js && node --check pattern-demos.js && node --check layout-demos.js && node --check comics-content.js && node --check comics-demos.js && node --check icon-sets.js && node --check my-icons.js && node --check icon-library.js"
   },
   "devDependencies": {
     "@hugeicons/core-free-icons": "4.4.0",
