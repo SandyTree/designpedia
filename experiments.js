@@ -1,6 +1,7 @@
 /* Card drawings, an editable test card for every experiment, and the experiment finder. */
 window.DesignpediaExperimentDemos=(()=>{
-  const {families,evidenceKinds,times,lensNames}=window.DesignpediaExperiments;
+  const {families,evidenceKinds,times}=window.DesignpediaExperiments;
+  const {leadsTo,leadUpTo}=window.DesignpediaTechniqueLinks;
   const {articles}=window.Designpedia;
   const escape=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link=slug=>{const article=articles.find(a=>a.slug===slug);return `<a href="#/patterns/${slug}">${escape(article.title)}</a>`;};
@@ -102,7 +103,6 @@ window.DesignpediaExperimentDemos=(()=>{
   };
   function testCard(root,{article,announce}){
     root.innerHTML=frame('Plan this experiment.','A worked test card. Replace the text with your own.',`
-      <dl class="experiment-profile"><div><dt>Stage</dt><dd>${article.stage}</dd></div><div><dt>Question</dt><dd>${[...article.lenses].map(l=>lensNames[l]).join(', ')}</dd></div><div><dt>Typical time</dt><dd>${times[article.time]}</dd></div><div><dt>Evidence</dt><dd>${evidenceKinds[article.evidence][0]}</dd></div></dl>
       <div class="experiment-card">${fields.map(([label,id])=>`<label for="card-${id}">${label}<textarea id="card-${id}" rows="3" maxlength="600"></textarea></label>`).join('')}</div>
       <div class="experiment-actions"><button type="button" class="demo-action" data-card-copy>Copy as text</button><button type="button" class="demo-action" data-card-clear>Start with an empty card</button></div>
       <fieldset class="experiment-outcome"><legend>Imagine the result</legend><div class="heatmap-segments">${Object.entries(outcomes).map(([id,[label]])=>`<button type="button" data-outcome="${id}" aria-pressed="false">${label}</button>`).join('')}</div></fieldset>
@@ -111,7 +111,7 @@ window.DesignpediaExperimentDemos=(()=>{
     const fill=values=>inputs.forEach((input,i)=>{input.value=values[i];});
     function choose(id){
       root.querySelectorAll('[data-outcome]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.outcome===id)));
-      const suggestions=id==='supported'?article.after:id==='challenged'?['persevere-pivot-kill',...article.before]:['weighing-evidence','choosing-an-experiment'];
+      const suggestions=id==='supported'?leadsTo(article.slug).slice(0,3).map(l=>l.to):id==='challenged'?['persevere-pivot-kill',...leadUpTo(article.slug).slice(0,2).map(l=>l.from)]:['weighing-evidence','choosing-an-experiment'];
       root.querySelector('[data-outcome-text]').innerHTML=id?`<strong>${outcomes[id][1]}</strong> ${outcomes[id][2]} <span class="experiment-next">See: ${suggestions.map(link).join(', ')}.</span>`:'Choose a result to see a reasonable next step.';
     }
     function reset(){fill(article.card);choose(null);}
