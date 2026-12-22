@@ -12,7 +12,7 @@ async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.l
 async function noOverflow(label){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' page overflow');}
 try{
   await page.goto(base+'#/');await page.locator('.collection-links').waitFor();
-  for(const [collection,count] of [['Patterns',15],['Methods & techniques',11],['Processes',1],['Glossary',3],['Readings',8],['Resources',5]]){
+  for(const [collection,count] of [['Patterns',15],['Methods & techniques',22],['Processes',2],['Glossary',3],['Readings',9],['Resources',5]]){
     await page.locator('.collection-links').getByRole('link',{name:collection,exact:true}).click();
     await page.waitForURL('**#/collections/'+encodeURIComponent(collection));
     await page.getByRole('heading',{name:collection,exact:true,level:1}).waitFor();
