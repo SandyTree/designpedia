@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
-for(const file of ['futures-content.js','readings-content.js','patterns-content.js','comics-content.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
+for(const file of ['futures-content.js','readings-content.js','patterns-content.js','comics-content.js','collections-data.js','collections-content.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -77,4 +77,19 @@ test('pattern entries have complete sections, demos and icon data',()=>{
   const {ideas,sets}=context.window.DesignpediaIconSets;assert.equal(ideas.length,10);assert.equal(Object.keys(sets).length,8);
   Object.values(sets).forEach(set=>{assert.equal(set.length,10);set.forEach(([attrs,body])=>{assert.ok(attrs.includes('viewBox'));assert.ok(!/<script|\son\w+=/i.test(body));});});
   context.window.DesignpediaMyIcons.forEach(p=>{assert.ok(p.project);p.icons.forEach(i=>assert.ok(i.name&&i.viewBox&&i.body));});
+});
+
+test('reference collections are complete, sourced and linked to real entries',()=>{
+  const lists=context.window.DesignpediaCollections;const pages=articles.filter(a=>a.kind==='directory');
+  assert.deepEqual(Array.from(pages,a=>a.list).sort(),Object.keys(lists).sort());
+  const allowed={inspiration:{pick:['owner','suggested'],kind:['data','scroll','explain']},awards:{students:['yes','no','unclear'],field:['broad','product','communication','digital']},schools:{region:['norway','nordic','europe','world','online'],levels:['bachelor','master','course']},assets:{type:['mockups','photos','art','illustration','type','3d'],credit:['no','yes','check']}};
+  for(const [name,items] of Object.entries(lists)){
+    assert.equal(new Set(items.map(i=>i.id)).size,items.length);
+    items.forEach(item=>{
+      assert.ok(item.name&&(item.text||item.look),item.id);
+      for(const url of [item.url,item.source])assert.equal(new URL(url).protocol,'https:');
+      for(const [key,values] of Object.entries(allowed[name]))for(const value of [].concat(item[key]))assert.ok(values.includes(value),item.id+' '+key);
+      (item.shows||[]).forEach(slug=>assert.ok(articles.some(a=>a.slug===slug),slug));
+    });
+  }
 });
