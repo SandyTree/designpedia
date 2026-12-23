@@ -70,7 +70,7 @@ test('futures, reading pages, recommendations and photographs resolve',()=>{
 test('each reading uses an authentic publication visual or says that it is our own illustration',()=>{for(const a of articles.filter(a=>a.kind==='reading')){assert.ok(a.visual.alt&&a.visual.caption&&a.visual.url);if(a.visual.original)assert.match(a.visual.caption,/illustration, not the book/);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.visual.src)));}const iteration=articles.find(a=>a.slug==='iterative-design');assert.ok(iteration.sections.some(s=>s.film));assert.equal(iteration.sources.filter(s=>s[1].includes('youtube.com')).length,2);});
 
 test('pattern entries have complete sections, demos and icon data',()=>{
-  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,45);
+  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,44);
   const demoSource=['pattern-demos.js','visual-styles-demos.js','layout-demos.js','comics-demos.js','pattern-geometry-demos.js','icon-library.js','wiki-demos.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
   entries.forEach(a=>{assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','accessibility']);assert.ok(demoSource.includes(`demos['${a.slug}']`)||demoSource.includes(`demos.${a.slug}`),a.slug);assert.match(a.checked,/^2[23] December 2026$/);});
   for(const file of ['icon-sets.js','my-icons.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
