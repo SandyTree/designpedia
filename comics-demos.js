@@ -120,7 +120,10 @@
     slow:['Slowed down','The same toast as the first version, in tiny steps. The wait becomes the story.',[['Toast low in the toaster',kitchen+toaster(-6,0)],['Slightly browner',kitchen+toaster(-6,1)],['Browner still',kitchen+toaster(-4,1)],['Starting to rise',kitchen+toaster(2,2)],['Halfway up',kitchen+toaster(9,2)],['The toast pops up',kitchen+toaster(26,2)]],['moment','moment','moment','moment','action']]
   };
   const kinds=[['moment','Moment to moment'],['action','Action to action'],['subject','Subject to subject'],['scene','Scene to scene'],['aspect','Aspect to aspect'],['non','Non sequitur']];
-  demos['transition-chart']=root=>{
+  /* Panel transitions has two examples: name one gap (layout-demos.js), then count the gaps in a sequence. */
+  const nameTheGap=demos['panel-transitions'];
+  demos['panel-transitions']=page=>{
+    page.innerHTML='<div></div><div></div>';nameTheGap(page.firstChild);const root=page.lastChild;
     const settings={strip:'event'};let tags=[];
     root.innerHTML=frame({title:'Count the gaps.',lead:'Compare three breakfasts. If you would name a gap differently, change it and watch the chart.',
       controls:segments('strip','Sequence',names(strips),'event'),
@@ -331,7 +334,6 @@
     'pictorial-vocabulary':`<path d="M165 8L250 118H80Z" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="158" y="26" width="14" height="14" fill="${RUST}"/><svg x="94" y="76" width="40" height="38" viewBox="30 8 140 156">${catLevels[1]}</svg><svg x="148" y="78" width="36" height="34" viewBox="30 8 140 156">${catLevels[2]}</svg><text x="196" y="108" font-size="15" font-weight="800" fill="${INK}">CAT</text>`,
     'masking-effect':`<path d="M60 122V60L110 26L150 62L196 18L270 74V122Z" fill="#8595ab"/><path d="M60 122V96Q160 70 270 100V122Z" fill="#7b8f62"/><svg x="122" y="30" width="84" height="92" viewBox="140 84 112 148">${walkerSimple}</svg>`,
     'panel-economy':box(24,30,82,68,story[0][1])+`<g fill="none" stroke="#9aa1bd" stroke-width="2" stroke-dasharray="5 5"><rect x="118" y="32" width="38" height="64"/><rect x="168" y="32" width="38" height="64"/></g>`+box(220,30,82,68,story[7][1]),
-    'transition-chart':`<path d="M70 14V112H270" fill="none" stroke="${INK}" stroke-width="2"/><g fill="${BLUE}"><path d="M84 112V98H106V112ZM116 112V30H138V112ZM148 112V76H170V112ZM180 112V88H202V112ZM212 112V104H234V112Z"/></g>`,
     'panel-time':`<g fill="#fff" stroke="${INK}" stroke-width="2.5"><path d="M22 34H72V96H22ZM82 34H236V96H82ZM246 34H304V96H246Z"/></g><g fill="${INK}"><circle cx="138" cy="65" r="4"/><circle cx="158" cy="65" r="4"/><circle cx="178" cy="65" r="4"/></g>`,
     'still-motion':`<g fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"><path d="M50 104Q130 96 190 66M66 86Q130 78 188 54M36 118Q130 112 196 78"/></g>${plane(236,54)}`,
     'expressive-line':`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round"><path d="M30 34Q80 4 120 34T210 34T300 34" stroke-width="4"/><path d="M30 68L48 56L58 80L76 54L90 82L108 56L122 80L142 56L158 82L178 54L194 80L214 56L230 82L250 56L266 78L300 64" stroke-width="3" stroke-linejoin="miter"/><path d="M30 104Q120 96 180 106T300 100" stroke-width="10"/></g>`,
