@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
-for(const file of ['futures-content.js','readings-content.js','patterns-content.js','visual-styles-content.js','comics-content.js','collections-data.js','collections-content.js','experiments-content.js','wiki-patterns-content.js','technique-links.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
+for(const file of ['futures-content.js','readings-content.js','patterns-content.js','visual-styles-content.js','comics-content.js','pattern-geometry-content.js','collections-data.js','collections-content.js','experiments-content.js','wiki-patterns-content.js','technique-links.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -63,16 +63,16 @@ test('methods have complete, linked entries and honest example metadata',()=>{
 });
 
 test('futures, reading pages, recommendations and photographs resolve',()=>{
- assert.equal(articles.filter(a=>a.kind==='futures').length,3);assert.equal(articles.filter(a=>a.kind==='reading').length,9);
+ assert.equal(articles.filter(a=>a.kind==='futures').length,3);assert.equal(articles.filter(a=>a.kind==='reading').length,10);
  for(const a of articles){if(a.readings)for(const r of a.readings)assert.ok(articles.some(item=>item.slug===r.slug&&item.kind==='reading'));if(a.kind==='concept'){assert.ok(a.photo.author&&a.photo.url&&a.photo.license);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.photo.src)));}}
 });
 
 test('each reading uses an authentic publication visual or says that it is our own illustration',()=>{for(const a of articles.filter(a=>a.kind==='reading')){assert.ok(a.visual.alt&&a.visual.caption&&a.visual.url);if(a.visual.original)assert.match(a.visual.caption,/illustration, not the book/);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.visual.src)));}const iteration=articles.find(a=>a.slug==='iterative-design');assert.ok(iteration.sections.some(s=>s.film));assert.equal(iteration.sources.filter(s=>s[1].includes('youtube.com')).length,2);});
 
 test('pattern entries have complete sections, demos and icon data',()=>{
-  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,34);
-  const demoSource=['pattern-demos.js','visual-styles-demos.js','layout-demos.js','comics-demos.js','icon-library.js','wiki-demos.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
-  entries.forEach(a=>{assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','accessibility']);assert.ok(demoSource.includes(`demos['${a.slug}']`)||demoSource.includes(`demos.${a.slug}`),a.slug);assert.equal(a.checked,'22 December 2026');});
+  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,45);
+  const demoSource=['pattern-demos.js','visual-styles-demos.js','layout-demos.js','comics-demos.js','pattern-geometry-demos.js','icon-library.js','wiki-demos.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
+  entries.forEach(a=>{assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','accessibility']);assert.ok(demoSource.includes(`demos['${a.slug}']`)||demoSource.includes(`demos.${a.slug}`),a.slug);assert.match(a.checked,/^2[23] December 2026$/);});
   for(const file of ['icon-sets.js','my-icons.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
   const {ideas,sets}=context.window.DesignpediaIconSets;assert.equal(ideas.length,10);assert.equal(Object.keys(sets).length,8);
   Object.values(sets).forEach(set=>{assert.equal(set.length,10);set.forEach(([attrs,body])=>{assert.ok(attrs.includes('viewBox'));assert.ok(!/<script|\son\w+=/i.test(body));});});
