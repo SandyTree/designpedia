@@ -23,7 +23,7 @@
     access:['The conversation does not need a drawing. Clay, blocks, words, sound, and code can all talk back.','When you design with others, say what you see in the sketch, so that everyone can answer it.'],
     related:['reflection-in-action','reframing','start-with-a-discipline','judging-a-move','iterative-design'],sources:[book('79–85'),book('88–91, 94–95'),book('79, 131–132'),seeing]});
 
-  entry({slug:'reflection-in-action',title:'Reflection-in-action',entryType:'Concept',glyph:'reflection',
+  entry({slug:'reflection-in-action',title:'Reflection-in-action',collection:'Glossary',entryType:'Concept',glyph:'reflection',
     aliases:['reflection on action','knowing in action','tacit knowledge','thinking on your feet','learning by doing','donald schon','schön','reflective practitioner','action-present'],
     description:'Make a pancake that goes wrong. See the moment when skill stops being automatic and thinking begins.',
     definition:'Reflection-in-action means thinking about what you are doing while you can still change it, usually because something surprised you.',
@@ -93,7 +93,7 @@
     access:['Provide something to touch or a spoken walkthrough. Plans are hard to read for many people, sighted or not.','Do not use a medium that shuts out the people whose answer you need.'],
     related:['rapid-prototyping','prototype-path','bodystorming','life-sized-prototype'],sources:[book('157–158'),book('158–159')]});
 
-  articles.push({slug:reading.slug,title:reading.title,author:reading.author,format:'Book',edition:'First published in 1983. Page numbers follow the 1983 printing; other editions may differ.',originalUrl:page,collection:'Readings',entryType:'Book',kind:'reading',glyph:'book',category:'Reading library',
+  articles.push({slug:reading.slug,title:reading.title,author:reading.author,format:'Book',edition:'First published in 1983. Page numbers follow the Basic Books paperback; other editions may differ.',originalUrl:page,collection:'Readings',entryType:'Book',kind:'reading',glyph:'book',category:'Reading library',
     description:'How skilled people think while they work, shown through architecture, psychotherapy, engineering, planning, and management.',
     definition:'Schön argues that skilled work is more than applying theory. People think with their materials, get surprised, and change the problem as they go.',
     aliases:['Donald Schön','Donald Schon','Book','reflective practice','design theory','epistemology of practice'],related:['reflective-conversation','reflection-in-action','reframing','design-domains','virtual-worlds'],

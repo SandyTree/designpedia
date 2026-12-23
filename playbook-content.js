@@ -89,7 +89,7 @@
     when:['Visiting a place for the first time.','Sending several people out and wanting to compare their notes.','Sorting photographs and notes after a visit.'],note:'The five letters are a way to look and not a way to explain. Finding the pattern still comes afterwards.',
     how:[['Look before you talk','Spend ten minutes without asking anybody anything.'],['Take one letter at a time','Or give each person in the team a letter.'],['Note what happens before and after','People arrive from somewhere and leave with something.'],['Collect workarounds','Every home-made fix points to a need that nobody has met.'],['Ask permission','Tell people what you are doing, and ask before taking photographs.']],
     access:['Notice who is missing. A place with stairs hides the people who cannot get in.','Record sound, smell, light, and temperature as well as what you can see.'],
-    related:['day-in-the-life','empathy-map','thinking-maps'],sources:[book('29'),S.aeiou]});
+    related:['day-in-the-life','empathy-map','thinking-maps','thick-description'],sources:[book('29'),S.aeiou]});
 
   entry({slug:'jobs-to-be-done',title:'Jobs to be done',category:'Research & synthesis',glyph:'recipe',
     aliases:['jtbd','job story','when i want to so i can','milkshake','clayton christensen','hire a product','anthony ulwick'],
@@ -109,7 +109,7 @@
     when:['Designing for something people want to do regularly, such as practice, medicine, or exercise.','Understanding why people return, or why they stopped.','Reviewing whether a product takes more attention than it deserves.'],note:'Ask whether people would still want the habit if they saw this canvas. If you would rather not show it to them, change the design.',
     how:[['Start with the inner trigger','Which feeling or moment should lead here? Name it honestly.'],['Make the action small','Remove steps until it can be done when somebody is tired.'],['Reward the goal, and then stop','A good reward finishes something. An endless feed never does.'],['Let people leave','Make it easy to pause, export, and turn the triggers off.']],
     access:['Do not use movement or sound as the only trigger. Let people choose how they are reminded.','Avoid penalties for a missed day. Illness and caring for others interrupt routines.'],
-    related:['streaks','jobs-to-be-done','countdown-chips'],sources:[book('30'),S.hook]});
+    related:['streaks','jobs-to-be-done','three-needs'],sources:[book('30'),S.hook]});
 
   entry({slug:'lead-users',title:'Lead users',category:'Research & synthesis',glyph:'activity',
     aliases:['eric von hippel','extreme users','early adopters','user innovation','workarounds','crossing the chasm','adoption curve'],
@@ -209,7 +209,7 @@
     when:['Designing rooms, services, tools, or anything used while moving.','An idea sounds good but nobody can picture it.','Before building a life-sized prototype.'],note:'Pretending to have a disability does not show what living with one is like. Work with people who know, and pay them.',
     how:[['Mark the space','Tape the walls, doors, and machines on the floor at full size.'],['Use real weight','An empty basket teaches you very little.'],['Play it without explaining','Let one person act while the others watch and write.'],['Stop at every “oh”','Try three other ways from that moment, straight away.'],['Swap roles','The person who waits sees something else than the person who washes.']],
     access:['Taking part must be voluntary. Offer directing, watching, and writing as equal roles.','Clear the floor and use tape that nobody can trip on.'],
-    related:['life-sized-prototype','storyboard-test','reflection-in-action','virtual-worlds'],sources:[book('112'),S.body]});
+    related:['life-sized-prototype','body-percentiles','reflection-in-action','virtual-worlds'],sources:[book('112'),S.body]});
 
   entry({slug:'feedback-capture-grid',title:'Feedback capture grid',category:'Evaluation & learning',glyph:'comprehension',
     aliases:['i like i wish what if','feedback grid','likes wishes questions ideas','plus delta','test notes','critique','retrospective'],

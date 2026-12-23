@@ -25,9 +25,16 @@ try{
       }
     }
     await page.goto(base+'#/topics/'+encodeURIComponent('Inspiration & references'));await page.getByRole('heading',{name:'Inspiration & references',exact:true,level:1}).waitFor();
-    assert.equal(await page.locator('.directory-preview').count(),4);await noOverflow('topic'+width);
+    assert.equal(await page.locator('.directory-preview,.directory-pictures').count(),4);await noOverflow('topic'+width);
     if(width!==320)await page.screenshot({path:`${root}test-results/collection-topic-${width}.png`,fullPage:true});
   }
+  await page.setViewportSize({width:1440,height:1000});await page.mouse.move(0,0);
+  await visit('design-inspiration');const playing=()=>page.locator('.example-media video').evaluateAll(videos=>videos.filter(v=>!v.paused).length);
+  assert.equal(await playing(),0);const toggles=page.locator('[data-preview]');
+  await toggles.nth(0).focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('.example-media video').currentTime>0);assert.equal(await playing(),1);
+  await toggles.nth(1).focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelectorAll('.example-media video')[1].currentTime>0);assert.equal(await playing(),1);
+  await page.keyboard.press('Enter');assert.equal(await playing(),0);
+  await visit('design-awards');assert.equal(await page.locator('.award-cover svg').count(),await page.locator('[data-item]').count());
   await visit('design-schools');await set('region','online');await set('levels','master');assert.equal(await shown(),0);assert.equal(await page.locator('.directory-empty').isVisible(),true);
   await visit('segmented-timelines');assert.equal(await page.locator('#good-examples').getByRole('link',{name:/Histography/}).count(),1);
   await visit('tabs');assert.equal(await page.locator('#good-examples').count(),0);

@@ -7,7 +7,7 @@ try{
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:1000});
     await page.goto(base+'#/collections/Glossary');await page.locator('.glossary-preview').first().waitFor();
-    assert.equal(await page.locator('.glossary-preview').count(),3);assert.equal(await page.locator('.pattern-card .pattern-glyph').count(),0);
+    assert.equal(await page.locator('.glossary-preview').count(),3);assert.equal(await page.locator('.photo-card~.pattern-title .pattern-glyph').count(),0);
     for(const img of await page.locator('.glossary-preview').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.equal(await img.evaluate(el=>el.complete&&el.naturalWidth>0),true);}
     await noOverflow('Glossary '+width);
     for(const slug of ['futures-cone','futures-wheel','futures-triangle']){

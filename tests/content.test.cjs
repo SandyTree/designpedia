@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
-for(const file of ['futures-content.js','readings-content.js','patterns-content.js','visual-styles-content.js','comics-content.js','collections-data.js','collections-content.js','experiments-content.js','wiki-patterns-content.js','playbook-content.js','reflective-content.js','technique-links.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
+for(const file of ['futures-content.js','readings-content.js','patterns-content.js','visual-styles-content.js','comics-content.js','pattern-geometry-content.js','collections-data.js','collections-content.js','experiments-content.js','wiki-patterns-content.js','people-content.js','playbook-content.js','reflective-content.js','technique-links.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -63,20 +63,34 @@ test('methods have complete, linked entries and honest example metadata',()=>{
 });
 
 test('futures, reading pages, recommendations and photographs resolve',()=>{
- assert.equal(articles.filter(a=>a.kind==='futures').length,3);assert.equal(articles.filter(a=>a.kind==='reading').length,11);
+ assert.equal(articles.filter(a=>a.kind==='futures').length,3);assert.equal(articles.filter(a=>a.kind==='reading').length,15);
  for(const a of articles){if(a.readings)for(const r of a.readings)assert.ok(articles.some(item=>item.slug===r.slug&&item.kind==='reading'));if(a.kind==='concept'){assert.ok(a.photo.author&&a.photo.url&&a.photo.license);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.photo.src)));}}
 });
 
 test('each reading uses an authentic publication visual or says that it is our own illustration',()=>{for(const a of articles.filter(a=>a.kind==='reading')){assert.ok(a.visual.alt&&a.visual.caption&&a.visual.url);if(a.visual.original)assert.match(a.visual.caption,/illustration, not the book/);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.visual.src)));}const iteration=articles.find(a=>a.slug==='iterative-design');assert.ok(iteration.sections.some(s=>s.film));assert.equal(iteration.sources.filter(s=>s[1].includes('youtube.com')).length,2);});
 
 test('pattern entries have complete sections, demos and icon data',()=>{
-  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,61);
-  const demoSource=['pattern-demos.js','visual-styles-demos.js','layout-demos.js','comics-demos.js','icon-library.js','wiki-demos.js','playbook-demos.js','reflective-demos.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
+  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,71);
+  const demoSource=['pattern-demos.js','visual-styles-demos.js','layout-demos.js','comics-demos.js','pattern-geometry-demos.js','icon-library.js','wiki-demos.js','playbook-demos.js','reflective-demos.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
   entries.forEach(a=>{assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','accessibility']);assert.ok(demoSource.includes(`demos['${a.slug}']`)||demoSource.includes(`demos.${a.slug}`),a.slug);assert.match(a.checked,/^2[23] December 2026$/);});
   for(const file of ['icon-sets.js','my-icons.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
   const {ideas,sets}=context.window.DesignpediaIconSets;assert.equal(ideas.length,10);assert.equal(Object.keys(sets).length,8);
   Object.values(sets).forEach(set=>{assert.equal(set.length,10);set.forEach(([attrs,body])=>{assert.ok(attrs.includes('viewBox'));assert.ok(!/<script|\son\w+=/i.test(body));});});
   context.window.DesignpediaMyIcons.forEach(p=>{assert.ok(p.project);p.icons.forEach(i=>assert.ok(i.name&&i.viewBox&&i.body));});
+});
+
+test('people models have complete sections, demos and sketches, and the map covers each one once',()=>{
+  const entries=articles.filter(a=>a.kind==='people');assert.equal(entries.length,25);
+  const demoSource=fs.readFileSync(require('node:path').join(__dirname,'../people-demos.js'),'utf8');
+  entries.forEach(a=>{
+    assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','limits']);assert.equal(a.collection,'Glossary');
+    assert.ok(demoSource.includes(`demos['${a.slug}']`)||demoSource.includes(`demos.${a.slug}=`),a.slug+' has no demo');
+    assert.ok(new RegExp(`^    '?${a.slug}'?:`,'m').test(demoSource),a.slug+' has no sketch');
+    assert.ok(!a.related.includes(a.slug),a.slug);
+  });
+  const {bands,problems}=context.window.DesignpediaPeople;const mapped=bands.flatMap(([,,slugs])=>Array.from(slugs));
+  assert.deepEqual([...mapped].sort(),Array.from(entries,a=>a.slug).filter(slug=>slug!=='people-map').sort());
+  Object.values(problems).forEach(([,matches])=>Object.keys(matches).forEach(slug=>assert.ok(mapped.includes(slug),slug)));
 });
 
 test('reference collections are complete, sourced and linked to real entries',()=>{
@@ -104,6 +118,19 @@ test('experiments have complete test cards, drawings, page citations and honest 
   tools.filter(a=>a.kind==='experiment-tool').forEach(a=>{assert.equal(a.variants.length,3);assert.equal(new Set(a.variants.map(v=>v[0])).size,3);});
   [...experiments,...tools].forEach(a=>{assert.ok(a.sections.some(s=>s.id==='limits'));assert.ok(!/undefined|NaN/.test(preview(a)));assert.equal(new Set(a.related).size,a.related.length,a.slug);});
   const category=articles.filter(a=>a.category==='Experiments');assert.equal(groups(category).flatMap(([,items])=>Array.from(items)).length,category.length);
+});
+
+test('inspiration previews and award covers exist and are credited',()=>{
+  const path=require('node:path');const root=path.join(__dirname,'..');const sandbox={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'covers.js'),'utf8'),sandbox);const covers=sandbox.window.DesignpediaCovers;
+  const {inspiration,awards}=context.window.DesignpediaCollections;const credits=fs.readFileSync(path.join(root,'MEDIA_CREDITS.md'),'utf8');
+  for(const item of inspiration){
+    assert.ok(item.media.alt&&item.media.credit,item.id);
+    if(item.media.type==='drawn'){assert.ok(covers.has(item.id),item.id);continue;}
+    for(const type of ['jpg','mp4'])assert.ok(fs.existsSync(path.join(root,'assets/inspiration',item.id+'.'+type)),item.id+'.'+type);
+    assert.ok(credits.includes('`'+item.id+'.mp4`'),item.id+' is credited');
+  }
+  for(const award of awards){assert.ok(award.brief.where,award.id);assert.ok(covers.has(award.id),award.id);}
 });
 
 test('technique links are unique, explained and join real entries, and every experiment is connected',()=>{
