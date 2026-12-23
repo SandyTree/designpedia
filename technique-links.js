@@ -239,5 +239,70 @@ window.DesignpediaTechniqueLinks=(()=>{
       'customer-interviews':'Ask what people expected to find behind the link.'
     }
   });
+  /* Design thinking and reflective practice: the order follows the Playbook's phases; the reasons are ours. */
+  add('designpedia',{
+    'stakeholder-map':{
+      'customer-interviews':'Know whom to invite, and whom you would have forgotten.',
+      'aeiou':'Know whose day to observe.'
+    },
+    'why-how-ladder':{
+      'point-of-view':'Arrive with a problem of a size that one question can hold.',
+      'stakeholder-map':'A wider problem brings in more people. See who they are.'
+    },
+    'customer-interviews':{
+      'empathy-map':'Sort what one person said while you still remember the voice.',
+      'jobs-to-be-done':'Ask about the last time, and find out what the product was hired for.'
+    },
+    'aeiou':{
+      'empathy-map':'Turn notes about a place into one person’s view of it.',
+      'thinking-maps':'Connect what you saw, and look for what causes what.'
+    },
+    'lead-users':{
+      'prototype-path':'Start from an answer that somebody already lives with.',
+      'future-user':'See which needs may still matter when the product is ready.'
+    },
+    'empathy-map':{
+      'personas':'Build the persona on notes, and leave the guesses marked.',
+      'point-of-view':'Use the contradiction in the map as the insight.'
+    },
+    'jobs-to-be-done':{
+      'point-of-view':'Put the job into the question, without a product in it.'
+    },
+    'future-user':{'scenarios':'Give the future story a believable person.'},
+    'thinking-maps':{'nine-windows':'Take the part that causes trouble, and look at it in time and scale.'},
+    'nine-windows':{'point-of-view':'Choose the window where the problem is easiest to solve.'},
+    'point-of-view':{
+      'brainstorming':'Give everybody the same open question.',
+      'reframing':'If the ideas are dull, change what the question is about.'
+    },
+    'brainstorming':{
+      'scamper':'When the ideas run out, change the best one with seven verbs.',
+      'sorting-ideas':'Turn the wall of notes into a few groups.'
+    },
+    'scamper':{'sorting-ideas':'Compare the variations before you fall for one of them.'},
+    'sorting-ideas':{
+      'assumption-mapping':'List what must be true for the favourite to work.',
+      'paper-prototype':'Sketch the two or three ideas that are left.',
+      'bodystorming':'Act out the favourite before anybody builds it.'
+    },
+    'bodystorming':{'life-sized-prototype':'Build the version that your body agreed with.'},
+    'prototype-path':{'feedback-capture-grid':'Collect the reactions to each prototype in the same way.'},
+    'paper-prototype':{'feedback-capture-grid':'Sort what people said about the sketch while they are still in the room.'},
+    'hook-canvas':{'feedback-capture-grid':'Show the loop to the people who would live with it, and write down what they say.'},
+    'feedback-capture-grid':{
+      'iterative-design':'Take one thing from each corner into the next round.',
+      'judging-a-move':'Ask what else the change did, beside what you intended.'
+    },
+    'reframing':{
+      'start-with-a-discipline':'Give the new way of seeing a form that you can test.',
+      'why-how-ladder':'Check how large the problem has become.'
+    },
+    'seeing-as':{'reframing':'A good likeness often brings a new problem with it.'},
+    'start-with-a-discipline':{'reflective-conversation':'A rule gives the situation something to answer.'},
+    'virtual-worlds':{'reflective-conversation':'Choose the medium that can talk back about your question.'},
+    'reflective-conversation':{'judging-a-move':'Decide what to keep from the answer.'},
+    'design-domains':{'judging-a-move':'Look for effects in the domains that nobody mentioned.'},
+    'judging-a-move':{'reflection-in-action':'When the result surprises you, stop while you can still change it.'}
+  });
   return {add,links,leadsTo,leadUpTo,find};
 })();
