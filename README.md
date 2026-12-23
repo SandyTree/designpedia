@@ -35,6 +35,18 @@ This repository is a buildless static website. In **Settings → Pages**, select
 
 Add an entry to the `articles` array in `content.js`, with a unique slug, category, description, definition, sections, related slugs, and source links. Add a demo renderer in `app.js` if it needs an interactive example. Validate related links with `npm test`.
 
+## Page notices and dates
+
+A page that is not finished can carry a notice under its title. Notices live in one list, `notices` in `page-status.js`:
+
+```js
+'personas': ['stub', 'Has one example and one source. It needs steps for making a persona.'],
+```
+
+The first value is `stub`, `cleanup`, `progress` (someone is working on it now), or `recheck` (facts that may be out of date). The second tells readers what is missing. When the page is finished, delete the line: a page without a notice counts as finished. Pages with a notice get a label on their card and are listed at `#/needs-work`.
+
+The “Updated” date on each page comes from Git history. Run `npm run dates` before committing a content change; it rewrites `page-dates.js`. The date changes when the page’s own text, sources, or example change. Tags, related links, styling, and code shared by several examples do not count. A page that is not in the file shows no date. If two branches both changed `page-dates.js`, merge them and run the command again.
+
 ## Behaviour and scope
 
 - No accounts, analytics, database, or server-side code.
@@ -67,6 +79,8 @@ Reading cards and pages use authentic publisher covers, publication artwork, or 
 
 `patterns-content.js` holds nine pattern entries (icon recipe, faded text preview, countdown chips, overlapping portraits, breadcrumbs, layout types, comic & manga page layouts, panel transitions, and balloons, captions & sound effects) and the Icon library resource. Their demos are in `pattern-demos.js`, `layout-demos.js`, and `icon-library.js`, with styles in `pattern-demos.css`. To add a similar entry, use `kind:'pattern'`, register a demo under the same slug on `DesignpediaPatternDemos.demos`, and add a sketch for its card. All artwork in these demos is original. `tests/patterns-browser.mjs` covers the interactions and narrow layouts.
 
+`visual-styles-content.js`, `visual-styles-demos.js`, and `visual-styles.css` add Icon types, Illustration styles, and Game icon conventions. The camera and lighthouse pictures in `assets/icon-types/` and `assets/illustration-styles/` are original: `scripts/draw-style-examples.cjs` draws the vectors and `scripts/render-style-examples.py` renders the 3D versions with Blender. The two pictures in `assets/game-icons/` were made with ChatGPT for the owner’s Wishkeeper project and are labelled as AI-made on the page. `tests/visual-styles-browser.mjs` covers the interactions and checks that no picture covers another on the map.
+
 `comics-content.js` adds twelve entries drawn from a full reading of Scott McCloud’s *Understanding Comics* (1993), and a reading page with a chapter guide. Citations give page numbers from the HarperPerennial paperback. Explanations are in our own words, the demos in `comics-demos.js` are original drawings, and no page, panel, or cover from the book is included. The reading page uses `assets/readings/understanding-comics.svg`, an original illustration labelled as such. `tests/comics-browser.mjs` covers the interactions and narrow layouts.
 
 The Icon library compares ten icons from eight open libraries. `icon-sets.js` and `ICON_SET_LICENSES.md` are generated with `npm run icon-sets`, which downloads pinned packages to a temporary folder. Noun Project and Remix Icon are linked, not reproduced. To show your own icons, grouped by project, add them to `my-icons.js`; the shelf appears once the list has an entry.
@@ -74,3 +88,11 @@ The Icon library compares ten icons from eight open libraries. `icon-sets.js` an
 The Resources collection also holds four filterable reference lists: Design worth studying, Design awards, Design schools & courses, and Assets & mockups. Their entries live in `collections-data.js`, one line each, with the page where the details were checked. `collections-content.js` has the articles, and `collections.js` and `collections.css` render them. In the inspiration list, `pick:'owner'` marks the site owner’s own choices and `pick:'suggested'` marks proposals; `shows` links an example to the entries it demonstrates, which then list it under Good examples. Fees, licences and programmes change, so update the checked date in `collections.js` and `collections-content.js` when you recheck them.
 
 `experiments-content.js`, `experiments.js`, and `experiments.css` add the Experiments topic: 44 experiments and 15 process tools summarised in original words from Bland & Osterwalder, *Testing Business Ideas* (2020), with page citations. Each experiment has an editable test card with an invented example, and “Choosing an experiment” filters them by question, time, and evidence. Time bands and kinds of evidence are Designpedia’s simplification. The book’s text, templates, rating tables, and illustrations are not reproduced; the card drawings are original.
+
+`wiki-patterns-content.js` holds nine entries based on templates Dora built for the Jaadugar wiki: traceable relationship chart, provenance chain, interactive story map, appearances grid, coverage bar, script swap, derivation chain, inline spoiler, and sparse date timeline. Their demos are in `wiki-demos.js`, with styles in `wiki-demos.css`; they share one invented story and use original artwork only. Typed source pills with previews extend the existing citation pills entry in `citations.js`. `tests/wiki-browser.mjs` covers the interactions and narrow layouts.
+
+`technique-links.js` records how techniques connect: which one can lead to another, and what it contributes. `technique-map.js` and `technique-map.css` turn those links into “Where it fits” on each connected entry and the experiment map on “Experiment map & sequences”. The experiment links are a selection of the book’s pairings with reasons in our own words. To connect other techniques, add links with `DesignpediaTechniqueLinks.add()`; the chain then appears on both entries.
+
+`reading-coverage.js` lists the documented techniques and concepts on every reading page. Entries that cite or recommend a reading are found automatically. For ideas a source names but our entry does not cite, add them to `covers` after checking the source.
+
+Before adding an entry, search for its idea and other names first, and extend the existing entry if there is one. `npm test` fails when two entries share a title.

@@ -150,5 +150,5 @@ window.DesignpediaPatternDemos=(() => {
     if(article.slug==='icon-library')return `<div class="icon-preview" aria-hidden="true">${['lucide','phosphor','heroicons','material'].flatMap(id=>[0,3,6].map(i=>{const [attrs,body]=window.DesignpediaIconSets.sets[id][i];return `<svg ${attrs}>${body}</svg>`;})).join('')}</div>`;
     return `<svg class="technique-preview" viewBox="0 0 330 130" aria-hidden="true">${sketches[article.slug]}</svg>`;
   }
-  return {demos,sketches,frame,segments,range,bind,preview,mount(root,context){demos[context.article.slug](root,context);}};
+  return {demos,frame,segments,range,bind,preview,portrait,sketches,people:portraits.map(p=>p[0]),mount(root,context){demos[context.article.slug](root,context);}};
 })();

@@ -38,7 +38,7 @@
     when:['Agreeing on an illustration style before anyone draws it.','Sorting a moodboard by how its images communicate.','Checking whether a brand’s icons, photographs, and lettering belong together or contrast deliberately.'],note:'The position is a judgement, and people will disagree by a little. The discussion is more useful than the exact spot.',
     decisions:[['Place references before your own work','Put five or six examples on the map first, so that the corners mean the same thing to everyone.'],['Mark a range','Outline the area that a project may use. A single point is too strict for a whole product.'],['Give each distance a reason','A photograph beside a flat icon can work well when the contrast tells people something.'],['Look at the empty areas','They show where competitors, or your own habits, have not been.']],
     access:['Do not let the most abstract version carry information by itself.','Provide the map as a list too: name each item and say which corner it is closest to.','Lettering that has moved towards pure shape still needs readable text somewhere.'],accessRefs:{0:[2]},
-    related:['iconic-abstraction','moodboards','expressive-line'],sources:[book('50–57'),S.images]});
+    related:['iconic-abstraction','illustration-styles','moodboards','expressive-line'],sources:[book('50–57'),S.images]});
 
   entry({slug:'masking-effect',title:'Masking effect',glyph:'group',
     aliases:['masking','identification','simple character detailed background','avatar','mascot','clear line','manga','scott mccloud','comics'],
@@ -108,7 +108,7 @@
     when:['Adding a feeling to a very simple face or object.','Drawing states for a mascot, reaction, or sticker.','Showing invisible qualities in a diagram, such as heat, noise, or signal.'],note:'A new symbol has no meaning until people have learned it. Introduce it with a word the first few times.',
     decisions:[['Borrow before inventing','Use a known mark if one exists, and check what it means to your audience.'],['Let the subject decide','The same mark means heat, smell, or anger depending on what it touches. Change one of them if both readings are possible.'],['Place it at the source','Drops beside the forehead are nerves. On the cheek they are tears.'],['Use one at a time','Two symbols can cancel each other out.'],['Draw it in the same hand','Match the line of the rest of the picture.']],
     access:['Put the meaning in the text equivalent: “embarrassed”, and not “three drops”.','Pair symbols with words when they carry information.','Test them across languages and cultures before you rely on them.'],accessRefs:{0:[2],1:[3]},
-    related:['comic-lettering','expressive-line','icon-recipe'],sources:[book('127–131'),S.images,S.icons]});
+    related:['comic-lettering','expressive-line','game-icon-conventions','icon-recipe'],sources:[book('127–131'),S.images,S.icons]});
 
   entry({slug:'word-picture-combinations',title:'Seven ways to combine words & pictures',glyph:'balloon',
     aliases:['word specific','picture specific','duo-specific','additive','parallel','montage','interdependent','captions','image and text','storytelling','slides','scott mccloud','comics'],
