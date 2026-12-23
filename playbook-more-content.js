@@ -47,7 +47,7 @@
     when:['A measure is followed by a new problem in the opposite direction.','People press, book, or order again because nothing seems to happen.','You are choosing how quickly a product or an organisation should react to its numbers.'],note:'A map shows that a loop exists. Only its behaviour over time shows whether the loop is calm.',
     how:[['Name the goal and the gap','Who compares what with what? Different people can have different goals for the same thing.'],['Find the delay','Ask how long it takes before an action can be noticed by the one who acted.'],['Shorten the delay, or show it','If the result cannot come sooner, show that the action was received.'],['Then try a smaller reaction','Correct a part of the gap and wait. It feels slow and often gets there first.']],
     access:['Give the reading in words next to the curve, with the number of swings.','Tell people that an action was received in more than one way, such as text and sound.'],
-    related:['thinking-maps','action-cycle','mental-models','experiment-rhythm'],sources:[book('215'),S.meadows]});
+    related:['feedback','thinking-maps','action-cycle','mental-models','experiment-rhythm'],sources:[book('215'),S.meadows]});
 
   entry({slug:'backcasting',title:'Backcasting',category:'Futures & strategy',glyph:'projection',
     aliases:['retropolation','pictures of the future','preferred future','vision','work backwards','future scenario','strategic foresight','roadmap'],

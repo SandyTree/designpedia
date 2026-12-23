@@ -19,10 +19,7 @@ window.DesignpediaStatus=(() => {
     'reading-futures-toolkit':['stub','It is a short pointer to the guide, without notes on its contents.'],
     'reading-six-pillars':['stub','It is a short pointer to the article, without notes on its contents.'],
     'reading-critical-hypotheses':['stub','It is a short pointer to the source, without notes on its contents.'],
-    'reading-framework-for-innovation':['stub','It is a short pointer to the source, without notes on its contents.'],
-    'reading-when-cultures-collide':['stub','We could not open the book yet. This page follows public descriptions of its model, and needs notes from the book itself.'],
-    'reading-third-culture-kids':['progress','Notes cover the book up to page 105. The later chapters are still to be read.'],
-    'lewis-model':['stub','It follows public descriptions of the model, and still has to be checked against the book.']
+    'reading-framework-for-innovation':['stub','It is a short pointer to the source, without notes on its contents.']
   };
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const escape=text=>String(text).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

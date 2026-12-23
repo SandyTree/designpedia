@@ -80,7 +80,7 @@ test('pattern entries have complete sections, demos and icon data',()=>{
 });
 
 test('people models have complete sections, demos and sketches, and the map covers each one once',()=>{
-  const entries=articles.filter(a=>a.kind==='people');assert.equal(entries.length,25);
+  const entries=articles.filter(a=>a.kind==='people');assert.equal(entries.length,31);
   const demoSource=fs.readFileSync(require('node:path').join(__dirname,'../people-demos.js'),'utf8');
   entries.forEach(a=>{
     assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','limits']);assert.equal(a.collection,'Glossary');
