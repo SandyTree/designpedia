@@ -3,7 +3,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));const base=process.env.
 const browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
 await mkdir(root+'test-results',{recursive:true});
 const slugs=['icon-recipe','faded-text-preview','countdown-chips','overlapping-portraits','breadcrumbs','layout-types','comic-page-layouts','panel-transitions','comic-lettering','icon-library'];
-async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.locator('.pattern-demo').waitFor();}
+async function visit(slug){await page.goto(base+'#/patterns/'+slug);await page.locator('.pattern-demo').first().waitFor();}
 async function noOverflow(label){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' overflows');}
 const set=(key,option)=>page.locator(`[data-set="${key}"][data-option="${option}"]`).click();
 const slide=(key,value)=>page.locator(`[data-range="${key}"]`).evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},String(value));
