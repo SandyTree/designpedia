@@ -12,7 +12,7 @@ const selected = {
   cleanup:'CleaningBucketIcon', progress:'ConstructionIcon', recheck:'TimeQuarterPassIcon',
   timeline:'TimelineIcon', activity:'Activity01Icon', reflection:'Layers02Icon', asterisk:'Asterisk02Icon', citation:'LinkSquare02Icon', external:'ArrowUpRight01Icon', method:'Idea01Icon', journey:'Route01Icon', persona:'BookUserIcon', moodboard:'PaintBoardIcon', scenario:'WorkflowCircle01Icon', projection:'ChartLineData01Icon', prototype:'Layers02Icon', iteration:'RepeatIcon', comprehension:'BubbleChatQuestionIcon', hypothesis:'TestTube01Icon', assumption:'CircleQuestionMarkIcon', mapping:'GridViewIcon',
   recipe:'ChefHatIcon', fade:'TextAlignLeftIcon', timer:'Timer01Icon', group:'UserGroupIcon', crumbs:'ArrowRightDoubleIcon', layout:'DashboardSquare01Icon', comic:'BookOpen01Icon', film:'Film01Icon', balloon:'BubbleChatIcon', shapes:'Shapes01Icon', gamepad:'GameController01Icon', resource:'FolderLibraryIcon', umbrella:'UmbrellaIcon', droplet:'DropletIcon', plant:'Plant01Icon', pause:'PauseIcon', play:'PlayIcon',
-  inspiration:'SparklesIcon', award:'Award01Icon', school:'Mortarboard01Icon', assets:'Package01Icon',
+  inspiration:'SparklesIcon', award:'Award01Icon', school:'Mortarboard01Icon', assets:'Package01Icon', cost:'Coins01Icon', place:'Location01Icon', warning:'Alert02Icon',
   tree:'HierarchySquare01Icon', chain:'Link04Icon', map:'MapsIcon', cells:'GridTableIcon', coverage:'Exchange01Icon', translate:'TranslateIcon', river:'GitMergeIcon', hide:'ViewOffIcon', points:'GitCommitIcon'
 };
 const attrName = name => name.replace(/[A-Z]/g, letter => '-'+letter.toLowerCase());
