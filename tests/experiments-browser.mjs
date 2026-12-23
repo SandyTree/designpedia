@@ -31,6 +31,20 @@ try{
     await page.locator('[data-experiment-reset]').click();assert.equal(await page.locator('.experiment-results li').count(),44);
     await page.screenshot({path:`${root}test-results/experiment-finder-${width}.png`,fullPage:true});
   }
+  await page.setViewportSize({width:1440,height:1000});
+  await visit('simple-landing-page');assert.equal(await page.locator('.technique-fit>div').count(),4);assert.equal(await page.locator('.chain-side').count(),2);
+  await page.locator('.chain-after summary').click();assert.equal(await page.locator('.chain-after li').count(),await page.evaluate(()=>window.DesignpediaTechniqueLinks.leadsTo('simple-landing-page').length));await noOverflow('Open chain');
+  await page.screenshot({path:`${root}test-results/technique-chain.png`,fullPage:true});
+  await page.getByRole('link',{name:'See it on the experiment map'}).click();await page.locator('[data-node="simple-landing-page"][data-role="selected"]').waitFor();
+  assert.equal(await page.locator('[data-node]').count(),44);assert.ok(await page.locator('.map-lines path.line-after').count()>3);
+  await page.locator('[data-node="technical-spike"]').click();assert.ok((await page.locator('.map-detail h3').textContent()).includes('Technical spike'));
+  await page.locator('[data-lens="F"]').click();assert.ok(await page.locator('.map-node.muted').count()>10);
+  for(const i of [0,1,2]){await page.locator(`[data-route="${i}"]`).click();assert.equal(await page.locator('[data-role="route"]').count(),6);assert.equal(await page.locator('.map-route li').count(),6);}
+  await page.screenshot({path:`${root}test-results/experiment-route.png`,fullPage:true});
+  await page.locator('[data-map-reset]').click();assert.equal(await page.locator('[data-node="simple-landing-page"]').getAttribute('data-role'),'selected');
+  await page.locator('[data-go]').first().click();assert.equal(await page.locator('[data-role="selected"]').count(),1);
+  const readings=await page.evaluate(()=>window.Designpedia.articles.filter(a=>a.kind==='reading').map(a=>[a.slug,window.DesignpediaReadingCoverage.entriesOf(a).length]));
+  for(const [slug,count] of readings){await visit(slug);assert.equal(await page.locator('.reading-coverage li').count(),count,slug);await noOverflow(slug);}
   await page.locator('[data-search]').click();await page.locator('#search-input').fill('a/b test');await page.locator('.search-result').first().click();await page.waitForURL('**#/patterns/split-test');
   assert.deepEqual(errors,[]);console.log('PASS: 59 experiment entries, editable test cards, outcomes, finder filters, topic groups and search across desktop and phone.');
 }finally{await browser.close();}

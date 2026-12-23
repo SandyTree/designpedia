@@ -40,24 +40,21 @@
     use:['Learning the language and priorities of a narrowly defined group before designing for it.','Checking whether your ranking of people’s problems resembles theirs.'],
     steps:[['Script around past events','Ask for the last time something happened, what prompted it, and how it was solved. Save any ranking exercise for after the stories.'],['Work in pairs','One person asks and follows up. The other writes exact quotes and notes body language. Screen people first so you speak to the right group.'],['Debrief, then sort','Leave about fifteen minutes between sessions to compare notes and adjust the script. Cluster the quotes afterwards. The book suggests 15–20 interviews.']],
     limit:'People describe intentions more generously than they act on them. Treat interviews as direction, and follow them with something that observes behaviour. Pitching your solution turns the conversation into a sales call.',
-    card:['Workshop organisers find rescheduling harder than recruiting participants.','Interview 15 organisers about the last time a date had to change.','The problem each person ranks first, after telling their own story.','At least 10 of 15 rank rescheduling among their top three.'],
-    before:['discussion-forum-analysis','search-trend-analysis'],after:['day-in-the-life','discovery-survey','paper-prototype']});
+    card:['Workshop organisers find rescheduling harder than recruiting participants.','Interview 15 organisers about the last time a date had to change.','The problem each person ranks first, after telling their own story.','At least 10 of 15 rank rescheduling among their top three.']});
   add('Exploration','expert-stakeholder-interviews','Expert stakeholder interviews','115','DV',2,'say',{
     aliases:['stakeholder interviews','internal interviews','buy-in'],
     definition:'An expert stakeholder interview asks people inside your own organisation what they need an initiative to achieve, and what would stop them from supporting it.',
     use:['Finding strategic constraints before they surface as objections.','Separating polite interest from support that comes with time or money.'],
     steps:[['List who can stop or speed the work','Include legal, safety, finance, and support as well as sponsors.'],['Ask what success would look like to them','Use the same open questions as a customer interview, and note where their answers conflict.'],['Ask for a small action','Request an introduction, a dataset, or an hour of someone’s time. Actions show more than approval does.']],
     limit:'Stakeholders can tell you what the organisation wants. They cannot stand in for customers, and their agreement is not evidence of demand.',
-    card:['The venue team will share live room availability if we reduce phone calls.','Interview five people who manage rooms and bookings.','How many offer access to real availability data.','At least three arrange access within two weeks.'],
-    before:[],after:['customer-support-analysis','sales-force-feedback']});
+    card:['The venue team will share live room availability if we reduce phone calls.','Interview five people who manage rooms and bookings.','How many offer access to real availability data.','At least three arrange access within two weeks.']});
   add('Exploration','partner-supplier-interviews','Partner & supplier interviews','114','FV',2,'works',{
     aliases:['partner interviews','supplier interviews','key partner bids'],
     definition:'A partner and supplier interview explores whether the outside help an idea depends on is available, on terms that could work.',
     use:['Testing feasibility when you do not plan to do everything in-house.','Replacing guessed costs with quotes.'],
     steps:[['Name the gap','Write down the activity or resource you cannot, or do not want to, provide yourselves.'],['Interview several candidates','Describe the need rather than your preferred solution. Ask about capacity, limits, and past work.'],['Request a bid','Compare how many partners you spoke to with how many made an offer. A bid says more than enthusiasm.']],
     limit:'A bid is not a contract. Check that a partner can deliver what they describe, because the interview only records the claim.',
-    card:['Local studios will host overflow workshops for a fixed fee.','Interview eight studios and ask each for a written offer.','Number of written offers, and the fee in each.','Four offers at or below the fee our prices can carry.'],
-    before:['data-sheet'],after:['letter-of-intent','technical-spike']});
+    card:['Local studios will host overflow workshops for a fixed fee.','Interview eight studios and ask each for a written offer.','Number of written offers, and the fee in each.','Four offers at or below the fee our prices can carry.']});
   add('Exploration','day-in-the-life','A day in the life','116–121','D',2,'do',{
     aliases:['day in the life','ethnography','shadowing','follow me home','contextual observation'],
     definition:'A day in the life follows people through their ordinary routine, with their consent, to see what they do instead of relying on what they remember.',
@@ -65,15 +62,14 @@
     steps:[['Agree the ground rules','Choose the place, clear several hours, decide how to take notes, and agree how you will avoid steering what happens.'],['Get consent','Explain why you are observing. Ask the person, and the manager of the place if there is one.'],['Watch first, ask later','Log time, activity, difficulty, and your interpretation in separate columns. Hold questions until the observation is over.']],
     limit:'Being watched can change behaviour, and a few observed days do not show how common something is. Observing people without permission is not an acceptable shortcut.',
     card:['Organisers keep a second, private list of participants outside the booking tool.','Observe four organisers for half a day each, with consent.','Every time a separate list is opened or updated.','At least three of the four rely on one.'],
-    before:['customer-support-analysis','discussion-forum-analysis'],after:['storyboard-test','web-traffic-analysis'],related:['user-journeys']});
+    related:['user-journeys']});
   add('Exploration','discovery-survey','Discovery survey','122–125','DV',2,'say',{
     aliases:['open-ended survey','exploratory questionnaire'],
     definition:'A discovery survey uses open questions to collect experiences in people’s own words from more people than you could interview.',
     use:['Widening a small set of interview insights.','Finding people who are willing to talk further.'],
     steps:[['Build on earlier conversations','Use what interviews taught you to choose a few open questions about real events.'],['Plan the numbers backwards','The book suggests assuming that 10–20% will respond. Set start and end dates.'],['Sort before you label','Group the answers by similarity, then name the groups. Choose one to three themes to explore next.']],
     limit:'You cannot follow up on an interesting answer in the moment, and the people who respond may differ from those who do not. It shows what people say, not what they will do.',
-    card:['Participants miss changed dates because the message arrives in the wrong place.','Ask 300 past participants to describe the last change they missed.','Themes in the free-text answers.','“Did not see the message” is one of the three largest themes.'],
-    before:['customer-interviews','speed-boat'],after:['search-trend-analysis','paper-prototype']});
+    card:['Participants miss changed dates because the message arrives in the wrong place.','Ask 300 past participants to describe the last change they missed.','Themes in the free-text answers.','“Did not see the message” is one of the three largest themes.']});
 
   /* Data analysis */
   add('Data analysis','search-trend-analysis','Search trend analysis','126–129','DV',1,'do',{
@@ -82,40 +78,35 @@
     use:['Estimating how widespread a problem is, using your own research instead of a purchased report.','Finding the words people use before you write an ad or a headline.'],
     steps:[['List the problems, not your product','Write phrases for the task, the frustration, and dissatisfaction with current options.'],['Fix the place and period','Compare several phrases within the same region and dates. Save the results with your notes.'],['Look for a problem worth solving','Choose the few phrases with meaningful volume and explore them with another experiment.']],
     limit:'Low volume may only mean that people do not search for this. Specialist, business-to-business, and offline problems leave little trace. A search also does not reveal why someone searched.',
-    card:['People actively look for help with moving a booked class.','Compare monthly searches for six related phrases in Norway.','Relative volume over the past twelve months.','At least one rescheduling phrase reaches half the volume of our baseline phrase.'],
-    before:['customer-interviews','discussion-forum-analysis'],after:['online-ad','simple-landing-page']});
+    card:['People actively look for help with moving a booked class.','Compare monthly searches for six related phrases in Norway.','Relative volume over the past twelve months.','At least one rescheduling phrase reaches half the volume of our baseline phrase.']});
   add('Data analysis','web-traffic-analysis','Web traffic analysis','130–133','DV',3,'do',{
     aliases:['web analytics','funnel analysis','drop-off analysis','heat map analysis'],
     definition:'Web traffic analysis studies how people move through an existing site to find where they continue, hesitate, or leave.',
     use:['Locating the step where a flow loses people.','Comparing visitors who arrive from different sources.'],
     steps:[['Choose one outcome','Name the event that matters, such as a completed booking, and list the steps that lead to it.'],['Measure each step','Record how many people reach it and how many leave. Allow weeks rather than days.'],['Ask why','Take the largest loss to interviews or a survey before redesigning anything.']],
     limit:'Analytics record what happened and stay silent about the reason. The method needs an existing site with real traffic, and measurement must respect consent and privacy rules.',
-    card:['People abandon the booking at the date step, not at payment.','Track the four booking steps for six weeks.','Share of visitors leaving at each step.','The date step accounts for more than half of all exits.'],
-    before:['simple-landing-page','single-feature-mvp'],after:['split-test','validation-survey']});
+    card:['People abandon the booking at the date step, not at payment.','Track the four booking steps for six weeks.','Share of visitors leaving at each step.','The date step accounts for more than half of all exits.']});
   add('Data analysis','discussion-forum-analysis','Discussion forum analysis','134–137','D',1,'do',{
     aliases:['forum analysis','community research','workaround analysis'],
     definition:'Discussion forum analysis reads public conversations about a product or problem to find unmet needs, particularly the workarounds people have built for themselves.',
     use:['Finding gaps in your own product or a competitor’s.','Preparing better interview questions.'],
     steps:[['Write the questions first','Decide what would count as an unmet need before you begin to read.'],['Collect with context','Save the thread, its date, its tone, and any workaround that is described.'],['Contact people carefully','Ask a few posters whether they would talk. Follow the community’s rules about research.']],
     limit:'Frequent posters are not typical users. A feature request is a clue to an underlying problem, not a specification. A homemade workaround is stronger evidence than a complaint.',
-    card:['Organisers combine spreadsheets and chat groups to manage waiting lists.','Review 60 threads in two organiser communities.','Number of threads that describe a self-made workaround.','At least 12 threads describe one.'],
-    before:['customer-support-analysis','sales-force-feedback'],after:['customer-interviews','search-trend-analysis']});
+    card:['Organisers combine spreadsheets and chat groups to manage waiting lists.','Review 60 threads in two organiser communities.','Number of threads that describe a self-made workaround.','At least 12 threads describe one.']});
   add('Data analysis','sales-force-feedback','Sales force feedback','138–141','D',1,'say',{
     aliases:['sales feedback','near misses','win loss review'],
     definition:'Sales force feedback gathers what sellers hear from customers, including the reasons that nearly stopped a sale that did go through.',
     use:['Learning about objections in a business that sells through people.','Separating the needs of the buyer, the user, and the person who recommends.'],
     steps:[['Ask specific questions','Ask which problems customers raise, and keep decision makers, budget holders, and influencers apart.'],['Collect near misses','For recent successful sales, record what almost prevented each one.'],['Request the evidence','Ask for call notes and emails, so that recollection can be compared with a record.']],
     limit:'Sellers remember memorable customers, and may favour features that make selling easier. Treat requests as clues to a need.',
-    card:['Schools almost decline because invoicing is unclear.','Review the last 20 school sales with the people who made them.','Reason given for each near miss.','Invoicing appears in at least six of the twenty.'],
-    before:['customer-interviews','expert-stakeholder-interviews'],after:['buy-a-feature','split-test']});
+    card:['Schools almost decline because invoicing is unclear.','Review the last 20 school sales with the people who made them.','Reason given for each near miss.','Invoicing appears in at least six of the twenty.']});
   add('Data analysis','customer-support-analysis','Customer support analysis','142–145','D',1,'say',{
     aliases:['support ticket analysis','help desk data'],
     definition:'Customer support analysis looks for patterns in questions, complaints, and requests you have already received.',
     use:['Starting from evidence you own before collecting more.','Choosing what to observe or ask about next.'],
     steps:[['Set a period and a question','Decide what you are looking for so that vivid tickets do not take over.'],['Sort by underlying problem','Group by what the person was trying to do, not by the feature they mentioned.'],['Compare with the support team','Ask what is missing from the written record, then plan an experiment for the largest gap.']],
     limit:'Support data covers people who are already customers and chose to write. Those who gave up are absent. Remove personal details before sharing examples.',
-    card:['Most date-change tickets are really about uncertainty, not permission.','Categorise three months of tickets that mention dates.','Share that ask “did it work?” rather than “may I?”.','More than half ask for confirmation.'],
-    before:['customer-interviews','expert-stakeholder-interviews'],after:['speed-boat','web-traffic-analysis']});
+    card:['Most date-change tickets are really about uncertainty, not permission.','Categorise three months of tickets that mention dates.','Share that ask “did it work?” rather than “may I?”.','More than half ask for confirmation.']});
 
   /* Interest discovery */
   add('Interest discovery','online-ad','Online ad test','146–151','D',2,'do',{
@@ -124,16 +115,14 @@
     use:['Comparing which promise earns attention.','Bringing people to another experiment, such as a landing page.'],
     steps:[['Match the channel to the person','Use search ads for people already looking for a solution. Use targeted social ads for people who have the problem but are not searching.'],['Prepare a matching destination','The page behind the ad should repeat the same promise and offer one next step.'],['Watch daily and pause early','Set a budget, compare the click rate with your industry, and revise the ad if you are paying for silence.']],
     limit:'A click is a small gesture. It becomes more meaningful when combined with what people do on the page. Do not promise something you could not offer.',
-    card:['“Move your class in two taps” earns more interest than “Flexible booking”.','Show both ads to the same audience for one week.','Click-through rate for each promise.','The specific promise gets at least 1.5 times the clicks.'],
-    before:['search-trend-analysis','product-box'],after:['simple-landing-page','split-test']});
+    card:['“Move your class in two taps” earns more interest than “Flexible booking”.','Show both ads to the same audience for one week.','Click-through rate for each promise.','The specific promise gets at least 1.5 times the clicks.']});
   add('Interest discovery','link-tracking','Link tracking','152–155','DV',2,'do',{
     aliases:['tracked link','click tracking','campaign url'],
     definition:'Link tracking gives each link its own identifier, so you can see which message or channel led someone to act.',
     use:['Comparing channels that lead to the same page.','Adding a behavioural measure to an email, ad, or document.'],
     steps:[['Write one clear action','People should know what they will get by following the link.'],['Give each placement its own link','Check that every one is recorded before you publish.'],['Compare clicks with what follows','Look at behaviour on the destination, not only at the number of arrivals.']],
     limit:'You learn that someone clicked, not why. Tell people about tracking where the law or good manners require it, and collect no more than you need.',
-    card:['A reminder message prompts more early changes than the confirmation email does.','Put a separate tracked link in each message.','Clicks per message delivered.','The reminder reaches twice the click rate.'],
-    before:['customer-interviews'],after:['split-test','email-campaign-test']});
+    card:['A reminder message prompts more early changes than the confirmation email does.','Put a separate tracked link in each message.','Clicks per message delivered.','The reminder reaches twice the click rate.']});
   add('Interest discovery','feature-stub','Feature stub','156–159','D',1,'do',{
     aliases:['fake door','painted door','button test','fake door test'],
     definition:'A feature stub adds the entry point of a feature that does not exist yet. People who select it are told so, and may be asked how interested they are.',
@@ -141,39 +130,35 @@
     steps:[['Put it where the need arises','Style the button like the rest of the product.'],['Explain immediately','Say that the feature is not ready. Offer a “learn more” link and an optional short survey, each a slightly stronger signal.'],['Make it easy to turn off','Test the switch first, watch closely, and stop within one to three days.']],
     limit:'Every person who selects it is briefly disappointed, so keep it short and never use it for something people depend on. The book suggests aiming for 15% on the button and 5% on “learn more”. Treat those as rules of thumb.',
     card:['Organisers want to offer a waiting list.','Add “Start a waiting list” to full workshops for two days.','Share of organisers who select it, then ask to learn more.','15% select it and 5% continue.'],
-    before:['customer-support-analysis','discussion-forum-analysis'],after:['paper-prototype','clickable-prototype'],related:['buy-a-feature']});
+    related:['buy-a-feature']});
   add('Interest discovery','404-test','404 test','160–161','D',1,'do',{
     aliases:['404','broken link test','dead link test'],
     definition:'A 404 test is the bluntest form of a feature stub: a link with nothing behind it. Interest is counted as the number of “page not found” errors.',
     use:['Settling a small question within hours, when even a simple message would take too long.'],
     steps:[['Check that a stub is not better','If you can add an explanatory message, use a feature stub instead.'],['Limit the damage','Choose a non-essential spot and stay nearby to remove the link.'],['Stop within hours','Count the errors, remove the link, and record what you learned.']],
     limit:'It makes the product look broken, and people receive no explanation. The book advises running it for no more than a few hours. For most design work, a feature stub is the more considerate choice.',
-    card:['Anyone at all wants to export the participant list.','Publish an “Export” link for three hours on a quiet weekday.','Requests to the missing page.','At least 5% of visitors try it.'],
-    before:['feature-stub'],after:['feature-stub','customer-interviews']});
+    card:['Anyone at all wants to export the participant list.','Publish an “Export” link for three hours on a quiet weekday.','Requests to the missing page.','At least 5% of visitors try it.']});
   add('Interest discovery','email-campaign-test','Email campaign','162–167','D',2,'do',{
     aliases:['email campaign','drip emails','email test'],
     definition:'An email campaign test delivers a value proposition over several messages and learns from what people open, follow, and answer.',
     use:['Testing messages with people who have agreed to hear from you.','Delivering a first version of a service through a channel that already exists.'],
     steps:[['Set one goal','Decide whether you are testing interest, teaching something, or bringing people back.'],['Send something useful each time','Plan a short series and test it internally first.'],['Read the replies','Compare opens and clicks, but give replies the most attention. They contain the reasons.']],
     limit:'You need a list of people who gave permission. Open rates are an unreliable measure because some mail programs load messages automatically. Email does not replace a conversation.',
-    card:['Weekly workshop suggestions are useful enough to pass on.','Send four hand-picked emails to 80 volunteers.','Replies and forwarded links.','At least 15 people reply or share during the month.'],
-    before:['simple-landing-page','social-media-campaign'],after:['concierge-test','split-test']});
+    card:['Weekly workshop suggestions are useful enough to pass on.','Send four hand-picked emails to 80 volunteers.','Replies and forwarded links.','At least 15 people reply or share during the month.']});
   add('Interest discovery','social-media-campaign','Social media campaign','168–171','DV',3,'do',{
     aliases:['social campaign','content calendar'],
     definition:'A social media campaign publishes a planned series of posts to learn which topics and channels attract the people you want to reach.',
     use:['Finding participants for other experiments.','Comparing which channel leads to sign-ups rather than applause.'],
     steps:[['Choose a purpose and channels','Go where your audience already is and decide what action you hope for.'],['Prepare a calendar','Plan content for several weeks, including time to respond.'],['Compare by outcome','Rank the posts by sign-ups or purchases, then use the comments to understand why.']],
     limit:'Views, likes, and comments are weak evidence. Conversions are stronger. Producing content for weeks takes more effort than it appears to at the start.',
-    card:['Short clips from real workshops bring in first-time participants.','Post three clips a week for six weeks on two channels.','First bookings from each channel.','One channel brings at least ten first bookings.'],
-    before:['online-ad'],after:['simple-landing-page','concierge-test']});
+    card:['Short clips from real workshops bring in first-time participants.','Post three clips a week for six weeks on two channels.','First bookings from each channel.','One channel brings at least ten first bookings.']});
   add('Interest discovery','referral-program','Referral program','172–175','DV',3,'commit',{
     aliases:['referral programme','referral code','word of mouth'],
     definition:'A referral program gives satisfied customers something to share, then measures whether they pass it on and whether their friends act.',
     use:['Testing whether growth could come from customers instead of advertising.','Finding out who feels strongly enough to put their name to a recommendation.'],
     steps:[['Start with people who are already pleased','Choose advocates by experience, not at random.'],['Give each a unique code','Measure three steps: codes shared, codes opened, and friends who sign up or buy.'],['Give it several weeks','Friends need time to decide. Compare the result with the goal you set.']],
     limit:'A discount can attract people who leave afterwards, so check whether they stay. The book suggests targets of 15–20% for sharing and 5–15% for friends converting. Treat them as starting points.',
-    card:['Regular participants will bring a friend for a shared discount.','Give 60 regulars a personal code for six weeks.','Codes shared, then friends who book.','12 regulars share, and 5 friends book.'],
-    before:['validation-survey','link-tracking'],after:['split-test']});
+    card:['Regular participants will bring a friend for a shared discount.','Give 60 regulars a personal code for six weeks.','Codes shared, then friends who book.','12 regulars share, and 5 friends book.']});
 
   /* Discussion prototypes */
   add('Discussion prototypes','3d-print-prototype','3D print','176–181','DFV',2,'say',{
@@ -183,7 +168,7 @@
     steps:[['Begin with cheaper evidence','Use paper or cardboard to settle the basic idea first.'],['Print only what the question needs','Borrow time at a maker space before buying equipment.'],['Watch how it is held','One person talks, one takes notes. Record what people do with it as well as what they say.']],
     limit:'People must imagine the parts that do not work, so reactions remain fairly weak evidence of demand. A print also says little about strength or cost in the final material.',
     card:['A door tile showing today’s workshop is readable from the corridor.','Hang a printed tile outside a studio for one afternoon.','Passers-by who can name the workshop when asked.','8 of 10 read it without stopping.'],
-    before:['paper-prototype','pretend-to-own'],after:['life-sized-prototype','partner-supplier-interviews'],related:['rapid-prototyping']});
+    related:['rapid-prototyping']});
   add('Discussion prototypes','paper-prototype','Paper prototype','182–185','DV',1,'do',{
     aliases:['paper prototyping','paper mock-up','human computer'],
     definition:'A paper prototype is an interface drawn on paper. A person plays the part of the software, changing the sheets as the participant points and chooses.',
@@ -191,7 +176,7 @@
     steps:[['Draw the states, not only the screens','Include errors and empty results, and rehearse the swaps with a colleague.'],['Give a task','Ask the participant to do something and to say what they expect. Do not explain.'],['Note where they hesitate','Record confusion and excitement separately, then change the drawing before the next person.']],
     limit:'It shows whether an idea makes sense, not whether the finished interface is usable or wanted. Timings on paper mean very little.',
     card:['People look for “change date” inside the booking, not in a menu.','Six people try to change a date using paper screens.','The first place each person points.','At least five point to the booking itself.'],
-    before:['customer-interviews','card-sorting'],after:['clickable-prototype','storyboard-test'],related:['rapid-prototyping']});
+    related:['rapid-prototyping']});
   add('Discussion prototypes','storyboard-test','Storyboard','186–189','DV',1,'say',{
     aliases:['storyboarding','scenario storyboard','illustrated scenario'],
     definition:'A storyboard shows someone encountering an idea across a sequence of pictures, so that people can discuss the situation around it and not only the product.',
@@ -199,39 +184,35 @@
     steps:[['Generate alternatives','Produce around eight to twelve different propositions before drawing any of them properly.'],['Draw the context','Show what happens before and after the idea is used. Simple figures are enough.'],['Ask people to correct the story','Invite them to say what would really happen, and note which parts they dispute.']],
     limit:'A pleasant story invites agreement. Leave out the happy ending, or show more than one, so that disagreement is easy.',
     card:['The need to move a class arises on the way to work, not at a desk.','Show three storyboards with different moments to eight people.','Which one each person says has happened to them.','Six choose the commute version.'],
-    before:['product-box','boomerang-test'],after:['paper-prototype','explainer-video'],related:['scenarios','user-journeys']});
+    related:['scenarios','user-journeys']});
   add('Discussion prototypes','data-sheet','Data sheet','190–193','DFV',1,'say',{
     aliases:['spec sheet','specification sheet','one-pager'],
     definition:'A data sheet puts the promise and the specifications of an offering on one page, as if it already existed, for customers and partners to react to.',
     use:['Discussing technical or business products where details decide the sale.','Checking with partners that the specifications can be met.'],
     steps:[['Lead with the value','Use the proposition as the title, then list the main benefits and the problems it removes.'],['Add specific numbers','Vague specifications produce vague reactions. Mark which numbers are targets.'],['Show it in short sessions','About fifteen minutes is enough. Ask what is missing and what would rule it out.']],
     limit:'Comments on a page are weak evidence of purchase. Do not present targets as measured performance.',
-    card:['Schools need a stated response time before considering us.','Show a one-page sheet to seven school administrators.','The first specification each one questions.','Four or more ask about response time.'],
-    before:['paper-prototype','product-box'],after:['presale','3d-print-prototype']});
+    card:['Schools need a stated response time before considering us.','Show a one-page sheet to seven school administrators.','The first specification each one questions.','Four or more ask about response time.']});
   add('Discussion prototypes','brochure-test','Brochure','194–199','DFV',2,'do',{
     aliases:['brochure','leaflet test','flyer test'],
     definition:'A brochure test hands people a printed description of an imagined offering and counts how many make the effort to get in touch.',
     use:['Reaching people who are hard to target online.','Combining a face-to-face conversation with a later, unprompted action.'],
     steps:[['Plan where to meet people','Choose an event, shop, or street before you design anything.'],['Give one way to respond','Print a phone number or address, and put the problem and solution inside.'],['Count three things','Record brochures offered, brochures taken, and people who make contact afterwards.']],
     limit:'Poor print quality can make a good idea look untrustworthy. For a narrow group, the book treats a response of around 15% or more as a strong signal. Tell people who respond what stage the idea is at.',
-    card:['Community centres want a shared booking service.','Hand 40 brochures to managers at a regional meeting.','Managers who call or write within two weeks.','At least six make contact.'],
-    before:['customer-interviews','product-box'],after:['concierge-test','presale']});
+    card:['Community centres want a shared booking service.','Hand 40 brochures to managers at a regional meeting.','Managers who call or write within two weeks.','At least six make contact.']});
   add('Discussion prototypes','explainer-video','Explainer video','200–203','DV',3,'do',{
     aliases:['demo video','concept video'],
     definition:'An explainer video presents a problem and a proposed solution in a short film that ends with one action the viewer can take.',
     use:['Communicating something that is easier to show than describe.','Reaching many people with a consistent explanation.'],
     steps:[['Write the script around one problem','Open with the difficulty, show the solution, then the improvement.'],['End with a link','Without an action, you only learn how many people watched.'],['Plan how people will find it','Bring viewers through ads, email, or communities, and compare what each group does next.']],
     limit:'Views and shares are weak evidence. Clicks are stronger, and what happens after them matters most. Make clear what exists today and what is only planned.',
-    card:['Seeing a two-tap change makes people want to try it.','Publish a 40-second film with a link to join a pilot.','Viewers who follow the link, then sign up.','10% follow it, and a third of those sign up.'],
-    before:['storyboard-test','card-sorting'],after:['simple-landing-page','email-campaign-test']});
+    card:['Seeing a two-tap change makes people want to try it.','Publish a 40-second film with a link to join a pilot.','Viewers who follow the link, then sign up.','10% follow it, and a third of those sign up.']});
   add('Discussion prototypes','boomerang-test','Boomerang','204–207','D',1,'do',{
     aliases:['competitor test','competitor usability test','comparative usability'],
     definition:'A boomerang test asks people to use an existing competitor’s product, so that you can learn from its strengths and gaps without building anything.',
     use:['Entering a market where alternatives already exist.','Measuring real tasks before you have a product of your own.'],
     steps:[['Choose a relevant product','It should solve the same problem, not only look similar.'],['Set realistic tasks','Record completion, time, and points of difficulty in sessions of up to thirty minutes.'],['Compare promise with experience','Note where the product falls short of what it claims, and where it does well.']],
     limit:'Keep the competitor’s name visible. Removing the branding and presenting the product as yours raises legal and ethical problems, and the authors advise against it.',
-    card:['Existing tools make changing a date harder than making a booking.','Six people complete both tasks in a well-known booking tool.','Time and completion for each task.','Changing takes at least twice as long.'],
-    before:['discussion-forum-analysis','search-trend-analysis'],after:['paper-prototype','product-box']});
+    card:['Existing tools make changing a date harder than making a booking.','Six people complete both tasks in a well-known booking tool.','Time and completion for each task.','Changing takes at least twice as long.']});
   add('Discussion prototypes','pretend-to-own','Pretend to own','208–213','D',3,'do',{
     aliases:['pinocchio experiment','pretotype','wooden prototype','palm pilot'],
     definition:'Pretending to own means carrying or installing a non-working replica and living with it, to discover when you would actually have used it.',
@@ -239,7 +220,7 @@
     steps:[['Make it in hours','Use cardboard, wood, or a printed screen. Get the size right and ignore the rest.'],['Behave as if it works','Keep it with you for weeks and reach for it whenever the need arises.'],['Keep a log','Record each use, the situation, and anything that made it awkward.']],
     limit:'The evidence describes you, and you want the idea to succeed. Ask others to try it as well. The best-known example is the wooden block Jeff Hawkins carried before the Palm Pilot was developed.',
     card:['I would check a pocket workshop list several times a day.','Carry a cardboard version for three weeks.','Logged uses per day, with the situation.','At least three a day in the final week.'],
-    before:['storyboard-test'],after:['3d-print-prototype','life-sized-prototype'],related:['rapid-prototyping']});
+    related:['rapid-prototyping']});
 
   /* Preference and prioritisation */
   add('Preference & prioritisation','product-box','Product box','214–217','D',1,'say',{
@@ -248,16 +229,14 @@
     use:['Hearing which benefits people put first when space is limited.','Collecting wording for a value proposition.'],
     steps:[['Set the subject and the tables','Invite 15–20 target customers and supply blank boxes, pens, and stickers.'],['Let each group design','Ask for a name, a message, features, and benefits on the outside of the box.'],['Play the sceptical buyer','Each group pitches its box. Note what they emphasise and what they defend.']],
     limit:'Invented packaging shows priorities and vocabulary, not willingness to pay. Confident speakers can dominate a table. The technique comes from Luke Hohmann’s Innovation Games.',
-    card:['Organisers will put “no phone calls” on the front of the box.','Run one session with four tables of organisers.','The main message on each box.','At least three of the four mention fewer calls.'],
-    before:['customer-interviews','boomerang-test'],after:['storyboard-test','paper-prototype']});
+    card:['Organisers will put “no phone calls” on the front of the box.','Run one session with four tables of organisers.','The main message on each box.','At least three of the four mention fewer calls.']});
   add('Preference & prioritisation','speed-boat','Speed boat','218–221','DF',1,'say',{
     aliases:['sailboat exercise','anchors exercise','sail boat'],
     definition:'In a speed boat exercise, customers write what holds them back on cards and place them as anchors under a drawing of a boat. A deeper anchor slows it more.',
     use:['Collecting criticism of an existing product in a constructive form.','Comparing which difficulties cost people the most.'],
     steps:[['Give people quiet time first','Let 15–20 customers write their anchors before anyone speaks.'],['Place and discuss','Read every card together. Do not explain, defend, or solve.'],['Rate the anchors afterwards','Without the customers present, judge the severity and urgency of each and decide what to test.']],
     limit:'It is difficult to stay neutral about your own product. Consider asking someone else to facilitate. Like product box, the exercise comes from Luke Hohmann’s Innovation Games.',
-    card:['Unclear confirmation slows organisers more than missing features.','Run one session with 16 organisers.','The deepest cluster of anchors.','The largest deep cluster concerns confirmation.'],
-    before:['discussion-forum-analysis','sales-force-feedback'],after:['split-test','technical-spike']});
+    card:['Unclear confirmation slows organisers more than missing features.','Run one session with 16 organisers.','The deepest cluster of anchors.','The largest deep cluster concerns confirmation.']});
   add('Preference & prioritisation','card-sorting','Card sorting','222–225','D',1,'say',{
     aliases:['card sort','open card sort','closed card sort'],
     definition:'Card sorting asks people to group and rank cards, revealing how they organise a subject. In this version the cards describe tasks, frustrations, and hoped-for outcomes.',
@@ -265,15 +244,14 @@
     steps:[['Write one idea on each card','Include blank cards so that people can add what you missed.'],['Ask people to think aloud','The reasons for moving a card are more useful than its final position.'],['Compare across participants','Look for groupings and rankings that repeat. The book suggests 15–20 people.']],
     limit:'Sorting shows how people think in a quiet room, not what they choose under pressure. A grouping is not automatically a good menu.',
     card:['People see “change” and “cancel” as the same kind of action.','15 participants sort 24 booking tasks.','How often the two cards share a group.','At least 11 of 15 put them together.'],
-    before:['customer-support-analysis','discussion-forum-analysis'],after:['paper-prototype','storyboard-test'],related:['tabs']});
+    related:['tabs']});
   add('Preference & prioritisation','buy-a-feature','Buy a feature','226–229','DV',1,'say',{
     aliases:['feature auction','play money','feature prioritisation'],
     definition:'Buy a feature gives participants a limited amount of play money to spend on a priced list of possible features, so that every choice has a cost.',
     use:['Prioritising when people say that everything is important.','Hearing the reasoning when a group must pool its money.'],
     steps:[['Price the list','Prepare 15–30 features with prices that reflect effort. Make some too expensive for one person.'],['Let people spend and negotiate','Avoid commenting on their choices. Note the arguments they use on each other.'],['Look behind the purchases','Total the spending, then ask which problem each popular feature was meant to solve.']],
     limit:'Play money is not money. The result ranks options you supplied and cannot reveal something missing from the list. The exercise comes from Luke Hohmann’s Innovation Games.',
-    card:['Organisers will pool money for a waiting list before statistics.','12 organisers spend a fixed budget on 18 features.','Total spent on each feature.','The waiting list is among the top three.'],
-    before:['sales-force-feedback','customer-support-analysis'],after:['feature-stub','clickable-prototype']});
+    card:['Organisers will pool money for a waiting list before statistics.','12 organisers spend a fixed budget on 18 features.','Total spent on each feature.','The waiting list is among the top three.']});
 
   /* Interaction prototypes */
   add('Interaction prototypes','clickable-prototype','Clickable prototype','236–239','DFV',1,'do',{
@@ -283,39 +261,35 @@
     steps:[['Link only the path you are testing','Use realistic content and decide what happens when someone leaves the path.'],['Observe a task','One person guides, one takes notes. Ask what the participant expects before each selection.'],['Compare completion with confusion','A finished task can still hide a misunderstanding. Record both.']],
     limit:'Polish invites politeness, and people may comment on colours instead of the concept. Completing a prototype task does not show that anyone would adopt the service.',
     card:['People can change a date without help.','Eight participants try the task in a linked prototype.','Unaided completions, and wrong turns.','Seven of eight finish unaided.'],
-    before:['paper-prototype','boomerang-test'],after:['mash-up','explainer-video'],related:['rapid-prototyping']});
+    related:['rapid-prototyping']});
   add('Interaction prototypes','single-feature-mvp','Single feature MVP','240–243','DFV',3,'commit',{
     aliases:['minimum viable product','mvp','one-feature product'],
     definition:'A single feature MVP is a working product reduced to the one capability needed to test its central promise.',
     use:['Learning whether the core value holds up in real use.','Measuring what it costs to deliver.'],
     steps:[['Confirm the need first','Use cheaper experiments to choose one job that clearly matters.'],['Make one thing work well','Leave out the rest, and test it internally before inviting anyone.'],['Measure value and cost','Record satisfaction after use, purchases, and what it takes to operate.']],
     limit:'It takes weeks to build and longer to run, so it is a poor first experiment. “Minimum” describes the scope and does not excuse something unreliable.',
-    card:['Changing dates alone is worth paying for.','Offer only that feature to 20 organisers for two months.','Paid renewals, and hours of support.','Eight renew, and support stays under one hour a week.'],
-    before:['concierge-test','wizard-of-oz'],after:['validation-survey','crowdfunding-test']});
+    card:['Changing dates alone is worth paying for.','Offer only that feature to 20 organisers for two months.','Paid renewals, and hours of support.','Eight renew, and support stays under one hour a week.']});
   add('Interaction prototypes','mash-up','Mash-up','244–247','DFV',3,'commit',{
     aliases:['mashup','no-code mvp','piecemeal mvp'],
     definition:'A mash-up combines existing tools and services into something that delivers real value, before you build anything custom.',
     use:['Testing a complete service with little or no development.','Discovering which parts would justify custom work.'],
     steps:[['Map the steps','List what must happen between a request and a satisfied customer.'],['Match steps with existing tools','Connect forms, calendars, payment, and messages, then test the joins.'],['Note where it falls short','Build your own part only where the experience is poor or the running cost cannot scale.']],
     limit:'You inherit the limits, prices, and data practices of every tool. Check where personal information travels.',
-    card:['A form, a shared calendar, and text messages can handle rescheduling.','Run the combined service for 15 organisers for six weeks.','Changes completed without our help.','80% complete without intervention.'],
-    before:['concierge-test','clickable-prototype'],after:['validation-survey','crowdfunding-test']});
+    card:['A form, a shared calendar, and text messages can handle rescheduling.','Run the combined service for 15 organisers for six weeks.','Changes completed without our help.','80% complete without intervention.']});
   add('Interaction prototypes','concierge-test','Concierge test','248–253','DFV',2,'commit',{
     aliases:['concierge','manual service','concierge mvp'],
     definition:'A concierge test delivers the service by hand to a few customers, who know that a person is doing the work.',
     use:['Learning each step of a service before automating any of it.','Seeing how people respond to the value itself.'],
     steps:[['Plan and rehearse the steps','Track each order on a board and try the process with one friendly person.'],['Deliver it personally','Record both the total waiting time and the time spent working.'],['Decide what to automate','Look for delays and repeated work, and ask customers whether the result was worth it.']],
     limit:'Personal attention can be the reason people are pleased. The manual version will not scale, and an unexpectedly popular test can overwhelm you, so set a limit on places.',
-    card:['Organisers will pay for someone to handle date changes.','Handle changes by hand for ten organisers for three weeks.','Organisers who pay to continue, and minutes per change.','Five pay, at under ten minutes per change.'],
-    before:['brochure-test','simple-landing-page'],after:['wizard-of-oz','mash-up']});
+    card:['Organisers will pay for someone to handle date changes.','Handle changes by hand for ten organisers for three weeks.','Organisers who pay to continue, and minutes per change.','Five pay, at under ten minutes per change.']});
   add('Interaction prototypes','life-sized-prototype','Life-sized prototype','254–259','DFV',3,'do',{
     aliases:['full-scale prototype','service mock-up','experience prototype'],
     definition:'A life-sized prototype recreates a space, object, or service at full scale, so that people can move through it.',
     use:['Testing spatial and service experiences that a screen cannot represent.','Including the people who will clean, operate, or maintain it.'],
     steps:[['Collect enough evidence to justify it','This is one of the costlier experiments, so begin with smaller ones.'],['Let people use it realistically','Observe where they walk, stop, and reach. Interview them while they are there.'],['End with a commitment','Offer a mock sale or sign-up, so that you do not rely only on impressions.']],
     limit:'Visitors know it is a set and may be impressed by the effort. Reactions remain weaker evidence than a purchase or a longer stay.',
-    card:['A self-service check-in desk works for groups arriving together.','Build it in cardboard and run three arrivals of ten people.','Time until everyone is inside, and questions asked.','Under five minutes with no staff help.'],
-    before:['data-sheet','buy-a-feature'],after:['mock-sale','crowdfunding-test']});
+    card:['A self-service check-in desk works for groups arriving together.','Build it in cardboard and run three arrivals of ten people.','Time until everyone is inside, and questions asked.','Under five minutes with no staff help.']});
 
   /* Call to action */
   add('Call to action','simple-landing-page','Simple landing page','260–265','DFV',2,'do',{
@@ -324,40 +298,35 @@
     use:['Testing whether a value proposition makes sense to people who have never met you.','Collecting people to interview or serve next.'],
     steps:[['Use your customers’ words','Put the promise and the action at the top. Below it, describe the problem, the solution, and the benefit.'],['Bring the right visitors','The book suggests around 100 visitors a day. Record where they came from.'],['Contact those who sign up','Ask what they expected. The conversation is often worth more than the count.']],
     limit:'Giving an email address costs people little. The authors suggest aiming for 10–15% sign-ups at an early stage. Do not use invented testimonials, false scarcity, or claims you cannot support.',
-    card:['“Never phone about a date again” is a clear enough promise to join a pilot.','Send 600 organisers to one page over two weeks.','Visitors who leave an address.','At least 10% sign up.'],
-    before:['online-ad','customer-interviews'],after:['wizard-of-oz','split-test','validation-survey']});
+    card:['“Never phone about a date again” is a clear enough promise to join a pilot.','Send 600 organisers to one page over two weeks.','Visitors who leave an address.','At least 10% sign up.']});
   add('Call to action','crowdfunding-test','Crowdfunding','266–269','DV',3,'commit',{
     aliases:['crowdfunding campaign','pledge campaign'],
     definition:'Crowdfunding asks many people to contribute small amounts in advance, testing demand and raising money at the same time.',
     use:['Testing demand for a product with a clear story and a reachable audience.','Funding a first production run.'],
     steps:[['Set an honest target','Include production, delivery, platform fees, and the cost of rewards. Explain how the money will be used.'],['Tell the story in a video','Show the problem and the solution, and offer a small number of rewards.'],['Stay present','Bring visitors, answer questions, and keep backers informed after the campaign ends.']],
     limit:'Pledges are strong evidence of demand, but they do not show that you can deliver. A campaign can take weeks or months to prepare, and failing in public has consequences.',
-    card:['250 people will fund a printed workshop planner.','Run a 30-day campaign with one main reward.','Pledges, and where backers came from.','The target is reached by day 30.'],
-    before:['life-sized-prototype','explainer-video'],after:['single-feature-mvp','email-campaign-test']});
+    card:['250 people will fund a printed workshop planner.','Run a 30-day campaign with one main reward.','Pledges, and where backers came from.','The target is reached by day 30.']});
   add('Call to action','split-test','Split test','270–273','DV',2,'do',{
     aliases:['a/b test','ab testing','a/b testing','variant test'],
     definition:'A split test shows two versions to randomly divided groups during the same period and compares what each group does.',
     use:['Choosing between messages, prices, or designs when you have enough visitors.','Measuring the effect of one deliberate change.'],
     steps:[['Write down the baseline','Record how the current version performs and how large a difference would matter to you.'],['Calculate the sample first','Decide the number of people and the confidence level before you start.'],['Let it finish','Do not stop when the numbers look pleasing. Afterwards, talk to people to learn why.']],
     limit:'With little traffic, a split test can take too long to reach a conclusion. It finds the better of two versions, and both may be poor. Watch the measures you do not want to harm.',
-    card:['Showing free dates first leads to more completed changes.','Divide visitors equally between two versions.','Completed changes in each group.','A 20% relative improvement at the planned sample size.'],
-    before:['customer-interviews','web-traffic-analysis'],after:['customer-interviews','simple-landing-page']});
+    card:['Showing free dates first leads to more completed changes.','Divide visitors equally between two versions.','Completed changes in each group.','A 20% relative improvement at the planned sample size.']});
   add('Call to action','presale','Presale','274–277','DV',2,'commit',{
     aliases:['pre-order','preorder','advance sale'],
     definition:'A presale takes real orders before general release. Unlike a mock sale, the customer will be charged and will receive the product.',
     use:['Measuring demand and price when you are nearly ready to deliver.','Learning at which point buyers give up.'],
     steps:[['Be sure that you can deliver','Have a finished product, or a minimal version, within reach.'],['State the terms','Say what is bought, when it will arrive, when payment is taken, and how to cancel.'],['Follow the whole purchase','Compare views, orders, and abandoned purchases for each price.']],
     limit:'You take on real obligations, including consumer law and payment rules. Payment providers may require delivery soon after the purchase. Do not take money for something you may be unable to provide.',
-    card:['Organisers will pay a yearly fee before launch.','Offer 30 places at a stated price for two weeks.','Completed orders and abandoned purchases.','12 completed orders.'],
-    before:['simple-landing-page','brochure-test'],after:['concierge-test','single-feature-mvp']});
+    card:['Organisers will pay a yearly fee before launch.','Offer 30 places at a stated price for two weeks.','Completed orders and abandoned purchases.','12 completed orders.']});
   add('Call to action','validation-survey','Validation survey','278–283','DFV',2,'say',{
     aliases:['sean ellis test','net promoter score','nps','csat','customer effort score','product market fit survey'],
     definition:'A validation survey asks existing customers closed questions, so that their answers can be compared with a number you chose in advance.',
     use:['Asking how disappointed people would be to lose the product (the Sean Ellis test).','Asking how likely they are to recommend it (Net Promoter Score), or checking your ranking of their problems.'],
     steps:[['Ask people with recent experience','For the disappointment question, the book suggests customers who have used the core product at least twice within two weeks.'],['Ask about loss before recommendation','A recommendation means little from someone who would not miss the product.'],['Follow up on low scores','Use interviews or a discovery survey to find out what is missing.']],
     limit:'Answers about hypothetical behaviour are weak evidence. The often-quoted threshold of 40% “very disappointed” is a rule of thumb. For Net Promoter Score, subtract the share scoring 0–6 from the share scoring 9–10, and look up your own industry for comparison.',
-    card:['Regular organisers would miss the date-change feature.','Ask 60 organisers who used it twice in two weeks.','Share answering “very disappointed”.','At least 40%.'],
-    before:['single-feature-mvp','wizard-of-oz'],after:['referral-program','discovery-survey']});
+    card:['Regular organisers would miss the date-change feature.','Ask 60 organisers who used it twice in two weeks.','Share answering “very disappointed”.','At least 40%.']});
 
   /* Simulation */
   add('Simulation','wizard-of-oz','Wizard of Oz','284–287','DFV',2,'commit',{
@@ -366,52 +335,45 @@
     use:['Testing the experience of automation before building it.','Learning which requests a system would need to handle.'],
     steps:[['Build only the visible part','A form or simple page is often enough. Rehearse the hidden steps.'],['Work to a script','Respond consistently and record the time each task takes.'],['Draw a line for automation','Decide the volume at which building becomes cheaper than continuing by hand.']],
     limit:'People do not know that a human sees their request. Protect private information, avoid sensitive subjects, and explain afterwards where appropriate. If customers should know a person is involved, run a concierge test.',
-    card:['Organisers trust an automatic suggestion of three new dates.','Send suggestions by hand behind a simple form for four weeks.','Suggestions accepted without edits, and minutes for each.','60% accepted unchanged.'],
-    before:['concierge-test','simple-landing-page'],after:['mash-up','single-feature-mvp']});
+    card:['Organisers trust an automatic suggestion of three new dates.','Send suggestions by hand behind a simple form for four weeks.','Suggestions accepted without edits, and minutes for each.','60% accepted unchanged.']});
   add('Simulation','mock-sale','Mock sale','288–293','DV',2,'commit',{
     aliases:['fake sale','price test','pricing test'],
     definition:'A mock sale presents a product at a price and records who tries to buy, without taking any payment.',
     use:['Comparing price points before the product exists.','Observing choices in a real shop or on a page.'],
     steps:[['Work out prices you could honour','A price below your costs produces demand you could never serve.'],['Stop before payment','Explain that the product is not available and offer to get in touch when it is.'],['Rank the signals','Selecting a price is moderate evidence, leaving an address is stronger, and entering payment details is strongest. In a shop, compensate people for their time.']],
     limit:'People believe for a moment that they are buying something. Explain at once, never store payment details, and get the agreement of any shop involved.',
-    card:['More organisers choose the middle price than the free plan.','Show three plans, then explain that the pilot is not open yet.','Addresses left after choosing each plan.','The middle plan receives the most.'],
-    before:['simple-landing-page','online-ad'],after:['customer-interviews','presale']});
+    card:['More organisers choose the middle price than the free plan.','Show three plans, then explain that the pilot is not open yet.','Addresses left after choosing each plan.','The middle plan receives the most.']});
   add('Simulation','letter-of-intent','Letter of intent','294–299','DFV',1,'commit',{
     aliases:['loi','pledge of purchase','non-binding agreement'],
     definition:'A letter of intent is a short, non-binding document in which a customer or partner writes down what they expect to buy or provide.',
     use:['Turning enthusiasm into a quantity, date, or price.','Testing business customers and key partners.'],
     steps:[['Use it with people you already know','Bring the letter to a conversation. Do not send it cold.'],['Keep it to a page or two','State the terms plainly and get legal advice on wording that suits your country.'],['Compare spoken and written numbers','Follow up with those who sign, and ask the others what held them back.']],
     limit:'It is usually not binding, though wording and local law matter. In the book’s case study, customers wrote down far smaller quantities than they had mentioned aloud. It does not suit ordinary consumers.',
-    card:['Three schools will each commit to 20 workshops next year.','Present a one-page letter in meetings with eight schools.','Letters signed, and the number written in each.','Three signed letters for at least 20 workshops.'],
-    before:['partner-supplier-interviews','customer-interviews'],after:['presale','single-feature-mvp']});
+    card:['Three schools will each commit to 20 workshops next year.','Present a one-page letter in meetings with eight schools.','Letters signed, and the number written in each.','Three signed letters for at least 20 workshops.']});
   add('Simulation','pop-up-store','Pop-up store','300–305','DFV',2,'commit',{
     aliases:['pop-up shop','temporary shop','market stall test'],
     definition:'A pop-up store is a temporary place where people can see, discuss, and possibly buy an offering for a few hours or days.',
     use:['Testing face-to-face reactions and sales together.','Hearing questions that never reach a website.'],
     steps:[['Arrange the place and permissions','Consider borrowing space within an existing shop, and check permits and insurance.'],['Plan what staff should learn','Agree on questions to ask before the pitch, and what to write down.'],['Close it and review','Compare visits, conversations, sign-ups, and sales, then change something before you run it again.']],
     limit:'Location and weather influence the result. Visits and compliments are weak evidence, while sales are strong. For business customers, a stand at a conference usually fits better.',
-    card:['Passers-by will book a workshop on the spot.','Run a stand in a library entrance for one Saturday.','Conversations, and paid bookings.','Six paid bookings from 60 conversations.'],
-    before:['online-ad','social-media-campaign'],after:['concierge-test','presale']});
+    card:['Passers-by will book a workshop on the spot.','Run a stand in a library entrance for one Saturday.','Conversations, and paid bookings.','Six paid bookings from 60 conversations.']});
   add('Simulation','technical-spike','Technical spike','306–309','F',2,'works',{
     aliases:['extreme programming spike','spike','proof of concept','xp spike'],
     definition:'A technical spike is a short, time-limited piece of throwaway code that answers one question about whether a solution can work.',
     use:['Testing feasibility before the rest of a design depends on it.','Comparing a tool you might build, borrow, or buy.'],
     steps:[['Define what “it works” means','Write acceptance criteria and a time limit. One day to two weeks is typical.'],['Write only enough to answer','Work in pairs if you can, and ignore polish.'],['Report and discard','Share performance, complexity, and a recommendation. Build the real version separately.']],
     limit:'A spike says nothing about whether people want the result. Without a time limit it becomes open-ended research, and throwaway code has a habit of being kept.',
-    card:['We can read room availability from the venue calendar in near real time.','Spend three days connecting to one test calendar.','Delay between a change and our copy.','Under one minute for 50 test changes.'],
-    before:['partner-supplier-interviews','boomerang-test'],after:['single-feature-mvp','data-sheet']});
+    card:['We can read room availability from the venue calendar in near real time.','Spend three days connecting to one test calendar.','Delay between a change and our copy.','Under one minute for 50 test changes.']});
 
-  const titleOf=slug=>list.find(item=>item.slug===slug)?.title;
-  const either=slugs=>{const names=slugs.map(slug=>titleOf(slug).toLowerCase().replace('3d','3D').replace('mvp','MVP').replace('wizard of oz','Wizard of Oz'));return names.length>2?names.slice(0,-1).join(', ')+', or '+names.at(-1):names.join(' or ');};
   for(const item of list){
     const family=families[item.family];
     const lenses=[...item.lenses].map(letter=>lensNames[letter]);
     const outcome=item.lenses==='F'?'feasibility':lenses.map(name=>name.toLowerCase()).join(lenses.length===2?' and ':', ').replace(/, (\w+)$/,' and $1');
     articles.push({
       slug:item.slug,title:item.title,collection:'Methods & techniques',entryType:'Experiment',kind:'experiment',category:'Experiments',glyph:family.glyph,
-      family:item.family,stage:family.stage,lenses:item.lenses,time:item.time,evidence:item.evidence,card:item.card,before:item.before,after:item.after,
+      family:item.family,stage:family.stage,lenses:item.lenses,time:item.time,evidence:item.evidence,card:item.card,
       aliases:[...item.aliases,item.family,family.stage+' experiment'],definition:item.definition,description:item.definition,checked,readings,
-      related:[...new Set([...item.before,...item.after,...(item.related||[]),'choosing-an-experiment'])],
+      related:[...new Set([...(item.related||[]),'choosing-an-experiment','experiment-sequences'])],
       sources:[cite(item.pages),cite(family.stage==='Discovery'?'104–105':'234–235')],
       sections:[
         {id:'overview',title:'At a glance',paragraphs:[
@@ -420,10 +382,6 @@
         ],paragraphRefs:{0:[1,2]}},
         {id:'when-to-use',title:'When it helps',bullets:item.use},
         {id:'how-to',title:'How to run it',items:item.steps},
-        {id:'sequence',title:'Before and after',bullets:[
-          ...(item.before.length?['Often preceded by '+either(item.before)+'.']:[]),
-          'Often followed by '+either(item.after)+'.'
-        ]},
         {id:'limits',title:'Limits & evidence',paragraphs:[item.limit],paragraphRefs:/\b(book|authors)\b/.test(item.limit)?{0:[1]}:{}}
       ]
     });
@@ -444,18 +402,18 @@
     steps:[['Start with the claim','Take the most important belief with the least evidence behind it.'],['Filter by question and time','Use the finder above, then read the limits of two or three candidates.'],['Take the strongest test you can afford','Within your limits, prefer what people do or commit over what they say, and postpone building for as long as you can.']],
     limit:'The groups, stages, and questions follow the book. Where its summary table and an experiment’s own page name different questions, the page is used. The three time bands and four kinds of evidence are Designpedia’s simplification, and a well-run “weak” experiment can teach more than a careless “strong” one.',
     related:['assumption-mapping','hypotheses','experiment-sequences','weighing-evidence','test-and-learning-cards']});
-  tool('experiment-sequences','Experiment sequences','Experiments','timeline','98–99',{
-    aliases:['experiment sequence','testing roadmap','sequence of experiments'],
+  tool('experiment-sequences','Experiment map & sequences','Experiments','timeline','98–99',{
+    kind:'experiment-map',extraPages:['106–323'],aliases:['experiment map','experiment pairings','technique map','what to test next','experiment sequence','testing roadmap','sequence of experiments'],
     definition:'An experiment sequence arranges several tests so that each one informs the next and the evidence grows stronger along the way.',
-    overview:['One experiment seldom settles an important question. A sequence moves from conversation to behaviour to commitment, and saves the expensive tests for ideas that survive the cheap ones.','The book outlines routes for several kinds of business. The three shown here are shortened and adapted.'],
+    overview:['The map shows when each experiment tends to fit and how one prepares the next. Choose any experiment to see what leads up to it and what it can support.','One experiment seldom settles an important question. A sequence moves from conversation to behaviour to commitment, and saves the expensive tests for ideas that survive the cheap ones.','The book outlines routes for several kinds of business. The three routes on the map are shortened and adapted.'],
     use:['Planning more than one step ahead without fixing the whole plan.','Explaining to others why you are not building yet.'],
-    steps:[['Choose a starting point','Begin with what you know least about and can learn cheaply.'],['Raise the commitment','Let each test ask for more: a story, then an action, then money or time.'],['Reconsider after every step','Change or stop the sequence when the evidence points elsewhere.']],
-    limit:'A sequence is a plan for learning, not a set of gates to rush through. Repeating similar tests with similar people adds less than it appears to.',
+    steps:[['Choose a starting point','Begin with what you know least about and can learn cheaply. Early experiments are on the left of the map.'],['Raise the commitment','Let each test ask for more: a story, then an action, then money or time.'],['Reconsider after every step','Change or stop the sequence when the evidence points elsewhere.']],
+    limit:'The connections are a selection of the pairings in the book, with reasons in Designpedia’s words. They are suggestions, not rules, and other routes can work as well. A sequence is a plan for learning, not a set of gates to rush through. Repeating similar tests with similar people adds less than it appears to.',
     related:['choosing-an-experiment','weighing-evidence','iterative-design','customer-interviews','presale'],
-    variants:[
-      ['software','Consumer software','From interview to simulated service','Interviews → online ad → landing page → clickable prototype → mock sale → Wizard of Oz.',[['Starts with','What people struggle with, in their own words.'],['Turns on','Whether strangers respond to the promise.'],['Ends with','Real use, before any automation is built.']]],
-      ['physical','Physical product','From interview to temporary shop','Interviews → paper prototype → 3D print → explainer video → crowdfunding → pop-up store.',[['Starts with','Form and need, explored cheaply.'],['Turns on','Whether people will fund it in advance.'],['Ends with','Selling it face to face.']]],
-      ['regulated','Regulated field','Work around the high-risk core','A day in the life → support analysis → storyboard → explainer video → partner interviews → data sheet.',[['Starts with','Observation and evidence you already hold.'],['Turns on','Separating what can be tested safely from what cannot.'],['Ends with','Partners and a presale, once the rules allow it.']]]
+    routes:[
+      ['Consumer software','From interview to simulated service',['customer-interviews','online-ad','simple-landing-page','clickable-prototype','mock-sale','wizard-of-oz'],'It starts with what people struggle with, in their own words. It turns on whether strangers respond to the promise. It ends with real use, before any automation is built.'],
+      ['Physical product','From interview to temporary shop',['customer-interviews','paper-prototype','3d-print-prototype','explainer-video','crowdfunding-test','pop-up-store'],'It starts with form and need, explored cheaply. It turns on whether people will fund the product in advance. It ends with selling it face to face.'],
+      ['Regulated field','Work around the high-risk core',['day-in-the-life','customer-support-analysis','storyboard-test','explainer-video','partner-supplier-interviews','data-sheet'],'It starts with observation and evidence you already hold. It turns on separating what can be tested safely from what cannot. It ends with details that partners can check.']
     ]});
   tool('experiment-loop','Test, learn, decide','Design process','iteration','28–63',{
     entryType:'Process',collection:'Processes',extraPages:['15–23'],
@@ -638,6 +596,7 @@
   };
   extend('hypotheses','30–31',{id:'well-formed',title:'Three checks for a business hypothesis',bullets:['Testable: evidence could show it to be true or false.','Precise: it says who, what, and when, so that you would recognise success.','Discrete: it contains one claim. Split “we can buy and deliver it cheaply” into two.','Balanced: write a competing version that predicts the opposite, so that you are not only looking for agreement.']},['test-and-learning-cards','choosing-an-experiment']);
   extend('assumption-mapping','36–39',{id:'as-a-team',title:'Running it as a team exercise',bullets:['Write one belief on each note, using a different colour for desirability, feasibility, and viability.','Place all the desirability beliefs first, then feasibility, then viability.','Challenge the beliefs that supposedly have evidence. Ask to see it.','Take the important beliefs with little evidence to the experiment finder.']},['choosing-an-experiment','business-model-canvas']);
+  find('experiment-sequences').sections[0].paragraphRefs={0:[2],2:[1]};
   find('rapid-prototyping').related.push('paper-prototype','clickable-prototype','pretend-to-own');
   const reading=find('reading-testing-business-ideas');
   reading.related.push('choosing-an-experiment','experiment-loop','weighing-evidence');
