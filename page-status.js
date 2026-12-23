@@ -9,8 +9,6 @@ window.DesignpediaStatus=(() => {
   };
   /* slug: [type, what is missing] */
   const notices={
-    'design-inspiration':['cleanup','It should lead with preview images or video of each website.'],
-    'design-awards':['cleanup','It is heavy on text and should use more icons and images.'],
     'personas':['stub','It has one source, and needs more on how to make and use a persona.'],
     'moodboards':['stub','It has one source, and needs more on how to make and use a moodboard.'],
     'user-journeys':['stub','It has one source, and needs more on how to map a journey.'],

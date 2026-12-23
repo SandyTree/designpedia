@@ -79,7 +79,7 @@
     if(article.kind==='heatmap') heatmap();
     else if(article.kind==='tabs') tabsDemo();
     else if(article.kind==='pattern') window.DesignpediaPatternDemos.mount(document.getElementById('interactive-example'),{article,icon,announce});
-    else if(article.kind==='directory'){window.DesignpediaDirectory.mount(document.getElementById('interactive-example'),{article});main.querySelector('[data-jump="interactive-example"]').textContent='Browse the list';}
+    else if(article.kind==='directory'){window.DesignpediaDirectory.mount(document.getElementById('interactive-example'),{article,icon});main.querySelector('[data-jump="interactive-example"]').textContent='Browse the list';}
     else if(article.kind==='streaks') window.DesignpediaStreaks.mount(document.getElementById('interactive-example'),{icon});
     else if(article.kind==='timeline') window.DesignpediaTimeline.mount(document.getElementById('interactive-example'),{icon,announce});
     else if(article.kind==='citations') window.DesignpediaCitations.mount(document.getElementById('interactive-example'),{icon,announce});

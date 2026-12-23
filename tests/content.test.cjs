@@ -106,6 +106,19 @@ test('experiments have complete test cards, drawings, page citations and honest 
   const category=articles.filter(a=>a.category==='Experiments');assert.equal(groups(category).flatMap(([,items])=>Array.from(items)).length,category.length);
 });
 
+test('inspiration previews and award covers exist and are credited',()=>{
+  const path=require('node:path');const root=path.join(__dirname,'..');const sandbox={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'covers.js'),'utf8'),sandbox);const covers=sandbox.window.DesignpediaCovers;
+  const {inspiration,awards}=context.window.DesignpediaCollections;const credits=fs.readFileSync(path.join(root,'MEDIA_CREDITS.md'),'utf8');
+  for(const item of inspiration){
+    assert.ok(item.media.alt&&item.media.credit,item.id);
+    if(item.media.type==='drawn'){assert.ok(covers.has(item.id),item.id);continue;}
+    for(const type of ['jpg','mp4'])assert.ok(fs.existsSync(path.join(root,'assets/inspiration',item.id+'.'+type)),item.id+'.'+type);
+    assert.ok(credits.includes('`'+item.id+'.mp4`'),item.id+' is credited');
+  }
+  for(const award of awards){assert.ok(award.brief.where,award.id);assert.ok(covers.has(award.id),award.id);}
+});
+
 test('technique links are unique, explained and join real entries, and every experiment is connected',()=>{
   const {links,leadsTo,leadUpTo}=context.window.DesignpediaTechniqueLinks;
   const slugs=new Set(articles.map(a=>a.slug));
