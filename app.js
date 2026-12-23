@@ -21,12 +21,12 @@
     const allActive = route === '/';
     document.getElementById('library-nav').innerHTML = `<a class="nav-item ${allActive ? 'active' : ''}" href="#/" ${route==='/'?'aria-current="page"':''}>${icon('library')}<span>All entries</span><span class="count">${articles.length}</span></a><a class="nav-item ${route==='/saved'?'active':''}" href="#/saved" ${route==='/saved'?'aria-current="page"':''}>${icon('bookmark')}<span>Saved entries</span><span class="count">${saved.length}</span></a>`;
     document.getElementById('library-nav').insertAdjacentHTML('beforeend',collections.map((name,i)=>`<a class="nav-item ${route==='/collections/'+encodeURIComponent(name)||(currentArticle&&collectionOf(currentArticle)===name)?'active':''}" href="#/collections/${encodeURIComponent(name)}">${icon(['grid','method','iteration','book','library','resource'][i])}<span>${escape(name)}</span></a>`).join(''));
-    document.getElementById('topic-nav').innerHTML = categories.map((category,i) => `<a class="nav-item ${route==='/topics/'+encodeURIComponent(category)?'active':''}" href="#/topics/${encodeURIComponent(category)}">${icon(({'Data visualisation':'grid','Navigation':'panel','Content & interaction':'layers','Feedback & motivation':'streak','Research & synthesis':'journey','Ideation & making':'moodboard','Futures & strategy':'scenario','Design process':'iteration','Evaluation & learning':'hypothesis','Layout':'layout','Comics & sequential art':'balloon','Pattern & geometry':'grid','Drawing & depth':'projection','Icons':'shapes','Illustration & aesthetics':'moodboard','Game design':'gamepad','Experiments':'hypothesis','Inspiration & references':'inspiration'})[category]||'grid')}<span>${escape(category)}</span></a>`).join('');
+    document.getElementById('topic-nav').innerHTML = categories.map((category,i) => `<a class="nav-item ${route==='/topics/'+encodeURIComponent(category)?'active':''}" href="#/topics/${encodeURIComponent(category)}">${icon(({'Data visualisation':'grid','Navigation':'panel','Content & interaction':'layers','Feedback & motivation':'streak','Research & synthesis':'journey','Ideation & making':'moodboard','Futures & strategy':'scenario','Design process':'iteration','Evaluation & learning':'hypothesis','Layout':'layout','Comics & sequential art':'balloon','Pattern & geometry':'grid','Drawing & depth':'projection','Icons':'shapes','Illustration & aesthetics':'moodboard','Game design':'gamepad','Psychology':'brain','Ergonomics':'ruler','People & society':'group','Culture':'globe','Experiments':'hypothesis','Inspiration & references':'inspiration'})[category]||'grid')}<span>${escape(category)}</span></a>`).join('');
   }
   function miniature(kind,article) {
     if (kind === 'concept') return `<img class="glossary-preview" src="${escape(article.photo.src)}" alt="${escape(article.photo.alt)}" loading="lazy">`;
     if (kind === 'reading') return `<img class="reading-cover-preview" src="${escape(article.visual.src)}" alt="${escape(article.visual.alt)}" loading="lazy">`;
-    if (kind === 'pattern') return window.DesignpediaPatternDemos.preview(article);
+    if (kind === 'pattern'||kind === 'people') return window.DesignpediaPatternDemos.preview(article);
     if (kind === 'directory') return window.DesignpediaDirectory.preview(article,icon);
     if (kind?.startsWith('experiment')) return window.DesignpediaExperimentDemos.preview(article);
     if (kind === 'method'||kind==='futures') return window.DesignpediaPreviews.method(article);
@@ -80,7 +80,7 @@
     main.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=document.getElementById(link.dataset.jump);target.scrollIntoView({behavior:'auto',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}));
     if(article.kind==='heatmap') heatmap();
     else if(article.kind==='tabs') tabsDemo();
-    else if(article.kind==='pattern') window.DesignpediaPatternDemos.mount(document.getElementById('interactive-example'),{article,icon,announce});
+    else if(['pattern','people'].includes(article.kind)) window.DesignpediaPatternDemos.mount(document.getElementById('interactive-example'),{article,icon,announce});
     else if(article.kind==='directory'){window.DesignpediaDirectory.mount(document.getElementById('interactive-example'),{article,icon});main.querySelector('[data-jump="interactive-example"]').textContent='Browse the list';}
     else if(article.kind==='streaks') window.DesignpediaStreaks.mount(document.getElementById('interactive-example'),{icon});
     else if(article.kind==='timeline') window.DesignpediaTimeline.mount(document.getElementById('interactive-example'),{icon,announce});
