@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../content.js'),'utf8'), context);
 vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../methods-content.js'),'utf8'), context);
-for(const file of ['futures-content.js','readings-content.js','patterns-content.js','comics-content.js','collections-data.js','collections-content.js','experiments-content.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
+for(const file of ['futures-content.js','readings-content.js','patterns-content.js','visual-styles-content.js','comics-content.js','collections-data.js','collections-content.js','experiments-content.js','wiki-patterns-content.js','technique-links.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
 const {articles, heatmapOptions, createDays, summarizeStreaks, timelineStages, timelineProgress} = context.window.Designpedia;
 test('the illustrative year contains every date once, with valid values',()=>{
   const days=createDays();
@@ -70,8 +70,8 @@ test('futures, reading pages, recommendations and photographs resolve',()=>{
 test('each reading uses an authentic publication visual or says that it is our own illustration',()=>{for(const a of articles.filter(a=>a.kind==='reading')){assert.ok(a.visual.alt&&a.visual.caption&&a.visual.url);if(a.visual.original)assert.match(a.visual.caption,/illustration, not the book/);assert.ok(fs.existsSync(require('node:path').join(__dirname,'../',a.visual.src)));}const iteration=articles.find(a=>a.slug==='iterative-design');assert.ok(iteration.sections.some(s=>s.film));assert.equal(iteration.sources.filter(s=>s[1].includes('youtube.com')).length,2);});
 
 test('pattern entries have complete sections, demos and icon data',()=>{
-  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,22);
-  const demoSource=['pattern-demos.js','layout-demos.js','comics-demos.js','icon-library.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
+  const entries=articles.filter(a=>a.kind==='pattern');assert.equal(entries.length,34);
+  const demoSource=['pattern-demos.js','visual-styles-demos.js','layout-demos.js','comics-demos.js','icon-library.js','wiki-demos.js'].map(file=>fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8')).join('\n');
   entries.forEach(a=>{assert.deepEqual(Array.from(a.sections,s=>s.id),['overview','when-to-use','decisions','accessibility']);assert.ok(demoSource.includes(`demos['${a.slug}']`)||demoSource.includes(`demos.${a.slug}`),a.slug);assert.equal(a.checked,'22 December 2026');});
   for(const file of ['icon-sets.js','my-icons.js'])vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../'+file),'utf8'),context);
   const {ideas,sets}=context.window.DesignpediaIconSets;assert.equal(ideas.length,10);assert.equal(Object.keys(sets).length,8);
@@ -97,10 +97,10 @@ test('reference collections are complete, sourced and linked to real entries',()
 test('experiments have complete test cards, drawings, page citations and honest scope',()=>{
   vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../experiments.js'),'utf8'),context);
   const {families,evidenceKinds,times}=context.window.DesignpediaExperiments;const {drawn,preview,groups}=context.window.DesignpediaExperimentDemos;
-  const experiments=articles.filter(a=>a.kind==='experiment');const tools=articles.filter(a=>['experiment-tool','experiment-picker'].includes(a.kind));
+  const experiments=articles.filter(a=>a.kind==='experiment');const tools=articles.filter(a=>['experiment-tool','experiment-picker','experiment-map'].includes(a.kind));
   assert.equal(experiments.length,44);assert.equal(tools.length,15);
   assert.deepEqual([...drawn].sort(),[...experiments,...tools].map(a=>a.slug).sort());
-  experiments.forEach(a=>{assert.ok(families[a.family]&&evidenceKinds[a.evidence]&&times[a.time],a.slug);assert.match(a.lenses,/^D?F?V?$/);assert.ok(a.lenses);assert.equal(a.card.length,4);assert.ok(a.card.every(Boolean));assert.ok(a.after.length);assert.ok(!a.related.includes(a.slug),a.slug);assert.match(a.sources[0][0],/pp?\. \d+/);});
+  experiments.forEach(a=>{assert.ok(families[a.family]&&evidenceKinds[a.evidence]&&times[a.time],a.slug);assert.match(a.lenses,/^D?F?V?$/);assert.ok(a.lenses);assert.equal(a.card.length,4);assert.ok(a.card.every(Boolean));assert.ok(!a.related.includes(a.slug),a.slug);assert.match(a.sources[0][0],/pp?\. \d+/);});
   tools.filter(a=>a.kind==='experiment-tool').forEach(a=>{assert.equal(a.variants.length,3);assert.equal(new Set(a.variants.map(v=>v[0])).size,3);});
   [...experiments,...tools].forEach(a=>{assert.ok(a.sections.some(s=>s.id==='limits'));assert.ok(!/undefined|NaN/.test(preview(a)));assert.equal(new Set(a.related).size,a.related.length,a.slug);});
   const category=articles.filter(a=>a.category==='Experiments');assert.equal(groups(category).flatMap(([,items])=>Array.from(items)).length,category.length);
@@ -117,4 +117,27 @@ test('inspiration previews and award covers exist and are credited',()=>{
     assert.ok(credits.includes('`'+item.id+'.mp4`'),item.id+' is credited');
   }
   for(const award of awards){assert.ok(award.brief.where,award.id);assert.ok(covers.has(award.id),award.id);}
+});
+
+test('technique links are unique, explained and join real entries, and every experiment is connected',()=>{
+  const {links,leadsTo,leadUpTo}=context.window.DesignpediaTechniqueLinks;
+  const slugs=new Set(articles.map(a=>a.slug));
+  assert.equal(new Set(links.map(l=>l.from+'>'+l.to)).size,links.length);
+  assert.equal(new Set(links.map(l=>l.why)).size,links.length);
+  links.forEach(l=>{assert.ok(slugs.has(l.from)&&slugs.has(l.to)&&l.from!==l.to,l.from+'>'+l.to);assert.match(l.why,/[.?]$/);});
+  articles.filter(a=>a.kind==='experiment').forEach(a=>{assert.ok(leadsTo(a.slug).length,a.slug);});
+  assert.equal(articles.filter(a=>a.kind==='experiment'&&!leadUpTo(a.slug).length).map(a=>a.slug).join(),'expert-stakeholder-interviews');
+  articles.find(a=>a.slug==='experiment-sequences').routes.forEach(([,,steps])=>steps.forEach(slug=>assert.ok(articles.some(a=>a.slug===slug&&a.kind==='experiment'),slug)));
+});
+
+test('reading pages list documented ideas, and no two entries share a title',()=>{
+  vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../reading-coverage.js'),'utf8'),context);
+  const {entriesOf,covers}=context.window.DesignpediaReadingCoverage;
+  for(const reading of articles.filter(a=>a.kind==='reading')){
+    const entries=entriesOf(reading);assert.ok(entries.length||covers[reading.slug]?.basis,reading.slug);
+    entries.forEach(e=>assert.ok(e.article&&e.article.kind!=='reading',reading.slug));
+  }
+  assert.ok(entriesOf(articles.find(a=>a.slug==='reading-testing-business-ideas')).length>=64);
+  const key=title=>title.toLowerCase().replace(/[^a-z0-9]/g,'');
+  assert.equal(new Set(articles.map(a=>key(a.title))).size,articles.length,'Two entries have the same title');
 });

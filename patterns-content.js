@@ -36,7 +36,7 @@
     when:['Summarising a strategy, treatment, or setup that has two to four parts.','Giving returning readers a reminder without making them reread the instructions.','Connecting an overview to detailed steps through repeated symbols.'],note:'If the procedure has many branches or exact quantities, use a numbered list or a flow diagram. An icon row cannot carry conditions reliably.',
     decisions:[['Spell out the logic','“Or”, “and”, and “then” change the meaning completely. Write the word or use a clear arrow, and never leave two icons side by side with no stated relationship.'],['Keep one icon per idea','If the same symbol means two things on one page, it can no longer act as a key.'],['Put the result last','Separate the outcome from the ingredients with an arrow and a little more space.'],['Repeat, then explain','Use the same icon and the same label where the step is described in full.']],
     access:['Keep text labels visible, not only on hover. Hover labels take extra effort and do not suit touch screens.','Give the row a plain-language equivalent, such as “Shade or mist, then recovery”.','Check small labels for contrast. Secondary text is often the first thing to become unreadable.'],accessRefs:{0:[1],2:[2]},
-    related:['progressive-disclosure','icon-library','segmented-timelines'],sources:[S.icons,S.contrast]});
+    related:['icon-library','game-icon-conventions','progressive-disclosure','segmented-timelines'],sources:[S.icons,S.contrast]});
 
   entry({slug:'faded-text-preview',title:'Faded text preview',category:'Content & interaction',glyph:'fade',
     aliases:['read more','show more','truncated text','line clamp','text fade','expandable text','hover for more'],
@@ -126,5 +126,5 @@
     when:['Starting a project and choosing one consistent set.','Checking whether a set covers the unusual ideas you need, before you commit.','Finding out what credit a licence asks for.'],note:'This is a plain-language summary, not legal advice. Licences change, so read the current one before you publish.',
     decisions:[['Search for your hardest icon first','Every set has a house and a heart. Look for the odd concept that your project depends on.'],['Match the stroke to the type','Put the icon next to your actual text at its actual size. A 1.5 px and a 2 px stroke feel very different.'],['Do not mix outlines','If one icon is missing, redraw it in the same grid, stroke, and corner radius instead of borrowing one from another set.'],['Keep the licence with the files','Copy the licence text into the project when you copy the icons.']],
     access:['Pair icons with visible text. Even familiar ones benefit from a label.','Hide decorative icons from assistive technology, and name icon-only buttons.','Check that the icon is still recognisable at its smallest size.'],accessRefs:{0:[5]},
-    related:['icon-recipe','moodboards'],sources:[S.lucide,S.noun,S.nounTerms,S.remix,S.icons]});
+    related:['icon-types','icon-recipe','game-icon-conventions','moodboards'],sources:[S.lucide,S.noun,S.nounTerms,S.remix,S.icons]});
 })();
