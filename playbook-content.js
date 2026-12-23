@@ -30,6 +30,7 @@
     {id:'decisions',title:'How to use it',items:how},
     {id:'accessibility',title:'Accessibility',bullets:access}
   ]});
+  window.DesignpediaPlaybook={entry,book};
 
   entry({slug:'design-thinking-cycle',title:'Design thinking cycle',category:'Design process',collection:'Processes',entryType:'Process',glyph:'iteration',
     aliases:['design thinking','micro cycle','macro cycle','understand observe define ideate prototype test','d.school','hpi','human-centred design'],
@@ -192,7 +193,7 @@
     related:['brainstorming','card-sorting','assumption-mapping','thinking-maps'],sources:[book('98–100'),S.affinity]});
 
   entry({slug:'thinking-maps',title:'Mind, concept & system maps',category:'Research & synthesis',glyph:'layers',
-    aliases:['mind map','concept map','systems map','system map','giga map','gigamap','feedback loop','systems thinking','cognitive map','causal loop'],
+    aliases:['mind map','concept map','systems map','system map','giga map','gigamap','systems thinking','cognitive map','causal loop'],
     description:'The same laundry room drawn as three maps. One lists, one explains, and one shows why the trouble keeps coming back.',
     definition:'A mind map branches out from one topic, a concept map names how ideas are related, and a system map shows what influences what.',
     overview:['A mind map is a tree. It is fast, and it is good for emptying your head. It cannot show that two branches affect each other.','In a concept map the lines carry words, so every connection can be read as a sentence. It takes longer, and the Playbook expects at least three attempts.','A system map follows flows and influences. When the arrows form a circle you have found a feedback loop, which explains why a situation keeps getting worse, or why it stays the same whatever you do.'],refs:{0:[1,2],1:[1,2],2:[1,3]},
@@ -236,9 +237,14 @@
         ['1.6 The right focus','See Point of view & “How might we”, and Nine windows.'],
         ['1.7–1.8 Ideas','See Brainstorming in rounds, SCAMPER, Sort, vote, choose, and Mind, concept & system maps.'],
         ['1.9–1.10 Prototypes and tests','See Bodystorming, Feedback capture grid, and the Experiments topic.'],
-        ['2 Transform','Rooms, teams, stories, facilitation, and foresight. Not documented yet, apart from the groan zone.'],
-        ['3 Design the future','Systems, business models, ecosystems, and data. See Stakeholder map and the system map.']]},
+        ['2.1–2.2 Rooms and teams','See A room for making things, and T-shaped skills.'],
+        ['2.3–2.4 Drawing and stories','See Graphic recording, Story arc, Stories from a suitcase, Simulating an impairment, and Backcasting.'],
+        ['2.5 Facilitation','See World café, and Open up, groan, close down.'],
+        ['2.6–2.7 Organisations and foresight','Mostly about how companies change. See Futures cone and Backcasting for the methods.'],
+        ['3.1 Systems','See Feedback loops & delays, and the system map in Mind, concept & system maps.'],
+        ['3.2–3.4 Business models and ecosystems','See Service blueprint, Value exchange map, and Stakeholder map. The book’s lean canvas is a close relative of the Business model canvas.'],
+        ['3.5–3.8 Robots, AI, and data','Not documented. Much of it describes the technology of 2018.']]},
       {id:'read-with',title:'Questions to read with',bullets:['Which techniques help you learn something new, and which mostly help a group agree?','Who is in the room in the examples, and who is only talked about?','Where does the book name its sources? Several well-known models appear without their origin.']},
-      {id:'scope',title:'Scope of this guide',paragraphs:['Part 1 was read closely for these entries. Parts 2 and 3 were read selectively. The explanations, examples, and drawings are our own, so the book’s templates and illustrations are worth seeing in place.','Techniques that Designpedia already covered, such as personas, storyboards, A/B testing, and the product box, were not added a second time. The book’s claims about brain halves and about what the limbic system decides were left out, because it gives little evidence for them.']}
+      {id:'scope',title:'Scope of this guide',paragraphs:['All three parts were read for these entries. The explanations, examples, and drawings are our own, so the book’s templates and illustrations are worth seeing in place.','Techniques that Designpedia already covered, such as personas, storyboards, A/B testing, and the product box, were not added a second time. Company strategies, job roles, and named frameworks for sale were also left out. The book’s claims about brain halves and about what the limbic system decides were left out, because it gives little evidence for them.']}
     ]});
 })();

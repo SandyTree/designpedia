@@ -12,6 +12,8 @@
   const story='The laundry room at Number 12 and everyone in it are invented.';
   const wall=(w,h,floor,fill='#eef0f8')=>`<rect width="${w}" height="${h}" fill="${fill}"/><path d="M0 ${floor}H${w}V${h}H0Z" fill="#d9dced"/>${path(`M0 ${floor}H${w}`,INK,2)}`;
 
+  window.DesignpediaPlaybookScenes={links,split,show,facts,story,wall};
+
   /* 1. The cycle */
   const phases=[
     ['Understand','Learn what the problem is about','The housing company asks for “a better booking list”. You read the complaints and ask who writes them, and when.',['why-how-ladder','stakeholder-map','customer-interviews'],

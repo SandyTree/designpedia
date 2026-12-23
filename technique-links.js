@@ -304,5 +304,27 @@ window.DesignpediaTechniqueLinks=(()=>{
     'design-domains':{'judging-a-move':'Look for effects in the domains that nobody mentioned.'},
     'judging-a-move':{'reflection-in-action':'When the result surprises you, stop while you can still change it.'}
   });
+  /* Workshops, stories, and systems, from the later parts of the Playbook. */
+  add('designpedia',{
+    'user-journeys':{'service-blueprint':'Continue below the journey, to the work that holds it up.'},
+    'stakeholder-map':{'value-exchange-map':'You know who they are. Now see what they give each other.'},
+    'value-exchange-map':{'service-blueprint':'Look closer at the flow that everything depends on.'},
+    'service-blueprint':{'assumption-mapping':'Test the hidden step that would hurt most if it failed.'},
+    'thinking-maps':{'feedback-loops':'Take one circle from the map, and ask how it behaves over time.'},
+    'feedback-loops':{'service-blueprint':'Find where the answer is delayed, and by whom.'},
+    'future-user':{'backcasting':'Begin with one ordinary day in that person’s future.'},
+    'backcasting':{'assumption-mapping':'Each step back is something that must be true.'},
+    'workshop-room':{
+      'brainstorming':'A room with free walls and no big table gets people on their feet.',
+      'world-cafe':'Four small tables, with space to walk between them.'
+    },
+    'world-cafe':{'sorting-ideas':'Bring the sheets from all tables together, and choose.'},
+    'graphic-recording':{'thinking-maps':'Turn the arrows on the sheet into a map that can be checked.'},
+    't-shaped-skills':{'stakeholder-map':'Look outside the team for the knowledge that is missing.'},
+    'object-story':{'story-arc':'Give the small story an obstacle and an ending.'},
+    'empathy-map':{'story-arc':'Follow the person from the map through one difficult hour.'},
+    'story-arc':{'storyboard-test':'Draw the five parts, and show them to somebody.'},
+    'impairment-simulation':{'lead-users':'Repair the obvious faults, and then learn from people with real experience.'}
+  });
   return {add,links,leadsTo,leadUpTo,find};
 })();
