@@ -89,7 +89,7 @@ window.DesignpediaTechniqueMap=(()=>{
         const [label,title,,text]=article.routes[route];
         detail.innerHTML=`<div class="map-summary"><p class="eyebrow">${escape(label)}</p><h3>${escape(title)}</h3><p>${escape(text)}</p></div><ol class="map-route">${steps.map(slug=>`<li><a href="#/patterns/${slug}">${escape(articleOf(slug).title)}</a></li>`).join('')}</ol>`;
       }else{
-        const item=articleOf(selected),before=leadUpTo(selected),after=leadsTo(selected);
+        const item=articleOf(selected),before=leadUpTo(selected).filter(link=>node(link.from)),after=leadsTo(selected).filter(link=>node(link.to));
         detail.innerHTML=`<div class="map-summary"><p class="eyebrow">${escape(item.family)}</p><h3><a href="#/patterns/${item.slug}">${escape(item.title)}</a></h3><p>${escape(item.definition)}</p><p><strong>Use it for:</strong> ${escape(sectionOf(item,'when-to-use').bullets[0])}</p></div>${fit(item)}
           <div class="map-links"><section><h4>What can lead up to it</h4>${before.length?`<ul>${before.map(link=>jump(link.from,link.why)).join('')}</ul>`:'<p>A good place to start.</p>'}</section><section><h4>What it can support next</h4><ul>${after.map(link=>jump(link.to,link.why)).join('')}</ul></section></div>`;
         detail.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{choose(button.dataset.go);node(selected).focus();}));
