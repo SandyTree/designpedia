@@ -15,7 +15,7 @@ Reading visuals identify the cited publications. Source links and captions also 
 
 ## Website previews
 
-Short, silent screen recordings and stills shown in Design worth studying. Recorded 22 December 2026, scaled and compressed, and used to discuss how each site works. The designs belong to their makers. “None found” means no reuse terms were seen on the pages checked; it does not mean permission was given. Remove a preview if its maker asks.
+Short, silent screen recordings and stills shown in Design worth studying. Recorded 23 December 2026, scaled and compressed, and used to discuss how each site works. The designs belong to their makers. “None found” means no reuse terms were seen on the pages checked; it does not mean permission was given. Remove a preview if its maker asks.
 
 | Local asset (`assets/inspiration/`) | Site and maker | Reuse terms found |
 | --- | --- | --- |
