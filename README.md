@@ -59,7 +59,7 @@ The “Updated” date on each page comes from Git history. Run `npm run dates` 
 
 ## Models of people
 
-`people-content.js` holds 24 ideas from psychology, ergonomics, sociology, anthropology, and intercultural studies, a map that sorts them by the problem you noticed, and three reading pages. They are Glossary entries in four topics: Psychology, Ergonomics, People & society, and Culture. Demos and card sketches are in `people-demos.js`, with styles in `people.css`. To add an idea, call `entry()`, add its slug to a band in `DesignpediaPeople`, and draw a demo and a sketch. Drawings are original, example data is invented unless a source is named, and explanations are in our own words.
+`people-content.js` holds 30 ideas from psychology, ergonomics, sociology, anthropology, and intercultural studies, a map that sorts them by the problem you noticed, and three reading pages. They are Glossary entries in four topics: Psychology, Ergonomics, People & society, and Culture. Demos and card sketches are in `people-demos.js`, with styles in `people.css`. To add an idea, call `entry()`, add its slug to a band in `DesignpediaPeople`, and draw a demo and a sketch. Drawings are original, example data is invented unless a source is named, and explanations are in our own words.
 
 ## Attribution
 

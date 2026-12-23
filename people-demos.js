@@ -329,8 +329,13 @@
   const styles={linear:['Linear-active','One topic at a time, as planned.','Helped by an agenda, a clock, and written decisions.',[320,46]],multi:['Multi-active','Topics overlap, and people matter more than the plan.','Helped by open time, and room to return to a topic.',[180,232]],reactive:['Reactive','Listen, think, then answer. Pauses are part of it.','Helped by papers in advance, and replies afterwards.',[460,232]]};
   demos['lewis-model']=root=>{
     const settings={style:'linear'};
-    root.innerHTML=frame({title:'One hour, three meetings',lead:'The same four topics, handled in three styles.',controls:segments('style','Style',Object.entries(styles).map(([id,[name]])=>[id,name]),'linear'),body:stage()+reading,foot:'A sketch of the three types as Lewis describes them. Real meetings mix them, and no country is only one.'});
+    root.innerHTML=frame({title:'One hour, three meetings',lead:'The same four topics, handled in three styles.',controls:segments('style','Style',[...Object.entries(styles).map(([id,[name]])=>[id,name]),['places','Where countries sit']],'linear'),body:stage()+reading,foot:'The three types, and a selection of countries, after Lewis (2018), p. 35 and pp. 126–129. Our own drawing.'});
     bind(root,settings,()=>{
+      if(settings.style==='places'){
+        const A=[320,46],B=[110,236],C=[530,236],at=([x1,y1],[x2,y2],k)=>[x1+(x2-x1)*k,y1+(y2-y1)*k],dots=[['Germany, Switzerland',...A,0,-16,mid],['Hispanic America',...B,0,26,mid],['Vietnam',...C,0,26,mid],...[['Netherlands, Norway',.25],['France',.6],['Italy, Spain',.85]].map(([n,k])=>[n,...at(A,B,k),-14,4,'text-anchor="end"']),...[['Sweden, Finland',.3],['Canada',.52],['Japan',.85]].map(([n,k])=>[n,...at(A,C,k),14,4,'']),...[['Arab countries',.25],['India',.5],['China',.76]].map(([n,k])=>[n,...at(B,C,k),0,26,mid])];
+        scene(root,svg(640,270,'A triangle with example countries along its sides',`<path d="M${A}L${B}L${C}Z" fill="#fff" stroke="${INK}" stroke-width="2.5"/>${t(320,104,'linear-active',13,BLUE,mid+' '+bold)}${t(192,218,'multi-active',13,RUST,mid+' '+bold)}${t(462,218,'reactive',13,GREEN,mid+' '+bold)}${dots.map(([n,x,y,dx,dy,anchor],i)=>`<circle cx="${x}" cy="${y}" r="${i<3?11:6}" fill="${[BLUE,RUST,GREEN][i]||INK}"/>${t(x+dx,y+dy,n,13,INK,anchor)}`).join('')}`));
+        say(root,'An order, not a distance.','Lewis places many more. The steps between them are not measured, and any one person can sit anywhere.');return;
+      }
       const s=settings.style,[name,text,help]=styles[s],colors=[BLUE,ORANGE,GREEN,RUST],row=y=>line(`M250 ${y}H620`,'#dde0ea',2);
       const blocks={linear:[0,1,2,3].map(i=>box(256+i*92,46+i*46,84,30,colors[i],6)).join(''),multi:[[0,256,110],[0,500,70],[1,300,190],[2,280,60],[2,390,150],[3,350,90],[3,520,96]].map(([i,x,w])=>box(x,46+i*46,w,30,colors[i],6)).join('')+line('M330 76L330 92M420 122L420 138M400 168L400 184M540 76V184',INK,2),reactive:[0,1,2].map(i=>box(256+i*122,46+i*46,60,30,'#fff',6,`stroke="${colors[i]}" stroke-width="3" stroke-dasharray="5 5"`)+box(330+i*122,46+i*46,40,30,colors[i],6)).join('')+box(560,184,56,30,'#fff',6,`stroke="${RUST}" stroke-width="3" stroke-dasharray="5 5"`)}[s];
       const small={linear:[110,70],multi:[36,200],reactive:[184,200]};
@@ -390,7 +395,119 @@
     });
   };
 
+  /* Feedback: the reader presses the kettle's button. A run number cancels old timers when a setting changes. */
+  const answers={none:['Silent','Nothing at all','Did it work? Most people press again.'],late:['Late','A lamp, after three seconds','Three seconds is long enough to doubt, and to switch it off by mistake.'],clear:['Clear','A lamp at once, and steam at the end','You know that it heard you, what it is doing, and when it is done.'],noisy:['Noisy','Everything, all the time','The one message that matters, “the water is ready”, is lost among the others.']};
+  const kettle=(lit,steam,shout)=>`${box(150,236,260,16,'#c9ccdb',8)}<path d="M190 236L206 108Q280 74 354 108L370 236Z" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M206 128L160 108L150 126L199 172Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${line('M360 130Q430 128 420 176T374 214',INK,11)}${box(262,72,36,18,INK,7)}<circle cx="280" cy="198" r="17" fill="${lit?ORANGE:'#dfe2ea'}" stroke="${INK}" stroke-width="3"/>${lit?[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return line(`M${(280+24*Math.cos(a)).toFixed(1)} ${(198+24*Math.sin(a)).toFixed(1)}L${(280+32*Math.cos(a)).toFixed(1)} ${(198+32*Math.sin(a)).toFixed(1)}`,ORANGE,3);}).join(''):''}${steam?[0,1,2].map(i=>line(`M${112+i*18} ${92-i*8}q-10 -14 0 -26t0 -26`,GREY,4)).join(''):''}${shout?[[24,24,130,'Hello!',120],[436,24,150,'Heating…',470],[452,100,150,'Still heating!',470],[14,150,124,'41 °C',100],[452,176,150,'42 °C!',470]].map(([x,y,w,text,tail])=>bubble(x,y,w,38,tail,SAND)+t(x+w/2,y+25,text,15,INK,mid+' '+bold)).join(''):''}`;
+  demos.feedback=root=>{
+    const settings={answer:'none'};let run=0,presses=0,state={};
+    root.innerHTML=frame({title:'Did it hear you?',lead:'Press the kettle’s button. Then try another kettle.',controls:segments('answer','Kettle',Object.entries(answers).map(([id,[name]])=>[id,name]),'none'),
+      body:`${stage()}<p class="kettle-press"><button type="button" data-press>Boil water</button></p>${reading}`,foot:'An invented kettle. The water boils in four seconds, whatever it tells you.'});
+    const draw=()=>scene(root,svg(620,270,`A kettle. ${state.lit?'The lamp is on.':'The lamp is off.'}${state.steam?' It steams.':''}${state.shout?' It says five things at once.':''}`,kettle(state.lit,state.steam,state.shout)));
+    const later=(ms,change,name,text)=>{const mine=run;setTimeout(()=>{if(mine!==run||!root.isConnected)return;Object.assign(state,change);draw();say(root,name,text);},ms);};
+    bind(root,settings,()=>{run++;presses=0;state={};draw();const [name,what]=answers[settings.answer];say(root,name+'.',what+'. Press “Boil water”.');});
+    root.querySelector('[data-press]').addEventListener('click',()=>{
+      const id=settings.answer,remark=answers[id][2];presses++;
+      if(id==='none'){say(root,`Pressed ${presses===1?'once':presses+' times'}.`,presses<3?'Nothing to see or hear.':remark);if(presses===1)later(4000,{},'It boiled a moment ago.','You could not have known. '+remark);return;}
+      if(presses>1&&!state.done){say(root,'Pressed again.',id==='late'?'It had heard you the first time.':'It is already on.');return;}
+      run++;presses=1;state={lit:id!=='late',steam:false,shout:id==='noisy'};draw();
+      say(root,{late:'Pressed.',clear:'Heating.',noisy:'Heating. Heating. Heating.'}[id],{late:'Hm.',clear:'The lamp answered at once.',noisy:'It answered at once, and has not stopped.'}[id]);
+      if(id==='late')later(3000,{lit:true},'The lamp is on.','It took three seconds to say so.');
+      later(4000,{steam:id!=='late',lit:id!=='clear',done:true},id==='late'?'The lamp is still on.':'Ready.',remark);
+    });
+  };
+
+  /* Swiss cheese: nine straight paths, stopped by the first slice without a hole at that height. */
+  const holeSets=[[2,5,7,0,3],[2,5,1,3,8],[2,0,6,5,7],[3,8,1,5,0]];
+  demos['swiss-cheese-model']=root=>{
+    const settings={slices:'2',holes:'large'};
+    root.innerHTML=frame({title:'How many get through?',lead:'Nine troubles start on the left. Each slice stops the ones that do not meet a hole.',
+      controls:segments('slices','Safeguards',[['1','1'],['2','2'],['3','3'],['4','4']],'2')+segments('holes','Holes',[['large','Five in each'],['small','Three in each']],'large'),body:stage()+reading,foot:'After James Reason’s model, drawn our way. The holes and the four safeguards are invented.'});
+    bind(root,settings,()=>{
+      const n=Number(settings.slices),count=settings.holes==='large'?5:3,names=['Clear label','Checklist','Colleague','Alarm'],Y=i=>48+i*25,X=i=>140+i*95,sets=holeSets.slice(0,n).map(set=>set.slice(0,count));
+      const stops=[0,1,2,3,4,5,6,7,8].map(i=>sets.findIndex(set=>!set.includes(i))),through=stops.filter(stop=>stop<0).length;
+      const slice=i=>{const x=X(i);return `<path d="M${x} 38L${x+34} 26V266L${x} 278Z" fill="${SAND}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${sets[i].map(h=>`<ellipse cx="${x+17}" cy="${Y(h)}" rx="12" ry="10" fill="#8a6a2c"/>`).join('')}${t(x+17,300,names[i],13,INK,mid)}`;};
+      const paths=stops.map((stop,i)=>stop<0?arrow(30,Y(i),560,Y(i),RUST,4):line(`M30 ${Y(i)}H${X(stop)-5}`,GREY,2.5)+line(`M${X(stop)-5} ${Y(i)-6}V${Y(i)+6}`,GREY,3)).join('');
+      scene(root,svg(680,312,`${n} slices of cheese. ${through} of 9 troubles get through.`,`${Array.from({length:n},(_,i)=>slice(i)).join('')}${paths}<g>${t(618,132,through,44,through?RUST:GREEN,mid+' '+bold)}${t(618,156,'of 9 get',13,INK,mid)}${t(618,173,'through',13,INK,mid)}</g>`));
+      say(root,through?`${through} of 9.`:'None of them.',through?(n===1?'One safeguard is only as good as its holes.':'Each slice stops some, and the holes still line up in places.'):'The holes no longer line up. They will move, so tomorrow may be different.');
+    });
+  };
+
+  /* Learned helplessness */
+  const blames={scold:['Scolding','Error 14: invalid entry.','“I am so bad at this.”'],vague:['Vague','Something went wrong.','“Was it me?”'],helpful:['Helpful','Please write the year with four digits, such as 1990.','“Ah, of course.”']};
+  demos['learned-helplessness']=root=>{
+    const settings={message:'scold',tries:3};
+    root.innerHTML=frame({title:'Who is to blame?',lead:'A form wants four digits and gets two. Choose its message, and let the person try again.',
+      controls:segments('message','Message',Object.entries(blames).map(([id,[name]])=>[id,name]),'scold')+range('tries','Attempt',1,5,3),body:stage()+reading,foot:'An invented person. The bars show the idea and are not measured.'});
+    bind(root,settings,()=>{
+      const id=settings.message,n=settings.tries,[name,message,thought]=blames[id],solved=id==='helpful'&&n>1,left=id==='helpful'?1:Math.max(.12,1-(n-1)*(id==='scold'?.22:.15)),gone=id==='scold'&&n===5;
+      const words=message.split(' '),rows=[];words.forEach(word=>{if(!rows.length||(rows.at(-1)+' '+word).length>26)rows.push(word);else rows[rows.length-1]+=' '+word;});
+      const colour=solved?GREEN:id==='helpful'?BLUE:RUST;
+      scene(root,svg(660,300,`Attempt ${n}. The form says: ${solved?'Thank you':message}`,`${box(24,22,268,256,'#fff',12,`stroke="${INK}" stroke-width="2.5"`)}${t(48,58,'Year of birth',14,GREY)}${box(48,70,220,46,solved?'#e6f3ec':'#fff',7,`stroke="${colour}" stroke-width="2.5"`)}${t(62,101,solved?'1990':'90',21,INK,bold)}${(solved?['Thank you. That works.']:rows).map((row,i)=>t(48,144+i*21,row,15,colour,bold)).join('')}${box(48,218,104,38,INK,7)}${t(100,243,'Continue',14,'#fff',mid)}
+        ${line('M330 262H636',GREY,2)}${[1,2,3,4,5].map(i=>{const h=id==='helpful'?70:70*Math.max(.12,1-(i-1)*(id==='scold'?.22:.15)),shown=i<=n&&!(solved&&i>2);return shown?box(338+i*24-24,262-h,16,h,i===n||(solved&&i===2)?colour:MIST,3):'';}).join('')}${t(338,284,'willing to try',12,GREY)}
+        ${gone?figure(590,262,112,'#c5c9d8','#dfe2ea'):figure(540,262,solved?146:112+left*30,solved?GREEN:BLUE,SKIN[1])}${bubble(410,26,216,50,gone?594:544)}${t(518,57,gone?'“I give up.”':solved?'“Done!”':thought,16,INK,mid+' '+bold)}`));
+      say(root,solved?'Solved at the second attempt.':gone?'Gone.':name+'.',solved?'The message said what was needed, so nobody was to blame.':gone?'They will tell a friend that they are no good with computers. Nobody will tell the designer.':id==='helpful'?'It says what the form needs, and gives an example.':id==='scold'?`Attempt ${n}. The form calls the person wrong, and keeps the rule to itself.`:`Attempt ${n}. It is polite, and it teaches nothing.`);
+    });
+  };
+
+  /* Flow */
+  demos.flow=root=>{
+    const settings={skill:3,challenge:7};
+    root.innerHTML=frame({title:'Too easy, too hard, just right',lead:'Give the climber more skill, or a harder wall.',controls:range('skill','Skill',1,10,3)+range('challenge','Difficulty',1,10,7),body:stage()+reading,foot:'A simplified diagram after Csikszentmihalyi’s idea. The width of the path is our choice.'});
+    bind(root,settings,()=>{
+      const {skill,challenge}=settings,gap=challenge-skill,state=gap>2?'fear':gap<-1?'bored':'flow',X=v=>58+v*23,Y=v=>268-v*23,colour={fear:RUST,bored:GREY,flow:GREEN}[state];
+      const holds=[],count=15-challenge;for(let i=0;i<count;i++)holds.push([388+((i*67+19)%196),262-i*(226/count),challenge>6?5:challenge>3?8:11]);
+      const cx=470,cy=204,body={fear:[[cx-30,cy-46],[cx+34,cy-60],[cx-34,cy+46],[cx+6,cy+62]],flow:[[cx-32,cy-52],[cx+36,cy-40],[cx-28,cy+46],[cx+32,cy+38]],bored:[[cx-34,cy+6],[cx+34,cy+6],[cx-14,cy+58],[cx+14,cy+58]]}[state];
+      const climber=body.map(([x,y],i)=>line(`M${cx} ${i<2?cy-16:cy+18}L${x} ${y}`,i<2?SKIN[2]:INK,9)).join('')+box(cx-14,cy-26,28,50,colour,12)+`<circle cx="${cx}" cy="${cy-40}" r="15" fill="${SKIN[2]}"/>`;
+      scene(root,svg(660,310,`Skill ${skill}, difficulty ${challenge}: ${state==='flow'?'flow':state==='fear'?'worry':'boredom'}`,`${box(X(0),Y(10),230,230,'#fff')}<path d="M${X(0)} ${Y(0)}V${Y(2.5)}L${X(7.5)} ${Y(10)}H${X(10)}V${Y(8.5)}L${X(1.5)} ${Y(0)}Z" fill="#cfe6db"/>${line(`M${X(0)} ${Y(10)}V${Y(0)}H${X(10)}`,INK,2.5)}${t(X(2.6),Y(8.6),'worry',15,RUST,mid+' '+bold)}${t(X(7.8),Y(1.6),'boredom',15,'#626a83',mid+' '+bold)}${t(X(5),Y(5.35),'flow',15,GREEN,`${mid} ${bold} transform="rotate(-45 ${X(5)} ${Y(5.35)})"`)}${t(X(5),296,'skill →',13,INK,mid)}${t(36,Y(5),'difficulty →',13,INK,`${mid} transform="rotate(-90 36 ${Y(5)})"`)}<circle cx="${X(skill)}" cy="${Y(challenge)}" r="10" fill="${colour}" stroke="#fff" stroke-width="3"/>
+        ${box(372,20,264,254,'#e9dfd3',6)}${holds.map(([x,y,r],i)=>`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${r+3}" ry="${r}" fill="${[BLUE,ORANGE,GREEN,RUST][i%4]}" opacity=".75"/>`).join('')}${climber}${state==='bored'?t(cx+28,cy-52,'z z z',16,INK,bold):state==='fear'?t(cx+26,cy-52,'!',26,RUST,bold):''}`));
+      say(root,{flow:'Flow.',fear:'Worry.',bored:'Boredom.'}[state],{flow:'Every move needs attention, and every move is possible.',fear:'The next hold is out of reach. Offer an easier route, or time to practise.',bored:'The hands climb and the mind is elsewhere. Offer a harder wall.'}[state]);
+    });
+  };
+
+  /* Five stages of a move */
+  const moving=[['Involvement','You know the shop, the shortcuts, and the names. It does not feel like a stage at all.','The same: there is nothing to notice yet.'],['Leaving','Mend what is broken, thank people, say goodbye, and find out about the other side.','You skip the goodbye and tell yourself that you never liked the place much.'],['Transit','Everything is in between. The raft carries what matters across.','The unfinished quarrels come along, and they are heavy.'],['Entering','You make mistakes and feel like a child. A guide helps.','It is hard to begin here with half your thoughts over there.'],['Re-engagement','You belong again, and may be the one who welcomes the next.','It can still happen. It usually takes longer.']];
+  demos['stages-of-transition']=root=>{
+    const settings={stage:'2',raft:'yes'};
+    root.innerHTML=frame({title:'From one shore to the other',lead:'Follow the move. Then try it without the goodbye.',controls:segments('stage','Stage',moving.map(([name],i)=>[String(i),`${i+1}. ${name}`]),'2')+segments('raft','Said goodbye?',[['yes','Yes, built a raft'],['no','No, just left']],'yes'),body:stage()+reading,foot:'Stages and RAFT after David C. Pollock, in Third Culture Kids. The drawing is ours.'});
+    bind(root,settings,()=>{
+      const s=Number(settings.stage),raft=settings.raft==='yes',X=[176,168,330,498,600][s],feet=[196,196,214,196,196][s],crowd=(xs,color,on)=>xs.map((x,i)=>figure(x,196,[76,70,80][i],color,SKIN[i+1],on?'':'opacity=".35"')).join('');
+      const logs=[['R','Reconcile'],['A','Affirm'],['F','Farewells'],['T','Think ahead']];
+      const deck=x=>logs.map(([letter],i)=>box(x-64+i*32,212,30,22,'#b9824f',9,`stroke="${INK}" stroke-width="2"`)+t(x-49+i*32,229,letter,15,'#fff',mid+' '+bold)).join('');
+      const sack=x=>`<path d="M${x-15} ${feet-86}Q${x-40} ${feet-78} ${x-40} ${feet-48}T${x-14} ${feet-34}Z" fill="#6c6470" stroke="${INK}" stroke-width="2.5"/>`;
+      scene(root,svg(680,300,`Stage ${s+1}, ${moving[s][0]}, ${raft?'with':'without'} a raft`,`${box(0,0,680,300,s===2?'#dbe3f1':'#eaf1fa',10)}<path d="M0 300V196H206Q228 236 236 300Z" fill="${s<2?'#f3c48f':'#e8d8c6'}"/><path d="M680 300V196H452Q430 236 424 300Z" fill="${s>2?'#9fcdb5':'#cfded6'}"/>${line('M232 248Q256 238 280 248T328 248T376 248T428 248',s===2?'#6f93c4':'#a9c2e2',4)}${line('M236 272Q260 262 284 272T332 272T380 272T424 272','#a9c2e2',4)}<path d="M14 196V140L44 114L74 140V196Z" fill="#fff" stroke="${INK}" stroke-width="2.5" opacity="${s<2?1:.5}"/><path d="M640 196V136H672V196Z" fill="#fff" stroke="${INK}" stroke-width="2.5" opacity="${s>2?1:.5}"/>
+        ${crowd([92,126],ORANGE,s<2)}${crowd(s===4?[560,524]:[590,560],GREEN,s>2)}${raft&&(s===1||s===2)?deck(s===1?276:X):''}${!raft&&s>0&&s<4?sack(X):''}${figure(X,feet,98,BLUE,SKIN[0])}${raft&&(s===1||s===2)?logs.map(([letter,word],i)=>t(76+i*176,s===1?40:40,`<tspan font-weight="650" fill="${RUST}">${letter}</tspan>&#160; ${word}`,15,INK,mid)).join(''):t(340,40,moving[s][0],17,INK,mid+' '+bold)}${!raft&&s===2?line('M286 214H374',INK,6):''}`));
+      say(root,`${s+1}. ${moving[s][0]}.`,moving[s][raft?1:2]);
+    });
+  };
+
+  /* Three kinds of time */
+  demos['kinds-of-time']=root=>{
+    const settings={kind:'clock',step:5};
+    root.innerHTML=frame({title:'When do we leave?',lead:'Choose a kind of time. Then let it pass.',controls:segments('kind','Time',[['clock','By the clock'],['event','By the event'],['circle','In a circle']],'clock')+range('step','Let time pass',1,12,5),body:stage()+reading,foot:'Drawn after Lewis: buses that leave when full, and time as a pool to walk around. Numbers invented.'});
+    const bus=(x,filled,seats=12)=>`${box(x,96,300,116,BLUE,16)}${box(x+14,110,272,44,'#fff',7)}${Array.from({length:seats},(_,i)=>i<filled?`<circle cx="${x+27+i*22.4}" cy="130" r="8" fill="${SKIN[i%5]}"/>${box(x+19+i*22.4,139,16,14,[ORANGE,GREEN,RUST][i%3],4)}`:box(x+19+i*22.4,139,16,14,'#e3e6f2',4)).join('')}${[62,238].map(dx=>`<circle cx="${x+dx}" cy="212" r="22" fill="${INK}"/><circle cx="${x+dx}" cy="212" r="8" fill="#fff"/>`).join('')}`;
+    bind(root,settings,()=>{
+      const {kind,step}=settings;
+      if(kind==='circle'){
+        const lap=step<=6?1:2,at=(step-1)%6,P=i=>{const a=-Math.PI/2+i*Math.PI/3;return [300+190*Math.cos(a),142+88*Math.sin(a)];},keep=[0,3,5];
+        const [px,py]=P(at),marks=[0,1,2,3,4,5].map(i=>{const [x,y]=P(i),seen=lap===2||i<=at,chosen=lap===2&&i<=at&&keep.includes(i),dropped=lap===2&&i<=at&&!keep.includes(i);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${chosen?GREEN:dropped?'#eef0f5':seen?SAND:'#fff'}" stroke="${dropped?'#b5bad0':INK}" stroke-width="2.5"/>${t(x.toFixed(1),(y+6).toFixed(1),'ABCDEF'[i],16,chosen?'#fff':dropped?'#8b91a7':INK,mid+' '+bold)}`;}).join('');
+        scene(root,svg(620,292,`A traveller on lap ${lap} around a pond with six tasks`,`${box(0,0,620,292,'#e7f1e8',10)}<ellipse cx="300" cy="142" rx="190" ry="88" fill="none" stroke="#d8c7a4" stroke-width="30"/><ellipse cx="300" cy="142" rx="146" ry="56" fill="#a9cbe8"/>${line('M240 134Q256 126 272 134T304 134',"#fff",3)}${line('M296 158Q312 150 328 158T360 158',"#fff",3)}${marks}${figure(px+(at===0||at===3?34:Math.cos(-Math.PI/2+at*Math.PI/3)*44),py+34,66,BLUE,SKIN[1])}${t(600,274,'lap '+lap,15,INK,'text-anchor="end" '+bold)}`));
+        say(root,lap===1?'First lap: looking.':'Second lap: choosing.',lap===1?'Nothing is lost by waiting. Each question will come round again.':at<5?'Green ones are worth doing. Some have quietly dropped away.':'Three tasks remain, and nobody has regretted a hurried yes.');return;
+      }
+      const clock=kind==='clock',minute=54+step-1,hour=minute>=60?9:8,m=minute%60,left=clock?minute>=60:step===12,riders=clock?Math.min(5,Math.ceil(step/2)):step,late=clock&&minute>60;
+      const a=(m/60)*2*Math.PI-Math.PI/2,h=((hour+m/60)/12)*2*Math.PI-Math.PI/2;
+      scene(root,svg(620,292,clock?`${hour}:${String(m).padStart(2,'0')}. The bus has ${left?'left':'not left'}, with ${riders} of 12 seats taken`:`${riders} of 12 seats taken. The bus is ${left?'leaving':'waiting'}`,`${box(0,0,620,292,'#eef1f8',10)}${box(0,234,620,58,'#c9ccd8')}${line('M20 262H600','#fff',4,'stroke-dasharray="26 20"')}${box(84,84,6,150,INK)}${clock?`<circle cx="87" cy="66" r="42" fill="#fff" stroke="${INK}" stroke-width="4"/>${[0,1,2,3].map(i=>{const q=i*Math.PI/2;return line(`M${(87+33*Math.cos(q)).toFixed(1)} ${(66+33*Math.sin(q)).toFixed(1)}L${(87+37*Math.cos(q)).toFixed(1)} ${(66+37*Math.sin(q)).toFixed(1)}`,INK,3);}).join('')}${line(`M87 66L${(87+20*Math.cos(h)).toFixed(1)} ${(66+20*Math.sin(h)).toFixed(1)}`,INK,5)}${line(`M87 66L${(87+31*Math.cos(a)).toFixed(1)} ${(66+31*Math.sin(a)).toFixed(1)}`,RUST,3)}`:box(38,30,98,62,'#fff',8,`stroke="${INK}" stroke-width="4"`)+t(87,56,riders+' of 12',18,INK,mid+' '+bold)+t(87,78,'seats taken',12,INK,mid)}
+        ${bus(left?288:170,riders)}${left?[0,1,2].map(i=>line(`M${268-i*8} ${130+i*28}H${220-i*10}`,GREY,4)).join(''):''}${late?figure(150,234,84,RUST,SKIN[3])+t(150,140,'!',22,RUST,mid+' '+bold):''}${t(600,40,left?(clock?'9:00: it leaves':'full: it leaves'):clock?`leaves at 9:00`:'leaves when full',16,left?GREEN:INK,'text-anchor="end" '+bold)}`));
+      say(root,clock?`${hour}:${String(m).padStart(2,'0')}.`:left?'Full.':`${12-riders} ${12-riders===1?'seat':'seats'} left.`,clock?(late?'Seven seats are empty, and someone has just missed it.':left?'It leaves on the dot, with seven seats empty.':'Everyone can plan, because the bus does not care who is coming.'):left?'The bus leaves, and nobody has been left behind. Nobody could say when, either.':'The driver waits. There is time to talk.');
+    });
+  };
+
   Object.assign(sketches,{
+    feedback:`<svg x="85" y="2" width="160" height="126" viewBox="130 60 310 200">${kettle(true,false,false)}</svg>${[0,1].map(i=>line(`M${72-i*18} 44q-8 -11 0 -21t0 -21`,GREY,4)).join('')}`,
+    'swiss-cheese-model':[0,1,2].map(i=>`<path d="M${74+i*72} 22L${104+i*72} 12V110L${74+i*72} 120Z" fill="${SAND}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${[[66,1],[36+i*8,0],[96-i*10,0]].map(([y])=>`<ellipse cx="${89+i*72}" cy="${y}" rx="8" ry="7" fill="#8a6a2c"/>`).join('')}`).join('')+arrow(30,66,300,66,RUST,4),
+    'learned-helplessness':[58,44,30,17,8].map((h,i)=>box(52+i*24,112-h,17,h,i===4?RUST:MIST,3)).join('')+figure(232,114,82,'#c5c9d8',SKIN[1])+bubble(214,2,96,24,240)+t(262,19,'Sorry…',13,INK,mid+' '+bold),
+    flow:`<path d="M70 114V88L190 12H250V28L112 114Z" fill="#cfe6db"/>${line('M70 12V114H262',INK,3)}<circle cx="164" cy="56" r="11" fill="${GREEN}"/><circle cx="104" cy="30" r="8" fill="${RUST}"/><circle cx="224" cy="94" r="8" fill="${GREY}"/>`,
+    'stages-of-transition':`<path d="M0 130V88H86Q100 104 104 130Z" fill="#f3c48f"/><path d="M330 130V88H244Q230 104 226 130Z" fill="#9fcdb5"/>${line('M112 118Q126 111 140 118T168 118T196 118T220 118','#6f93c4',4)}${figure(165,94,72,BLUE)}${[0,1,2,3].map(i=>box(125+i*20,93,19,14,'#b9824f',6,`stroke="${INK}" stroke-width="2"`)).join('')}${figure(52,88,54,ORANGE,SKIN[2])}${figure(278,88,54,GREEN,SKIN[1])}`,
+    'kinds-of-time':`<circle cx="66" cy="65" r="38" fill="#fff" stroke="${INK}" stroke-width="4"/>${line('M66 65V40M66 65L82 74',RUST,5)}${box(122,42,88,44,BLUE,8)}${box(130,49,72,17,'#fff',4)}${[0,1,2,3].map(i=>`<circle cx="${140+i*17}" cy="58" r="6" fill="${SKIN[i]}"/>`).join('')}<circle cx="142" cy="88" r="9" fill="${INK}"/><circle cx="190" cy="88" r="9" fill="${INK}"/><ellipse cx="270" cy="66" rx="40" ry="28" fill="#a9cbe8" stroke="#d8c7a4" stroke-width="10"/>${figure(270,48,38,BLUE)}`,
     'people-map':[[118,'#eef0f8'],[88,PALE],[58,MIST],[30,'#a9adea']].map(([r,f])=>`<ellipse cx="165" cy="118" rx="${r*1.3}" ry="${r*.95}" fill="${f}"/>`).join('')+figure(165,122,58,BLUE),
     'body-percentiles':line('M40 32H290',RUST,7)+[62,74,82,90,102].map((h,i)=>figure(70+i*48,122,h,i>1?BLUE:'#c5c9d8',i>1?SKIN[i]:'#dfe2ea')+(i>1?line(`M${76+i*48} ${122-h*.7}V${122-h*1.12}`,BLUE,4):'')).join(''),
     'pointing-distance':`<circle cx="60" cy="66" r="13" fill="${BLUE}"/>${line('M84 66H196',GREY,3,'stroke-dasharray="6 8"')}<circle cx="246" cy="66" r="42" fill="${ORANGE}"/><circle cx="246" cy="66" r="8" fill="${RUST}"/>`,

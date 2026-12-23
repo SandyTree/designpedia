@@ -5,7 +5,12 @@
   const pages={norman:'https://jnd.org/the-design-of-everyday-things-revised-and-expanded/',tck:'https://www.hachette.co.uk/titles/david-c-pollock/third-culture-kids/9781473657663',collide:'https://www.hachette.co.uk/titles/richard-lewis/when-cultures-collide/9781473684829'};
   const norman=chapter=>['Don Norman: The Design of Everyday Things, revised edition (2013), chapter '+chapter,pages.norman];
   const tck=where=>['Pollock, Van Reken & Pollock: Third Culture Kids, 3rd edition (2017), pp. '+where,pages.tck];
+  const collide=where=>['Lewis: When Cultures Collide, 4th edition (2018), pp. '+where,pages.collide];
   const S={
+    waits:['Nielsen Norman Group: website response times','https://www.nngroup.com/articles/website-response-times/'],
+    flow:['Fong, Zaleski & Leach (2014): The challenge–skill balance and antecedents of flow, a meta-analysis, summary','https://instituteofcoaching.org/resources/challenge%E2%80%93skill-balance-and-antecedents-flow-meta-analytic-investigation'],
+    helpless:['Maier & Seligman (2016): Learned helplessness at fifty, Psychological Review','https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136'],
+    cheese:['James Reason (2000): Human error, models and management, BMJ','https://pmc.ncbi.nlm.nih.gov/articles/PMC1117770'],
     proximity:['Nielsen Norman Group: proximity in visual design','https://www.nngroup.com/articles/gestalt-proximity/'],
     region:['Nielsen Norman Group: the principle of common region','https://www.nngroup.com/articles/common-region/'],
     needs:['Nielsen Norman Group: autonomy, relatedness, and competence in UX design','https://www.nngroup.com/articles/autonomy-relatedness-competence/'],
@@ -23,8 +28,6 @@
     hall:['Global Marketing (open textbook): describing culture, Hall','https://ecampusontario.pressbooks.pub/globalmarketing/chapter/3-3-describing-culture-hall/'],
     context:['Kittler, Rygl & Mackinnon (2011): Beyond culture or beyond control?, International Journal of Cross Cultural Management','https://dspace.stir.ac.uk/handle/1893/3174'],
     lewis:['CrossCulture: the Lewis Model','https://www.crossculture.com/about-us/the-model/'],
-    lewisTypes:['Business Insider: the Lewis Model, with quotations from the book','https://www.businessinsider.in/The-Lewis-Model-Explains-Every-Culture-In-The-World/articleshow/22372594.cms'],
-    lewisLimits:['Wikipedia: Richard D. Lewis','https://en.wikipedia.org/wiki/Richard_D._Lewis'],
     hofstede:['Geert Hofstede and Gert Jan Hofstede: the 6D model of national culture','https://geerthofstede.com/culture-geert-hofstede-gert-jan-hofstede/6d-model-of-national-culture/'],
     hofstedeLimits:['Simply Psychology: Hofstede’s cultural dimensions and their critics','https://www.simplypsychology.org/hofstedes-culture-dimensions-theory.html'],
     names:['W3C: personal names around the world','https://www.w3.org/International/questions/qa-personal-names']
@@ -44,13 +47,13 @@
 
   entry({slug:'people-map',topic:MIND,title:'Map of ideas about people',glyph:'mapping',entryType:'Map',
     aliases:['psychology','sociology','anthropology','ergonomics','human factors','culture','models','overview','which model'],
-    description:'Twenty-four ideas on one page, from the reach of an arm to the meaning of a greeting. Pick a problem and see which ones apply.',
+    description:'Thirty ideas on one page, from the reach of an arm to the meaning of a greeting. Pick a problem and see which ones apply.',
     definition:'This map sorts ideas from the human sciences by scale: the body, the senses and mind, the people nearby, and the culture around them.',
     overview:['A design meets a person at several scales at once. A door handle can be too high, hard to notice, embarrassing to struggle with, and unfamiliar to visitors, and each of those problems belongs to a different science.','The four bands are our own way of sorting. They are a place to start looking, and the borders between them are soft.'],
     when:['Something goes wrong and you do not know what kind of problem it is.','Planning research, so that it covers more than usability.','Finding a word for something you have already noticed.'],
     use:[['Start from what you saw','Choose the problem that sounds closest to your observation, not the theory you like best.'],['Try one idea from another band','If the answer seems to be a bigger button, ask what a sociologist would say.'],['Read the limits','Each entry says how well supported the idea is. They are not equally solid.']],
-    limits:['The selection follows two books and what designers commonly meet. It is not a survey of any of these sciences.','A model tells you where to look. Only the people you design for can tell you what is there.'],
-    related:['assumption-mapping','action-cycle','cultural-iceberg'],sources:[norman('1–5'),tck('56–58')],readings:[R.norman,R.tck]});
+    limits:['The selection follows three books and what designers commonly meet. It is not a survey of any of these sciences.','A model tells you where to look. Only the people you design for can tell you what is there.'],
+    related:['assumption-mapping','action-cycle','cultural-iceberg'],sources:[norman('1–6'),tck('56–58'),collide('22–43')],readings:[R.norman,R.tck,R.collide]});
 
   /* The body */
   entry({slug:'body-percentiles',topic:BODY,title:'Design for a range of bodies',glyph:'ruler',entryType:'Principle',
@@ -59,7 +62,7 @@
     definition:'Anthropometry is the measurement of human bodies. Percentiles describe how many people a given measurement would suit.',
     overview:['Things to be reached are set by smaller people, commonly the 5th percentile. Things to pass through or under are set by larger people, commonly the 95th.','Designing for the average fails in both directions. A guard placed at average arm’s length lets about half the workforce reach the blade behind it.','Even a generous range leaves people out. Norman points out that the last few percent of a population are still millions of people.'],refs:{0:[1],1:[1],2:[2]},
     when:['Furniture, tools, handles, vehicles, clothing, and public space.','Handheld devices, where thumb reach decides what is easy.','Checking who a “standard” size was measured on.'],
-    use:[['Ask: reach or clearance?','The answer tells you whether the smallest or the largest person sets the limit.'],['Adjust before you compromise','A chair that moves suits more people than a chair in the middle.'],['Look up your own population','Elbow height, for example, differs between countries, and between women and men.'],['Test with people at the edges','One short and one tall participant teach more than five of middle height.']],
+    use:[['Ask: reach or clearance?','The answer tells you whether the smallest or the largest person sets the limit.'],['Adjust before you compromise','A chair that moves suits more people than a chair in the middle.'],['Look up your own population','Elbow height, for example, differs between countries, and between women and men.'],['Test with people at the edges','One short and one tall participant teach more than five of middle height.'],['Make it good for everyone','People avoid aids that mark them as weak. Norman’s example is a peeler made for hands with arthritis, and sold as simply a better peeler.']],
     limits:['Few people are average, or small, in every measurement at once. A 5th-percentile height does not come with a 5th-percentile arm.','Many published tables describe adults, workers, or soldiers, and leave out wheelchair users and children.','Many European standards do not say clearly where their body data comes from.'],limitRefs:{2:[1]},
     related:['pointing-distance','affordances-and-signifiers','personas'],sources:[S.body,norman('6')],readings:[R.norman]});
 
@@ -104,6 +107,16 @@
     limits:['Physical space, safety, and cost can rule out the best arrangement. Stove controls should not sit between hot pans.','A layout cannot help people who do not see it. Give every control a name as well.'],
     related:['affordances-and-signifiers','perceptual-grouping','time-across-cultures'],sources:[norman('3')],readings:[R.norman]});
 
+  entry({slug:'feedback',topic:MIND,title:'Feedback',glyph:'activity',entryType:'Principle',
+    aliases:['system status','response time','confirmation','acknowledgement','progress indicator','beep','loading','visibility of system status'],
+    description:'Press the button on four kettles. One says nothing, one answers late, one is clear, and one will not stop talking.',
+    definition:'Feedback tells a person that an action was received, and what came of it.',
+    overview:['Good feedback is immediate and says what happened. A light that only shows “something” leaves people guessing.','Without an answer, people press again. That is why lift buttons are pushed five times, and why orders are sent twice.','Too much is also a failure. Norman compares it to a passenger who comments on every turn: soon nobody listens, even when it matters.'],refs:{0:[1],1:[1],2:[1]},
+    when:['Buttons, payments, uploads, and anything that takes time.','Machines whose work cannot be seen or heard.','Rooms full of devices that all beep.'],
+    use:[['Answer at once, finish later','About 0.1 seconds feels instant, and after 1 second people notice the wait. After about 10 seconds their minds wander.'],['Say what, not only that','“Saved to Drafts” beats a green tick.'],['Rank the messages','A finished wash can whisper. A gas leak cannot.'],['Use more than one sense','A sound helps someone looking away, and a light helps someone who cannot hear it.']],
+    limits:['The time limits are rules of thumb for screens.','Feedback comes after the action. It cannot tell people what to do before it.'],limitRefs:{0:[2]},
+    related:['affordances-and-signifiers','action-cycle','learned-helplessness'],sources:[norman('1'),S.waits],readings:[R.norman]});
+
   entry({slug:'mental-models',topic:MIND,title:'Mental models',glyph:'brain',entryType:'Concept',
     aliases:['conceptual model','system image','folk theory','thermostat','understanding','user model'],
     description:'You are cold and in a hurry. Does turning the thermostat to 30 help? Compare what many people imagine with what the heater does.',
@@ -135,14 +148,34 @@
     related:['slips-and-mistakes','affordances-and-signifiers','cultural-iceberg'],sources:[norman('4'),norman('5')],readings:[R.norman]});
 
   entry({slug:'slips-and-mistakes',topic:MIND,title:'Slips & mistakes',glyph:'x',entryType:'Model',
-    aliases:['human error','slip','lapse','mode error','capture error','error prevention','undo','confirmation dialog','swiss cheese'],
+    aliases:['human error','slip','lapse','mode error','capture error','error prevention','undo','confirmation dialog'],
     description:'Six everyday errors, from milk in the cupboard to the wrong kind of fuel. Find where each one broke, and what would have helped.',
     definition:'A slip is the right plan carried out wrongly. A mistake is the wrong plan, carried out perfectly.',
-    overview:['Slips come from inattention, so they happen more to experienced people, whose hands work without them. Mistakes come from a wrong rule, missing knowledge, or something forgotten.','The difference decides the repair. “Are you sure?” can catch a slip, because the person is surprised. It rarely catches a mistake, because the person is sure.','Serious accidents usually need several failures at once. James Reason pictured slices of cheese: trouble passes only when all the holes line up.'],refs:{0:[1],1:[1],2:[1]},
+    overview:['Slips come from inattention, so they happen more to experienced people, whose hands work without them. Mistakes come from a wrong rule, missing knowledge, or something forgotten.','The difference decides the repair. “Are you sure?” can catch a slip, because the person is surprised. It rarely catches a mistake, because the person is sure.','Serious accidents usually need several failures at once. The Swiss cheese model shows how they line up.'],refs:{0:[1],1:[1],2:[1]},
     when:['A report blames “user error”.','Choosing between undo, a warning, and a redesign.','Expert tools, where slips are common.'],
     use:[['Ask what they meant to do','If the intention was right, it was a slip.'],['For slips: difference and undo','Make neighbouring controls look and feel unlike each other, and let people go back.'],['For mistakes: better information','Show the situation, the consequence, and the reason.'],['Make modes loud, or remove them','The same button should not quietly mean two things.']],
     limits:['Many real errors are both at once.','People also break rules on purpose, often because the rule gets in the way of the work. That is a different problem.'],limitRefs:{0:[1],1:[1]},
-    related:['constraints','action-cycle','memory-in-the-world'],sources:[norman('5')],readings:[R.norman]});
+    related:['swiss-cheese-model','constraints','memory-in-the-world'],sources:[norman('5')],readings:[R.norman]});
+
+  entry({slug:'swiss-cheese-model',topic:MIND,title:'Swiss cheese model',glyph:'layers',entryType:'Model',
+    aliases:['james reason','accident','root cause','defence in depth','layers of protection','latent conditions','resilience','safety','human error'],
+    description:'Nine small troubles head for an accident. Add slices, shrink the holes, and count how many still get through.',
+    definition:'James Reason’s model shows every safeguard as a slice of cheese with holes. An accident happens when the holes line up.',
+    overview:['No safeguard is perfect. A checklist gets skipped, an alarm is off, and a colleague is tired. Usually the next slice stops what the last one let through.','So an accident rarely has one cause. Remove any one of the holes, and it would not have happened.','Reason separates two kinds of hole. Some are opened in the moment by the people at work. Others were left long before, by designers, managers, and rule writers, and wait.'],refs:{0:[2],1:[1],2:[2]},
+    when:['Looking back at an incident without hunting for a culprit.','Medicine, transport, payments, and the deletion of data.','Deciding whether one more confirmation would help.'],
+    use:[['Add a slice of a different kind','Two checks that fail for the same reason are one check.'],['Make the holes smaller','Better labels, fewer interruptions, and rest.'],['Look for the old holes','Ask what was already wrong last week.'],['Report the near misses','They show which slices have already been passed.']],
+    limits:['It is a picture. It does not say what the holes are, or how likely they are to line up.','More slices can mean less care. When several people check the same thing, each may trust the others.'],limitRefs:{1:[1]},
+    related:['slips-and-mistakes','constraints','feedback'],sources:[norman('5'),S.cheese],readings:[R.norman]});
+
+  entry({slug:'learned-helplessness',topic:MIND,title:'Learned helplessness',glyph:'warning',entryType:'Concept',
+    aliases:['self-blame','giving up','error message','user error','technophobia','i am bad with computers','seligman','taught helplessness','blame'],
+    description:'The same form fails five times. Change what the message says, and see who gets the blame, and who tries again.',
+    definition:'Learned helplessness is giving up after repeated failure, in the belief that nothing you do will help.',
+    overview:['People tend to blame themselves when an everyday thing defeats them. A few failures become “I am no good with machines”, and they stop trying.','Norman adds that it can be taught. Unclear instructions and scolding messages, one after another, give a person good reason to expect failure.','Because people are ashamed, they do not complain. The designer never hears about it, and the fault stays.'],refs:{0:[1],1:[1],2:[1]},
+    when:['Error messages, forms, and first use.','Mathematics, technology, and other subjects people say they “cannot do”.','Research in which participants apologise.'],
+    use:[['Take the blame','Replace “invalid entry” with what the system needs, and an example.'],['Keep what they typed','Starting over is a punishment.'],['Give an early success','The first step should be one that nearly everyone completes.'],['Listen for “sorry”','When a participant apologises, you have found a design problem.']],
+    limits:['The name is partly wrong. In 2016 two of its founders wrote that passivity is the default reaction to long trouble, and that what we learn is control.','The research began with animals and later turned to depression. Struggling with a printer is a much milder thing.'],limitRefs:{0:[2]},
+    related:['three-needs','slips-and-mistakes','feedback'],sources:[norman('2'),S.helpless],readings:[R.norman]});
 
   entry({slug:'memory-in-the-world',topic:MIND,title:'Knowledge in the head & in the world',glyph:'library',entryType:'Concept',
     aliases:['working memory','short-term memory','chunking','recognition over recall','cognitive load','seven plus or minus two','magical number','reminder'],
@@ -163,6 +196,16 @@
     use:[['Write one sentence per level','What should people feel at first sight, in use, and a year later?'],['Decide which level leads','A fire extinguisher and a wedding ring need different answers.'],['Test at three moments','Show it for a second, let them use it, then ask again next week.']],
     limits:['Norman himself calls it a gross oversimplification that is good enough to guide design.','He describes first reactions as the same for everybody. Taste is also learned, so check with the people you design for.'],limitRefs:{0:[1],1:[1]},
     related:['three-needs','moodboards','expressive-line'],sources:[norman('2')],readings:[R.norman]});
+
+  entry({slug:'flow',topic:MIND,title:'Flow',glyph:'river',entryType:'Model',
+    aliases:['csikszentmihalyi','challenge and skill','in the zone','difficulty curve','engagement','immersion','boredom','anxiety','game balance'],
+    description:'Set the climber’s skill and the difficulty of the wall. Find the narrow path between bored and afraid.',
+    definition:'Flow is complete absorption in a task that is just hard enough. Mihaly Csikszentmihalyi gave it the name.',
+    overview:['In flow, people lose track of time and of what goes on around them. The task needs all their attention, and gives a steady stream of small answers.','Too hard, and it turns into frustration or worry. Too easy, and the mind leaves.','Skill grows, so the balance moves. What absorbed you last month may bore you today.'],refs:{0:[1],1:[1]},
+    when:['Games, learning, instruments, and creative tools.','Work that people do for hours.','Finding out why beginners leave, or why experts do.'],
+    use:[['Let the challenge follow the skill','Offer levels, or let people choose the next step.'],['Make the goal clear','People need to know what they are trying to do right now.'],['Do not interrupt','A pop-up costs more than the second it takes to close.'],['Leave a way out','Losing track of time is pleasant until the train has gone.']],
+    limits:['Balance is only part of it. A review of 28 studies found a moderate link between balanced challenge and flow, with clear goals and a sense of control also important.','Absorption is not always good for people. Slot machines are absorbing too.'],limitRefs:{0:[2]},
+    related:['three-needs','levels-of-processing','streaks'],sources:[norman('2'),S.flow],readings:[R.norman]});
 
   entry({slug:'three-needs',topic:MIND,title:'Autonomy, competence & relatedness',glyph:'streak',entryType:'Model',
     aliases:['self-determination theory','sdt','motivation','intrinsic motivation','gamification','deci','ryan','autonomy','engagement'],
@@ -203,17 +246,27 @@
     when:['Onboarding, graduation, retirement, illness, and moving.','Closing an account, or ending a service.','A step that feels empty although it works.'],
     use:[['Design the goodbye','People arrive better when what they left has been acknowledged.'],['Give the middle its own rules','Say how long it lasts, and what is allowed to be unfinished.'],['Let people cross together','A cohort carries more than a checklist.'],['Mark the arrival','A key, a name on a door, or a shared meal says: you are one of us now.']],
     limits:['It is a pattern found in ceremonies. A sign-up form does not become a ritual by having three steps.','Rites belong to communities. Do not borrow their symbols as decoration.'],
-    related:['user-journeys','third-culture','front-and-back-stage'],sources:[S.rites,tck('86–91')],readings:[R.tck]});
+    related:['stages-of-transition','user-journeys','front-and-back-stage'],sources:[S.rites,tck('86–91')],readings:[R.tck]});
+
+  entry({slug:'stages-of-transition',topic:SOCIAL,title:'Five stages of a move',glyph:'journey',entryType:'Model',
+    aliases:['transition','raft','david pollock','relocation','leaving well','goodbye','culture shock','change management','migration','switching','offboarding'],
+    description:'Follow one person from a familiar shore to a new one. Then send them off without saying goodbye.',
+    definition:'David C. Pollock described a move in five stages: involvement, leaving, transit, entering, and re-engagement.',
+    overview:['A change can take a day. The transition, which is getting used to it, takes much longer. Each person in a family goes through it at their own pace.','People begin to leave long before the date. They call friends less and start nothing new, and friends stop asking them. In the middle, they know much that is of no use here, and nobody knows what they can do.','For leaving well, the book suggests building a RAFT: reconciliation, affirmation, farewells, and “think destination”. That is to mend quarrels, thank people, say goodbye, and prepare for what is ahead.'],refs:{0:[1],1:[1],2:[2]},
+    when:['Relocation, a new school, a new job, or retirement.','Moving people from an old system to a new one.','Closing a service that people were fond of.'],
+    use:[['Start before the date','Tell people early. The book advises this for children too.'],['Name a guide','Someone who answers questions and makes introductions shortens the entry.'],['Let people bring something','A familiar object, setting, or shortcut keeps the thread.'],['Expect a dip','After the first excitement often come flight and fight, and only then fit.']],
+    limits:['The model comes from work with families abroad. Using it for software or jobs is our own extension.','The stages are not a timetable. People go back and forth, and some who move very often never reach the last one.'],limitRefs:{1:[3]},
+    related:['rites-of-passage','third-culture','user-journeys'],sources:[tck('232–239, 249–251'),tck('240–246'),tck('260–265')],readings:[R.tck]});
 
   entry({slug:'personal-space',topic:SOCIAL,title:'Personal space',glyph:'persona',entryType:'Model',
     aliases:['proxemics','edward hall','interpersonal distance','intimate distance','social distance','crowding','anthropology','queue'],
     description:'Move two people closer together, and watch the meaning of the scene change with each step.',
     definition:'Proxemics is the study of how people use distance. Edward T. Hall described four zones: intimate, personal, social, and public.',
-    overview:['Hall’s zones for Americans begin at touch. Intimate distance ends at about 45 cm, personal at about 120 cm, and social at about 3 m. Beyond that is public distance.','A later survey of about 9,000 people in 42 countries found wide differences. The preferred minimum distance to a stranger was around 140 cm in Romania and around 80 cm in Argentina.','Closeness is not one scale. In the same survey Romania preferred a large distance to strangers and a small one to intimate partners.'],refs:{0:[1],1:[2],2:[2]},
+    overview:['Hall’s zones for Americans begin at touch. Intimate distance ends at about 45 cm, personal at about 120 cm, and social at about 3 m. Beyond that is public distance.','A later survey of about 9,000 people in 42 countries found wide differences. The preferred minimum distance to a stranger was around 140 cm in Romania and around 80 cm in Argentina.','Closeness is not one scale. In the same survey Romania preferred a large distance to strangers and a small one to intimate partners.','Two people can each try to correct the distance. In an example from Lewis, one steps in to be friendly, the other steps back to be comfortable, and both misread the move.'],refs:{0:[1],1:[2],2:[2],3:[3]},
     when:['Seating, counters, queues, lifts, and waiting rooms.','Robots, kiosks, and screens that approach people.','Virtual reality, games, and video framing.'],
     use:[['Mark distances on the floor','Tape shows more than a plan does.'],['Offer a choice of seats','Pairs, corners, and single places let people set their own distance.'],['Allow escape','Being close is easier when leaving is easy.'],['Think about the face on the screen','A face that fills a large display is at intimate distance.']],
     limits:['The survey asked which distance people prefer. It did not watch what they do.','In the survey, women and older people preferred more distance, and personality matters too. A country’s average is not a person.'],limitRefs:{0:[2],1:[2]},
-    related:['body-percentiles','front-and-back-stage','context-in-communication'],sources:[S.zones,S.distance]});
+    related:['body-percentiles','front-and-back-stage','context-in-communication'],sources:[S.zones,S.distance,collide('130–131')],readings:[R.collide]});
 
   entry({slug:'thick-description',topic:SOCIAL,title:'Thick description',glyph:'search',entryType:'Method',
     aliases:['ethnography','geertz','wink','ryle','field notes','observation','anthropology','qualitative research','context'],
@@ -240,21 +293,21 @@
     aliases:['edward hall','high-context','low-context','indirect communication','direct communication','intercultural','tone of voice','reading the air'],
     description:'Three ways to say no to a deadline. Watch the meaning move out of the words and into the situation.',
     definition:'In low-context communication, the words carry the message. In high-context communication, much of it lies in the setting, the relationship, and what is left unsaid.',
-    overview:['The anthropologist Edward T. Hall proposed the distinction. An explicit “no” and a thoughtful “that may be difficult” can carry the same answer, for people who share the code.','Everyone uses both. A family is high context with each other, and low context with the tax office.'],refs:{0:[1]},
+    overview:['The anthropologist Edward T. Hall proposed the distinction. An explicit “no” and a thoughtful “that may be difficult” can carry the same answer, for people who share the code.','Everyone uses both. A family is high context with each other, and low context with the tax office.','Distance makes it harder. Lewis describes remote teams in which one side suspects that something is being hidden, while the other is tired of having everything explained.'],refs:{0:[1],2:[3]},
     when:['Feedback, error messages, refusals, and contracts.','Remote teams, where the setting disappears from the message.','Interviews in which people are too polite to criticise.'],
     use:[['Write important things out','A new user has none of your context. Neither does a colleague who joined yesterday.'],['Let people say no gently','Offer “not now” and “I would rather discuss it”.'],['Listen for the pause','In research, silence and praise without detail can both be criticism.'],['Agree on a code','Teams can decide what “fine” means.']],
     limits:['Countries are often sorted into “high” and “low”. A systematic review in 2011 found that most of these labels rest on weak evidence, with mixed and contradictory results.','Use it to describe a conversation, and not to predict a nationality.'],limitRefs:{0:[2]},
-    related:['cultural-iceberg','lewis-model','word-picture-combinations'],sources:[S.hall,S.context],readings:[R.collide]});
+    related:['cultural-iceberg','lewis-model','word-picture-combinations'],sources:[S.hall,S.context,collide('125')],readings:[R.collide]});
 
   entry({slug:'lewis-model',topic:CULTURE,title:'Lewis model',glyph:'triangle',entryType:'Model',
     aliases:['richard lewis','when cultures collide','linear-active','multi-active','reactive','cross-cultural','meetings','teamwork','intercultural'],
     description:'The same one-hour meeting in three styles: a line of topics, a lively overlap, and a slow exchange of listening and reply.',
     definition:'Richard D. Lewis sorts working styles into three types: linear-active, multi-active, and reactive. Most people and places mix them.',
-    overview:['Linear-active people plan, and do one thing at a time. Multi-active people do several at once, and let the importance of the person or the moment decide. Reactive people listen first, and answer with care.','The model grew out of Edward T. Hall’s contrast between one-thing-at-a-time and many-things-at-once cultures. Lewis added the reactive type after a period in Japan.','He draws the types as the corners of a triangle and places countries along its sides. Germany and Switzerland appear at the linear corner, Italy near the multi-active one, and Japan near the reactive one.'],refs:{0:[2],1:[1],2:[2]},
+    overview:['Linear-active people plan, and do one thing at a time. Multi-active people do several at once, and let the importance of the person or the moment decide. Reactive people listen first, and answer with care.','The model builds on Edward T. Hall’s contrast between one-thing-at-a-time and many-things-at-once cultures. Lewis adds the reactive type, which listens before it acts.','He draws the types as the corners of a triangle and places countries along its sides. Germany and Switzerland mark the linear-active corner, Hispanic America the multi-active one, and Vietnam the reactive one. Japan sits close to Vietnam, and Italy and Spain close to Hispanic America.','Most people are a mixture. Lewis writes that age, profession, and the situation all move a person away from the national pattern.'],refs:{0:[1],1:[2],2:[1],3:[1]},
     when:['Planning workshops with people from different places or professions.','Calendars, meeting tools, and booking systems.','Understanding why one meeting felt rude to some and slow to others.'],
-    use:[['Use it on yourself first','Mark where you sit, and compare within the team.'],['Mix the formats','Send the agenda ahead, leave open time, and invite written replies afterwards.'],['Question the default','Most calendars assume one thing at a time. Not all work does.']],
-    limits:['Lewis himself is reported to call the categories stereotypes that are useful in practice. Treat a country’s position as a conversation opener.','It comes from one consultant’s experience and training business. We did not find independent tests of it in a brief search.','We have not been able to read the book itself yet, so this entry follows public descriptions of the model.'],limitRefs:{0:[3]},
-    related:['context-in-communication','cultural-dimensions','time-across-cultures'],sources:[S.lewis,S.lewisTypes,S.lewisLimits],readings:[R.collide]});
+    use:[['Use it on yourself first','Mark where you sit, and compare within the team.'],['Decide how to begin','Lewis describes starts that range from straight to business to half an hour of small talk. Say which one you plan.'],['Mix the formats','Send the agenda ahead, leave open time, and invite written replies afterwards.'],['Question the default','Most calendars assume one thing at a time. Not all work does.']],
+    limits:['Lewis warns against stereotypes, and still defends generalising about nations. Treat a country’s position as a conversation opener.','The positions rest on his own observation and on his company’s online questionnaires, with respondents of 68 nationalities. We did not find independent tests in a brief search.','The triangle gives an order along each side, and not a measured distance. The book also ranks Japan as the most reactive in one figure, and puts Vietnam at the corner in another.'],limitRefs:{0:[1],1:[1],2:[1]},
+    related:['context-in-communication','cultural-dimensions','kinds-of-time'],sources:[collide('19–43, 126–129'),S.lewis],readings:[R.collide]});
 
   entry({slug:'cultural-dimensions',topic:CULTURE,title:'Cultural dimensions',glyph:'projection',entryType:'Model',
     aliases:['hofstede','power distance','individualism','collectivism','uncertainty avoidance','long-term orientation','indulgence','national culture','6d model'],
@@ -270,46 +323,56 @@
     aliases:['timeline direction','right to left','rtl','aymara','next button','mirroring','localisation','future','past','scrolling'],
     description:'Put a seed, a sprout, and a tree in order. The answer depends on how you read, and in some places on which way you face.',
     definition:'We picture time as space, and cultures place it differently: left to right, right to left, or along the path of the sun.',
-    overview:['People who read from left to right tend to put the future on the right. Readers of Arabic and Hebrew tend to put it on the left.','In some Aboriginal Australian communities, time follows the sun from east to west. The same pictures are laid out differently when the person turns around.','The Aymara of South America speak of the future as behind them. It makes sense: we can see the past, and not what is coming.'],refs:{0:[1],1:[1],2:[1]},
+    overview:['People who read from left to right tend to put the future on the right. Readers of Arabic and Hebrew tend to put it on the left.','In some Aboriginal Australian communities, time follows the sun from east to west. The same pictures are laid out differently when the person turns around.','The Aymara of South America speak of the future as behind them. Lewis reports the same picture from Madagascar. It makes sense: we can see the past, and not what is coming.'],refs:{0:[1],1:[1],2:[1,2]},
     when:['Timelines, progress bars, calendars, and before-and-after pictures.','Next and back buttons, swipes, and scrolling.','Mirroring an interface for right-to-left languages.'],
     use:[['Follow the reading direction','Mirror timelines and arrows together with the text.'],['Label the ends','“Earlier” and “later” cost two words.'],['Decide who moves','Does the person travel through the pictures, or do the pictures come to the person? Norman found that audiences split on this.'],['Number the steps','Order then survives any layout.']],
     limits:['These are common preferences within a group, and people learn new ones quickly.','Not everything mirrors. Check the conventions for clocks, music, and media controls before you flip them.'],
-    related:['natural-mapping','segmented-timelines','panel-time'],sources:[norman('3')],readings:[R.norman]});
+    related:['kinds-of-time','natural-mapping','segmented-timelines'],sources:[norman('3'),collide('50–51')],readings:[R.norman,R.collide]});
+
+  entry({slug:'kinds-of-time',topic:CULTURE,title:'Clock, event & circle time',glyph:'timer',entryType:'Model',
+    aliases:['punctuality','linear time','multi-active time','cyclic time','monochronic','polychronic','schedule','deadline','lateness','calendar'],
+    description:'One bus leaves at nine, one leaves when it is full, and one traveller walks round the pond before deciding.',
+    definition:'Time can be measured by the clock, by what is happening, or by what comes round again. Lewis calls these linear, multi-active, and cyclic time.',
+    overview:['By the clock, time is a supply that can be saved or wasted. The timetable decides, and the task fits into it.','By the event, a thing ends when it is finished. Lewis tells of buses in Madagascar that leave when they are full, which is also when most passengers want to go.','In a circle, chances return. There is no hurry to decide, and it is wise to walk around a question a few times first.'],refs:{0:[1],1:[2],2:[1]},
+    when:['Booking, opening hours, queues, and deliveries.','Projects shared by people with different ideas of “late”.','Deciding when a reminder should appear.'],
+    use:[['Ask what starts it','Some things should begin at nine, and others when everyone is there.'],['Show the trigger','“Leaves when full, 3 seats left” is as clear as a time.'],['Leave room to return','Let people save a decision and come back to it without starting again.'],['Say what late means','Agree on it once, and save many apologies.']],
+    limits:['Lewis links each kind to parts of the world. Everyone uses all three: trains by the clock, dinner by the event, and gardens by the circle.','The book draws on the author’s experience and on stories. It is not a measurement of punctuality.'],
+    related:['lewis-model','time-across-cultures','calendar-heatmap'],sources:[collide('44–50'),collide('50–51')],readings:[R.collide]});
 
   entry({slug:'look-alike-think-alike',topic:CULTURE,title:'Cultural identity model',glyph:'persona',entryType:'Model',
     aliases:['polvan','hidden immigrant','foreigner','adopted','mirror','belonging','identity','third culture kids','look alike think alike','tck'],
     description:'Look alike or different, think alike or different. Four boxes, and two of them surprise everyone in the room.',
     definition:'David Pollock and Ruth Van Reken’s model compares how much a person looks like the people around them with how much they think like them.',
-    overview:['A foreigner looks different and thinks differently, and a mirror does neither. In both cases people get what they expect.','The other two boxes cause the trouble. A hidden immigrant looks local and misses the unwritten rules, and nobody makes allowances. An adopted person knows the rules by heart, and is still treated as a visitor.','People who move often change boxes. The same person can be an obvious foreigner in one country, and a hidden immigrant when they come “home”.'],refs:{0:[1],1:[1],2:[1]},
+    overview:['A foreigner looks different and thinks differently, and a mirror does neither. In both cases people get what they expect.','The other two boxes cause the trouble. A hidden immigrant looks local and misses the unwritten rules, and nobody makes allowances. An adopted person knows the rules by heart, and is still treated as a visitor.','People who move often change boxes. The same person can be an obvious foreigner in one country, and a hidden immigrant when they come “home”.','People find ways to cope. Some copy everyone, some show loudly that they are different, and some stay at the edge and watch.'],refs:{0:[1],1:[1],2:[1],3:[2]},
     when:['Help and onboarding that is offered only to people who look new.','Forms and staff who guess language or origin from a name or a face.','Research recruitment: who counts as local?'],
     use:[['Offer help to everyone','Put “New here?” where all can see it, so that nobody has to look lost.'],['Ask, and do not guess','Let people choose language and form of address themselves.'],['Explain the unwritten rule','Who orders first? Where do you pay? Write it down for all.'],['Welcome the mix','Let people give more than one answer about where they belong.']],
     limits:['The authors call it a starting point for discussion, far simpler than real identity.','“Looks like” depends on who is looking, and often on prejudice. The model describes that judgement. It does not justify it.'],limitRefs:{0:[1]},
-    related:['third-culture','cultural-iceberg','personas'],sources:[tck('73–76')],readings:[R.tck]});
+    related:['third-culture','cultural-iceberg','personas'],sources:[tck('73–76'),tck('154–158, 279')],readings:[R.tck]});
 
   entry({slug:'third-culture',topic:CULTURE,title:'Third culture',glyph:'plane',entryType:'Concept',
     aliases:['third culture kids','tck','atck','expatriate','cross-cultural childhood','where are you from','home','global nomad','ruth useem','belonging','names'],
     description:'Not the parents’ culture, not the host country’s, but the life shared by people in between. Then try answering one short form field.',
     definition:'A third culture is the way of life shared by people who live between a home culture and a host culture. Children who grow up in it are called third culture kids.',
-    overview:['The sociologist Ruth Hill Useem coined the term in the late 1950s, after studying American families in India. The third culture is not a mixture of the other two. It is what mobile people have in common with each other.','Two things run through the experience: growing up among several cultures, and constant movement, one’s own or other people’s.','For designers, the group is a useful test. Many services assume one country, one language, one address, and one simple answer to “Where are you from?”'],refs:{0:[1],1:[1]},
+    overview:['The sociologist Ruth Hill Useem coined the term in the late 1950s, after studying American families in India. The third culture is not a mixture of the other two. It is what mobile people have in common with each other.','Two things run through the experience: growing up among several cultures, and constant movement, one’s own or other people’s.','Home is often people, and not a place. In the book, young people who move a lot answer that home is wherever their family is.','For designers, the group is a useful test. Many services assume one country, one language, one address, and one simple answer to “Where are you from?”'],refs:{0:[1],1:[1],2:[3]},
     when:['Profiles, registration, and identity checks.','Schools, relocation, banking, and health services for people who move.','Finding out which assumptions about “home” a product makes.'],
     use:[['Ask for what you need','Citizenship, birthplace, residence, and mother tongue are four questions. Pick the one you mean.'],['Allow several answers','Two passports, three languages, and an address that changed in August are ordinary.'],['Relax the name field','W3C advises one full-name field where possible, and no required family name.'],['Keep things portable','Records, friends, and progress should survive a change of country.']],
     limits:['The term grew out of families posted abroad by employers, often with privileges that refugees and labour migrants do not have.','It names a shared experience, and does not tell you how one person feels about it.'],limitRefs:{0:[1]},
-    related:['look-alike-think-alike','rites-of-passage','cultural-iceberg'],sources:[tck('15–19'),S.names],readings:[R.tck]});
+    related:['look-alike-think-alike','stages-of-transition','cultural-iceberg'],sources:[tck('15–19'),S.names,tck('184–189')],readings:[R.tck]});
 
   /* Bands and problems for the map. Each problem lists [slug, why it is worth a look]. */
   window.DesignpediaPeople={
     bands:[
       ['Body','Can they reach it, hold it, hit it?',['body-percentiles','pointing-distance']],
-      ['Senses & mind','Can they see it, understand it, remember it, enjoy it?',['perceptual-grouping','affordances-and-signifiers','natural-mapping','mental-models','action-cycle','constraints','slips-and-mistakes','memory-in-the-world','levels-of-processing','three-needs']],
-      ['People together','Who is watching, and what is expected?',['front-and-back-stage','social-norms','rites-of-passage','personal-space','thick-description']],
-      ['Culture','What goes without saying here, and not elsewhere?',['cultural-iceberg','context-in-communication','lewis-model','cultural-dimensions','time-across-cultures','look-alike-think-alike','third-culture']]
+      ['Senses & mind','Can they see it, understand it, remember it, enjoy it?',['perceptual-grouping','affordances-and-signifiers','natural-mapping','mental-models','action-cycle','feedback','constraints','slips-and-mistakes','swiss-cheese-model','memory-in-the-world','learned-helplessness','levels-of-processing','flow','three-needs']],
+      ['People together','Who is watching, and what is expected?',['front-and-back-stage','social-norms','rites-of-passage','stages-of-transition','personal-space','thick-description']],
+      ['Culture','What goes without saying here, and not elsewhere?',['cultural-iceberg','context-in-communication','lewis-model','cultural-dimensions','kinds-of-time','time-across-cultures','look-alike-think-alike','third-culture']]
     ],
     problems:{
-      find:['They cannot find it',{'affordances-and-signifiers':'Is there a sign of what to do?','perceptual-grouping':'Does it seem to belong to something else?','pointing-distance':'Is it too small or too far away?','action-cycle':'At which stage do they get lost?'}],
-      wrong:['They press the wrong one',{'natural-mapping':'Does the layout match the thing it controls?','slips-and-mistakes':'Was the plan wrong, or only the hand?','constraints':'Could the wrong action be impossible?','memory-in-the-world':'Are they expected to remember too much?','mental-models':'What do they think it does?'}],
-      stop:['They stop coming back',{'three-needs':'Which need is starved?','levels-of-processing':'Was it only good at first sight?','social-norms':'Does anyone else do it, and does anyone approve?','rites-of-passage':'Were they ever properly welcomed?'}],
+      find:['They cannot find it',{'affordances-and-signifiers':'Is there a sign of what to do?','perceptual-grouping':'Does it seem to belong to something else?','pointing-distance':'Is it too small or too far away?','action-cycle':'At which stage do they get lost?','feedback':'Did anything show that it worked?'}],
+      wrong:['They press the wrong one',{'natural-mapping':'Does the layout match the thing it controls?','slips-and-mistakes':'Was the plan wrong, or only the hand?','constraints':'Could the wrong action be impossible?','memory-in-the-world':'Are they expected to remember too much?','mental-models':'What do they think it does?','swiss-cheese-model':'Which other safeguards failed too?'}],
+      stop:['They stop coming back',{'three-needs':'Which need is starved?','levels-of-processing':'Was it only good at first sight?','social-norms':'Does anyone else do it, and does anyone approve?','rites-of-passage':'Were they ever properly welcomed?','flow':'Is it too hard, or too easy by now?','learned-helplessness':'Do they think it is their own fault?','stages-of-transition':'Are they still saying goodbye to the old one?'}],
       awkward:['It feels awkward',{'front-and-back-stage':'Is a private moment on show?','personal-space':'Is someone standing too close?','body-percentiles':'Was it built for another body?','look-alike-think-alike':'Is someone taken for what they are not?'}],
-      abroad:['It fails in another country',{'cultural-iceberg':'Was only the surface translated?','context-in-communication':'What was said without words?','time-across-cultures':'Which way does “next” point?','lewis-model':'Whose idea of a meeting is this?','cultural-dimensions':'Which questions should research ask?','third-culture':'What about people with several homes?'}],
+      abroad:['It fails in another country',{'cultural-iceberg':'Was only the surface translated?','context-in-communication':'What was said without words?','time-across-cultures':'Which way does “next” point?','kinds-of-time':'What does “late” mean here?','lewis-model':'Whose idea of a meeting is this?','cultural-dimensions':'Which questions should research ask?','third-culture':'What about people with several homes?'}],
       odd:['We do not know why they do it',{'thick-description':'What does it mean to them?','mental-models':'What explanation are they acting on?','social-norms':'What does the group expect?','cultural-iceberg':'Which rule is too obvious to mention?'}]
     }
   };
@@ -324,7 +387,7 @@
       {id:'overview',title:'About the book',paragraphs:['First published in 1988 as The Psychology of Everyday Things. The 2013 revision adds signifiers, new examples, and two new chapters on design practice and business.'],paragraphRefs:{0:[1]}},
       {id:'chapters',title:'Chapter guide',items:[['1. Everyday things','Affordances, signifiers, mapping, feedback, and conceptual models.'],['2. Everyday actions','The seven stages, the two gulfs, and three levels of processing.'],['3. Head and world','Memory, natural mapping, and how mappings vary with culture.'],['4. Knowing what to do','Four kinds of constraint, and the forcing functions.'],['5. Human error?','Slips, mistakes, and designing so that errors do less harm.'],['6. Design thinking','Finding the right problem, the double diamond, and iteration.'],['7. In business','Competition, slow change, and the duties of designers.']]},
       {id:'read-with',title:'Questions to read with',bullets:['Which object at home do you still operate wrongly? Which chapter explains it?','Where do you blame yourself for a design?','Which “natural” controls would not be natural elsewhere?']},
-      {id:'scope',title:'Scope of this guide',paragraphs:['We read the passages behind the entries that cite the book, mainly in chapters 1 to 5, and not every page. The explanations are in our own words and the drawings are ours.']}
+      {id:'scope',title:'Scope of this guide',paragraphs:['We read chapters 1 to 6. Chapter 7, on business, is listed from the contents page only. The explanations are in our own words and the drawings are ours.']}
     ],related:['people-map','affordances-and-signifiers','action-cycle'],sources:[['Don Norman: The Design of Everyday Things, revised and expanded edition',pages.norman]]});
   reading(R.tck,{edition:'Third edition, Nicholas Brealey, 2017. Page numbers follow this edition.',
     aliases:['tck','atck','pollock','van reken','expat','global nomad','belonging'],
@@ -333,18 +396,19 @@
     visual:{src:'./assets/readings/third-culture-kids.svg',alt:'A small figure with a suitcase between two houses on two shores',caption:'Designpedia illustration, not the book’s cover. Open the publisher’s page ↗'},
     sections:[
       {id:'overview',title:'About the book',paragraphs:['The book combines interviews, stories, and models. It was written for families, schools, and the grown-up children themselves, and is not about design. Its models of visible and invisible culture still travel well.'],paragraphRefs:{0:[1]}},
-      {id:'chapters',title:'Parts of the book',items:[['Part I. Understanding the world of TCKs','Who they are, and why culture and mobility matter in childhood.'],['Part II. The TCK profile','Benefits, challenges, relationships, and restlessness.'],['Part III. The TCK journey','Transition, coming “home”, and adult life.'],['Part IV. Benefits and challenges','What parents, schools, and organisations can do.']]},
+      {id:'chapters',title:'Parts of the book',items:[['Part I. Understanding the world of TCKs','Who they are, and why culture and mobility matter in childhood.'],['Part II. The TCK profile','What such a childhood gives and costs: flexibility, languages, friendships, restlessness, and growing up unevenly.'],['Part III. The TCK journey','The five stages of a move, the hard return “home”, and adult life.'],['Part IV. Benefits and challenges','What parents, schools, and organisations can do.']]},
       {id:'read-with',title:'Questions to read with',bullets:['Which forms and services assume that a person has one home?','What do people lose in a move that no list of belongings shows?','When have you looked local and felt foreign?']},
-      {id:'scope',title:'Scope of this guide',paragraphs:['We could read the first 105 pages, which cover the definitions, the iceberg, the identity model, and hidden losses. The later parts are listed from the contents page, and are not yet covered here.']}
-    ],related:['third-culture','look-alike-think-alike','cultural-iceberg'],sources:[['Hachette UK: Third Culture Kids',pages.tck]]});
-  reading(R.collide,{edition:'Fourth edition, Nicholas Brealey, 2018.',
+      {id:'scope',title:'Scope of this guide',paragraphs:['We read chapters 1 to 14, up to page 291. We only skimmed the last chapters, which give advice to grown-up children, parents, and organisations.']}
+    ],related:['third-culture','look-alike-think-alike','stages-of-transition'],sources:[['Hachette UK: Third Culture Kids',pages.tck]]});
+  reading(R.collide,{edition:'Fourth edition, Nicholas Brealey, 2018. Page numbers follow this edition.',
     aliases:['richard lewis','lewis model','leading across cultures','cross-cultural','intercultural'],
     description:'A practical guide to working across cultures, and the home of the linear-active, multi-active, and reactive triangle.',
     definition:'Lewis describes how communication, meetings, and leadership differ between countries, and sorts the styles into three types.',
     visual:{src:'./assets/readings/when-cultures-collide.svg',alt:'Three overlapping shapes: a row of squares, a cluster of circles, and a slow wave',caption:'Designpedia illustration, not the book’s cover. Open the publisher’s page ↗'},
     sections:[
-      {id:'overview',title:'About the book',paragraphs:['The publisher presents it as a guide to communicating and doing business across cultures, including negotiation and the role of language.'],paragraphRefs:{0:[1]}},
+      {id:'overview',title:'About the book',paragraphs:['Lewis writes for people who do business abroad, and explains his ideas with stories and many small diagrams. The first two parts are general. The third, more than half of the book, goes through countries and regions one by one.']},
+      {id:'chapters',title:'Chapter guide',items:[['1–2. Language and conditioning','How language and upbringing shape what seems normal.'],['3. Categorizing cultures','The Lewis model, its triangle, and its mixtures. Start here.'],['4. The use of time','Clock, event, and circle.'],['5–6. Communication and manners','How people speak, listen, and dine.'],['7–9. Leading and trust','Status, teams, and trust at a distance.'],['10. Meetings of the minds','How meetings begin, unfold, and reach decisions.'],['11–75. Countries and regions','Short portraits, to look things up in.']]},
       {id:'read-with',title:'Questions to read with',bullets:['Is a statement about a country based on data, on experience, or on an anecdote?','Would people from that country recognise themselves?','What would the same description of your own country leave out?']},
-      {id:'scope',title:'Scope of this guide',paragraphs:['We have not read this book yet. The page is a pointer, and the entry on the Lewis model follows public descriptions.']}
-    ],related:['lewis-model','context-in-communication','cultural-dimensions'],sources:[['Hachette UK: When Cultures Collide',pages.collide]]});
+      {id:'scope',title:'Scope of this guide',paragraphs:['We read chapters 3, 4, 5, 7, and 10, and parts of 8 and 9. The rest is listed from the contents page. We did not read the country portraits, and our entries do not rely on them.']}
+    ],related:['lewis-model','kinds-of-time','context-in-communication'],sources:[['Hachette UK: When Cultures Collide',pages.collide]]});
 })();
