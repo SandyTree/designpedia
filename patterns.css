@@ -2,3 +2,5 @@
 .mini-heatmap,.card-preview .mini-heatmap{grid-template-columns:repeat(14,12px);grid-template-rows:repeat(7,12px);gap:3px;width:max-content;min-height:0}
 @media(max-width:900px){.streak-timeline{grid-template-columns:repeat(7,32px);row-gap:14px}.streak-stats{gap:20px}}
 @media(max-width:680px){.article-glyph .icon{width:28px;height:28px}.title-row{gap:10px}.title-row h1{font-size:29px}.streak-demo .demo-header{padding:14px 16px}.streak-demo .demo-body{padding:18px 16px}.streak-demo .demo-badge{display:none}.streak-timeline{grid-template-columns:repeat(7,30px);gap:7px}.streak-stats strong{font-size:19px}.streak-stats{gap:16px}.streak-stats>div:first-child{padding-left:24px}.streak-stats .icon{width:19px;height:19px}}
+/* Long single-word titles such as Comprehension must fit beside the glyph and save button at 320px. */
+@media(max-width:360px){.article-heading>div,.title-row h1{min-width:0}.title-row h1{font-size:25px;overflow-wrap:anywhere}}
