@@ -13,6 +13,21 @@ Reading visuals identify the cited publications. Source links and captions also 
 | `assets/readings/futures-toolkit.jpg` | [Government Office for Science: Futures Toolkit, 2024](https://assets.publishing.service.gov.uk/media/66c4493f057d859c0e8fa778/futures-toolkit-edition-2.pdf), rendered cover page. Crown copyright; see the publication’s Open Government Licence terms. |
 | `assets/readings/six-pillars.jpg` | [Sohail Inayatullah: Six pillars: futures thinking for transforming](https://www.metafuture.org/library1/FuturesStudies/Six-pillars-Foresight-2008.pdf), Figure 1 from printed page 8, rendered as a figure-only preview. |
 
+## Website previews
+
+Short, silent screen recordings and stills shown in Design worth studying. Recorded 22 December 2026, scaled and compressed, and used to discuss how each site works. The designs belong to their makers. “None found” means no reuse terms were seen on the pages checked; it does not mean permission was given. Remove a preview if its maker asks.
+
+| Local asset (`assets/inspiration/`) | Site and maker | Reuse terms found |
+| --- | --- | --- |
+| `histography.mp4`, `.jpg` | [Histography](https://histography.io/), Matan Stauber | None found |
+| `one-pixel-moon.mp4`, `.jpg` | [If the Moon Were Only 1 Pixel](https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html), Josh Worth | None found |
+| `mechanical-watch.mp4`, `.jpg` | [Mechanical Watch](https://ciechanow.ski/mechanical-watch/), Bartosz Ciechanowski | Copyright notice, no licence |
+| `polygons.mp4`, `.jpg` | [Parable of the Polygons](https://ncase.me/polygons/), Vi Hart and Nicky Case | Public domain, as stated on the page |
+| `pudding.mp4`, `.jpg` | [The Pudding](https://pudding.cool/), The Pudding | None found |
+| `laws-of-ux.mp4`, `.jpg` | [Laws of UX](https://lawsofux.com/), Jon Yablonski | CC BY-NC-ND 4.0 |
+
+The Deep Sea and every award use original drawings from `covers.js`, not pictures from those sites.
+
 ## Film example
 
 *How to Train Your Dragon* (2010), © DreamWorks Animation. The site uses the Movieclips YouTube player after a deliberate play action, with direct original links. No video files are copied or hosted.
