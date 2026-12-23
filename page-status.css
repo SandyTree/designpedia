@@ -1,0 +1,16 @@
+/* Updated line, page notices, and the matching labels on cards. */
+[data-status]{--status-ink:#3438a7;--status-bg:#eeefff}
+[data-status=cleanup]{--status-ink:#8a4306;--status-bg:#fff1e0}
+[data-status=stub]{--status-ink:#25613f;--status-bg:#e8f4ec}
+[data-status=recheck]{--status-ink:#9a2d40;--status-bg:#fdecef}
+.page-updated{font-size:13px;color:var(--muted);margin-top:12px}
+.page-notice{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 20px 14px 14px;border-radius:10px;background:var(--status-bg)}
+.page-notice-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:8px;background:var(--paper);color:var(--status-ink)}
+.page-notice-icon .icon{width:24px;height:24px}
+.page-notice>div{flex:1;min-width:0}
+.page-notice strong{font-size:15px;font-weight:620;color:var(--status-ink)}
+.page-notice p{font-size:14px;line-height:1.55;margin-top:2px}
+.page-notice>a{flex:none;font-size:13px;color:var(--status-ink);text-decoration:underline;text-underline-offset:3px}
+.page-badge{display:inline-flex;align-items:center;gap:5px;margin:0 0 5px 10px;padding:3px 8px;border-radius:6px;background:var(--status-bg);color:var(--status-ink);font-size:11px;font-weight:600;vertical-align:middle}
+.page-badge .icon{width:14px;height:14px}
+@media(max-width:680px){.page-notice{flex-wrap:wrap}.page-notice>a{margin-left:60px}}

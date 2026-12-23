@@ -133,8 +133,10 @@
     else if(route==='/about')about();
     else if(route.startsWith('/topics/')){let category;try{category=decodeURIComponent(route.slice(8));}catch{category='Unknown topic';}home(category);}
     else if(route.startsWith('/collections/')){let collection;try{collection=decodeURIComponent(route.slice(13));}catch{collection='Unknown collection';}home(collection);}
+    else if(route==='/needs-work'){document.title='Pages that need work — Designpedia';main.innerHTML=window.DesignpediaStatus.listPage({articles,card,icon})+footer();}
     else {const article=articles.find(a=>route==='/patterns/'+a.slug);if(article)articlePage(article);else{document.title='Page not found — Designpedia';main.innerHTML='<div class="empty-state"><h1>That entry isn’t here yet.</h1><p>Explore the current collection instead.</p><a class="feature-link" href="#/">Browse all patterns</a></div>';}}
     if(previous!==route){window.scrollTo(0,0);main.focus({preventScroll:true});}
+    window.DesignpediaStatus.apply(main,{icon,article:articles.find(a=>route==='/patterns/'+a.slug)});
     hydrateIcons(main);
   }
   const dialog=document.getElementById('search-dialog');
