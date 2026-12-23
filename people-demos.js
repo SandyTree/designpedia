@@ -437,7 +437,7 @@
   demos['learned-helplessness']=root=>{
     const settings={message:'scold',tries:3};
     root.innerHTML=frame({title:'Who is to blame?',lead:'A form wants four digits and gets two. Choose its message, and let the person try again.',
-      controls:segments('message','Message',Object.entries(blames).map(([id,[name]])=>[id,name]),'scold')+range('tries','Attempt',1,5,3),body:stage()+reading,foot:'An invented person. The bars show the idea and is not measured.'});
+      controls:segments('message','Message',Object.entries(blames).map(([id,[name]])=>[id,name]),'scold')+range('tries','Attempt',1,5,3),body:stage()+reading,foot:'An invented person. The bars show the idea and are not measured.'});
     bind(root,settings,()=>{
       const id=settings.message,n=settings.tries,[name,message,thought]=blames[id],solved=id==='helpful'&&n>1,left=id==='helpful'?1:Math.max(.12,1-(n-1)*(id==='scold'?.22:.15)),gone=id==='scold'&&n===5;
       const words=message.split(' '),rows=[];words.forEach(word=>{if(!rows.length||(rows.at(-1)+' '+word).length>26)rows.push(word);else rows[rows.length-1]+=' '+word;});
