@@ -57,6 +57,10 @@ The “Updated” date on each page comes from Git history. Run `npm run dates` 
 - This is a website, not a MediaWiki installation. It does not automatically import Fandom content, revisions, templates, or files.
 - Source code and content are separated to make a later authoring system possible. Shared accounts, moderation, and online editing are future work.
 
+## Models of people
+
+`people-content.js` holds 24 ideas from psychology, ergonomics, sociology, anthropology, and intercultural studies, a map that sorts them by the problem you noticed, and three reading pages. They are Glossary entries in four topics: Psychology, Ergonomics, People & society, and Culture. Demos and card sketches are in `people-demos.js`, with styles in `people.css`. To add an idea, call `entry()`, add its slug to a band in `DesignpediaPeople`, and draw a demo and a sketch. Drawings are original, example data is invented unless a source is named, and explanations are in our own words.
+
 ## Attribution
 
 Article references are linked in the interface. Explanations and illustrative demos were prepared for Designpedia; there are no personal records, and no imported third-party screenshots except the credited website previews in Design worth studying (see `MEDIA_CREDITS.md`). The private design references consulted during development are not included in this repository.

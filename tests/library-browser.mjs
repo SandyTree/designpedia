@@ -7,7 +7,7 @@ try{
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:1000});
     await page.goto(base+'#/collections/Glossary');await page.locator('.glossary-preview').first().waitFor();
-    assert.equal(await page.locator('.glossary-preview').count(),3);assert.equal(await page.locator('.pattern-card .pattern-glyph').count(),0);
+    assert.equal(await page.locator('.glossary-preview').count(),3);assert.equal(await page.locator('.photo-card~.pattern-title .pattern-glyph').count(),0);
     for(const img of await page.locator('.glossary-preview').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.equal(await img.evaluate(el=>el.complete&&el.naturalWidth>0),true);}
     await noOverflow('Glossary '+width);
     for(const slug of ['futures-cone','futures-wheel','futures-triangle']){
@@ -25,7 +25,7 @@ try{
     assert.equal(await page.locator('.reading-original').getAttribute('target'),'_blank');await noOverflow('Reading '+width);
   }
   await page.setViewportSize({width:1440,height:1000});await page.goto(base+'#/collections/Readings');await page.getByRole('heading',{name:'Readings',exact:true,level:1}).waitFor();
-  assert.equal(await page.locator('.pattern-card').count(),9);assert.equal(await page.locator('.reading-cover-preview').count(),9);const readingLinks=await page.locator('.pattern-card').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+  assert.equal(await page.locator('.pattern-card').count(),12);assert.equal(await page.locator('.reading-cover-preview').count(),12);const readingLinks=await page.locator('.pattern-card').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
   for(const href of readingLinks){await page.goto(base+href);await page.locator('.reading-overview').waitFor();await page.locator('.reading-cover img').evaluate(el=>el.decode());assert.ok(await page.locator('#read-with li').count()>=3);assert.equal(await page.locator('.method-demo,.futures-demo').count(),0);await noOverflow('Reading desktop');}
   await visit('iterative-design');await page.locator('.film-example').waitFor();
   assert.equal(await page.locator('.film-player iframe').count(),0,'Video loads only after deliberate play');
