@@ -13,3 +13,5 @@
 @media(max-width:1150px){.awards-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.inspiration-list>.example-card:first-child{display:block}.example-card:first-child .example-copy{margin-top:14px}}@media(max-width:680px){.awards-list{grid-template-columns:minmax(0,1fr)}.example-links li{grid-template-columns:minmax(0,1fr)}}
 .article-body .example-links,#good-examples .example-links{padding-left:0}
 .directory-list>[hidden]{display:none!important}
+.example-card figcaption a,.example-credit a{text-decoration:underline;text-underline-offset:2px}.example-links .example-credit{margin:5px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.directory-pictures span{position:relative}.directory-pictures small{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:5px;background:#fff;color:#20233a;font-size:11px;line-height:1.5}

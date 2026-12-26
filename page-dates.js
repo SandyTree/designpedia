@@ -45,7 +45,7 @@ window.DesignpediaDates={
   'derivation-chain':'2026-12-22',
   'design-awards':'2026-12-23',
   'design-domains':'2026-12-23',
-  'design-inspiration':'2026-12-23',
+  'design-inspiration':'2026-12-26',
   'design-schools':'2026-12-22',
   'design-thinking-cycle':'2026-12-23',
   'discovery-survey':'2026-12-22',
