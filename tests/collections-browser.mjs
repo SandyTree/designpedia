@@ -30,13 +30,13 @@ try{
   }
   await page.setViewportSize({width:1440,height:1000});await page.mouse.move(0,0);
   await visit('design-inspiration');const playing=()=>page.locator('.example-media video').evaluateAll(videos=>videos.filter(v=>!v.paused).length);
-  for(const item of await page.evaluate(()=>window.DesignpediaCollections.inspiration.filter(i=>i.media.type==='clip'))){
+  for(const item of await page.evaluate(()=>window.DesignpediaCollections.inspiration)){
     const caption=page.locator(`[data-item="${item.id}"] figcaption`);assert.equal(await caption.isVisible(),true);assert.ok((await caption.textContent()).includes(item.media.credit),item.id);
-    assert.equal(await caption.locator('a').first().getAttribute('href'),item.url);
+    assert.equal(await caption.locator('.example-credit a').first().getAttribute('href'),item.url);
   }
   assert.equal(await playing(),0);const toggles=page.locator('[data-preview]');
   await toggles.nth(0).focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('.example-media video').currentTime>0);assert.equal(await playing(),1);
-  await toggles.nth(1).focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelectorAll('.example-media video')[1].currentTime>0);assert.equal(await playing(),1);
+  if(await toggles.count()>1){await toggles.nth(1).focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelectorAll('.example-media video')[1].currentTime>0);assert.equal(await playing(),1);}
   await page.keyboard.press('Enter');assert.equal(await playing(),0);
   await visit('design-awards');assert.equal(await page.locator('.award-cover svg').count(),await page.locator('[data-item]').count());
   await visit('design-schools');await set('region','online');await set('levels','master');assert.equal(await shown(),0);assert.equal(await page.locator('.directory-empty').isVisible(),true);

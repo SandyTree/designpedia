@@ -20,13 +20,8 @@ Short, silent screen recordings and stills shown in Design worth studying. Recor
 | Local asset (`assets/inspiration/`) | Site and maker | Reuse terms found |
 | --- | --- | --- |
 | `histography.mp4`, `.jpg` | [Histography](https://histography.io/), Matan Stauber | None found |
-| `one-pixel-moon.mp4`, `.jpg` | [If the Moon Were Only 1 Pixel](https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html), Josh Worth | None found |
-| `mechanical-watch.mp4`, `.jpg` | [Mechanical Watch](https://ciechanow.ski/mechanical-watch/), Bartosz Ciechanowski | Copyright notice, no licence |
-| `polygons.mp4`, `.jpg` | [Parable of the Polygons](https://ncase.me/polygons/), Vi Hart and Nicky Case | Public domain, as stated on the page |
-| `pudding.mp4`, `.jpg` | [The Pudding](https://pudding.cool/), The Pudding | None found |
-| `laws-of-ux.mp4`, `.jpg` | [Laws of UX](https://lawsofux.com/), Jon Yablonski | CC BY-NC-ND 4.0 |
 
-The Deep Sea and every award use original drawings from `covers.js`, not pictures from those sites.
+Every award uses an original drawing from `covers.js`, not pictures from its site.
 
 ## Film example
 
