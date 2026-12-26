@@ -31,10 +31,17 @@ window.DesignpediaDirectory=(() => {
   const checked=item=>`<p class="directory-source">${external(item.source,'Where this was checked',' for '+item.name)}</p>`;
   const badgeRow=(item,view)=>`<div class="directory-badges">${view.badges(item).map(([label,tone])=>`<span class="${tone}">${escape(label)}</span>`).join('')}</div>`;
   const still=item=>item.media?.type==='clip'?`<img src="assets/inspiration/${item.id}.jpg" alt="${escape(item.media.alt)}" loading="lazy" width="960" height="600">`:item.photo?`<img src="${escape(item.photo.src)}" alt="${escape(item.photo.alt)}" loading="lazy">`:window.DesignpediaCovers.draw(item.id);
+  const siteOf=item=>new URL(item.url).hostname.replace(/^www\./,'');
+  /* Every picture taken from another site says where it was found, who made it, and any terms stated there. */
+  function sourceCredit(item,kind){
+    const {type,credit,rights}=item.media;if(type!=='clip')return escape(credit);
+    const terms=rights?` ${rights[1]?external(rights[1],rights[0]):escape(rights[0])}.`:'';
+    return `Source: ${external(item.url,siteOf(item),', '+item.name)}. Made by ${escape(credit)}.${terms} ${kind} taken 23 December 2026.`;
+  }
   function exampleCard(item,view,icon){
-    const {type,alt,credit}=item.media;
+    const {type,alt}=item.media;
     const picture=type==='clip'?`<video muted loop playsinline preload="none" poster="assets/inspiration/${item.id}.jpg" src="assets/inspiration/${item.id}.mp4" width="960" height="600" aria-label="${escape(alt)}"></video><button type="button" class="preview-toggle" data-preview aria-label="Play the preview of ${escape(item.name)}">${icon('play')}</button>`:`<div role="img" aria-label="${escape(alt)}">${still(item)}</div>`;
-    return `<li data-item="${item.id}" class="example-card"><figure><div class="example-media">${picture}</div><figcaption>${type==='clip'?'Screen recording: ':''}${escape(credit)}</figcaption></figure><div class="example-copy">${badgeRow(item,view)}<h3>${external(item.url,item.name)}</h3><p class="directory-by">${escape(item.by)}</p><p>${escape(item.look)}</p>${showsMarkup(item)}<details><summary>Background</summary>${item.facts?list(item.facts):''}${checked(item)}</details></div></li>`;
+    return `<li data-item="${item.id}" class="example-card"><figure><div class="example-media">${picture}</div><figcaption>${sourceCredit(item,'Screen recording')}</figcaption></figure><div class="example-copy">${badgeRow(item,view)}<h3>${external(item.url,item.name)}</h3><p class="directory-by">${escape(item.by)}</p><p>${escape(item.look)}</p>${showsMarkup(item)}<details><summary>Background</summary>${item.facts?list(item.facts):''}${checked(item)}</details></div></li>`;
   }
   function awardCard(item,view,icon){
     const {where,cost,dates}=item.brief;
@@ -75,11 +82,11 @@ window.DesignpediaDirectory=(() => {
   const examplesFor=slug=>data.inspiration.filter(item=>item.shows?.includes(slug));
   function examplesMarkup(slug){
     const items=examplesFor(slug);if(!items.length)return '';
-    return `<section id="good-examples"><h2>Good examples</h2><ul class="example-links">${items.map(item=>`<li><div class="example-thumb">${still(item)}</div><div><h3>${external(item.url,item.name)}</h3><p>${escape(item.look)}</p><span>${pickLabel[item.pick]} · ${escape(item.by)}</span></div></li>`).join('')}</ul><p><a href="#/patterns/design-inspiration">See the whole collection</a></p></section>`;
+    return `<section id="good-examples"><h2>Good examples</h2><ul class="example-links">${items.map(item=>`<li><div class="example-thumb">${still(item)}</div><div><h3>${external(item.url,item.name)}</h3><p>${escape(item.look)}</p><span>${pickLabel[item.pick]} · ${escape(item.by)}</span><p class="example-credit">${sourceCredit(item,'Screenshot')}</p></div></li>`).join('')}</ul><p><a href="#/patterns/design-inspiration">See the whole collection</a></p></section>`;
   }
   function preview(article,icon){
     const pictures={inspiration:['histography','laws-of-ux','polygons'],awards:['new-blood','doga','ed-awards']}[article.list];
-    if(pictures)return `<div class="directory-pictures" aria-hidden="true">${pictures.map(id=>`<span>${still(data[article.list].find(item=>item.id===id)).replace(/alt="[^"]*"/,'alt=""')}</span>`).join('')}</div>`;
+    if(pictures)return `<div class="directory-pictures" aria-hidden="true">${pictures.map(id=>data[article.list].find(item=>item.id===id)).map(item=>`<span>${still(item).replace(/alt="[^"]*"/,'alt=""')}${item.media?.type==='clip'?`<small>${escape(siteOf(item))}</small>`:''}</span>`).join('')}</div>`;
     const names={schools:['Oslo','Umeå','Eindhoven'],assets:['Mockups','Photos','Typefaces']}[article.list];
     return `<div class="directory-preview" aria-hidden="true">${icon(article.glyph)}<div>${names.map(name=>`<span>${name}</span>`).join('')}<small>${data[article.list].length} in the list</small></div></div>`;
   }
