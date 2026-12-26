@@ -6,11 +6,11 @@
   ]});
   entry({slug:'design-inspiration',title:'Design worth studying',glyph:'inspiration',list:'inspiration',
     aliases:['inspiration','good design','examples','showcase','histography','interactive','scrollytelling','websites'],
-    description:'Websites worth taking apart, each with one thing to look for and links to the patterns it demonstrates.',
-    definition:'A growing collection of good design, with a note on what each example does well.',
-    overview:['A saved link rarely explains why it was saved. Each example here has one observation about how it works.','“Owner’s pick” marks work chosen by the owner of this site. “Suggested” marks proposals that are waiting for a yes or no.'],
+    description:'A gallery of designs the owner of this site has chosen, each with one thing to look for.',
+    definition:'A growing gallery of designs that inspire this site, chosen by its owner.',
+    overview:['A saved link rarely explains why it was saved. Each design here has one observation about how it works.'],
     use:[['Name the thing you admire','“It is beautiful” is hard to reuse. “The dots rearrange instead of the page reloading” is a decision you can try.'],['Follow it to the pattern','Where an example demonstrates an entry in this library, the two link to each other.'],['Borrow the reasoning','Take the principle into your own subject and material, and credit the people you learned from.']],
-    limits:['Admired does not mean tested. These notes are observations, not usability findings.','Scroll-driven sites can disorient people or hide content, especially on phones. Test before you borrow the technique.','Previews are short recordings made on 23 December 2026 and belong to the makers named below them. The live site may have changed since.'],
+    limits:['Admired does not mean tested. These notes are observations, not usability findings.','Scroll-driven sites can disorient people or hide content, especially on phones. Test before you borrow the technique.','Previews show each design on the date in its caption. The live version may have changed since.'],
     related:['segmented-timelines','progressive-disclosure','moodboards','design-awards'],
     sources:[['Smashing Magazine: interview with Matan Stauber about Histography','https://www.smashingmagazine.com/2016/09/interview-with-matan-stauber/'],['Nielsen Norman Group: Scrolljacking 101','https://www.nngroup.com/articles/scrolljacking-101/']]});
   entry({slug:'design-awards',title:'Design awards',glyph:'award',list:'awards',

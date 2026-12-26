@@ -96,7 +96,7 @@ test('people models have complete sections, demos and sketches, and the map cove
 test('reference collections are complete, sourced and linked to real entries',()=>{
   const lists=context.window.DesignpediaCollections;const pages=articles.filter(a=>a.kind==='directory');
   assert.deepEqual(Array.from(pages,a=>a.list).sort(),Object.keys(lists).sort());
-  const allowed={inspiration:{pick:['owner','suggested'],kind:['data','scroll','explain']},awards:{students:['yes','no','unclear'],field:['broad','product','communication','digital']},schools:{region:['norway','nordic','europe','world','online'],levels:['bachelor','master','course']},assets:{type:['mockups','photos','art','illustration','type','3d'],credit:['no','yes','check']}};
+  const allowed={inspiration:{},awards:{students:['yes','no','unclear'],field:['broad','product','communication','digital']},schools:{region:['norway','nordic','europe','world','online'],levels:['bachelor','master','course']},assets:{type:['mockups','photos','art','illustration','type','3d'],credit:['no','yes','check']}};
   for(const [name,items] of Object.entries(lists)){
     assert.equal(new Set(items.map(i=>i.id)).size,items.length);
     items.forEach(item=>{
@@ -125,10 +125,10 @@ test('inspiration previews and award covers exist and are credited',()=>{
   vm.runInNewContext(fs.readFileSync(path.join(root,'covers.js'),'utf8'),sandbox);const covers=sandbox.window.DesignpediaCovers;
   const {inspiration,awards}=context.window.DesignpediaCollections;const credits=fs.readFileSync(path.join(root,'MEDIA_CREDITS.md'),'utf8');
   for(const item of inspiration){
-    assert.ok(item.media.alt&&item.media.credit,item.id);
-    if(item.media.type==='drawn'){assert.ok(covers.has(item.id),item.id);continue;}
-    for(const type of ['jpg','mp4'])assert.ok(fs.existsSync(path.join(root,'assets/inspiration',item.id+'.'+type)),item.id+'.'+type);
-    assert.ok(credits.includes('`'+item.id+'.mp4`'),item.id+' is credited');
+    assert.ok(item.media.alt&&item.media.credit&&item.media.taken,item.id);
+    assert.ok(['clip','image'].includes(item.media.type),item.id);
+    for(const type of item.media.type==='clip'?['jpg','mp4']:['jpg'])assert.ok(fs.existsSync(path.join(root,'assets/inspiration',item.id+'.'+type)),item.id+'.'+type);
+    assert.ok(credits.includes('`'+item.id+(item.media.type==='clip'?'.mp4`':'.jpg`')),item.id+' is credited');
   }
   for(const award of awards){assert.ok(award.brief.where,award.id);assert.ok(covers.has(award.id),award.id);}
 });
