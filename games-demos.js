@@ -1,4 +1,4 @@
-/* Demonstrations for Trace-and-time mini game, Mini games, and Types of gameplay. Entries are in games-content.js. All playable art is original. */
+/* Demonstrations for Trace-and-time mini game, Lockpicking mini game, Mini games, and Types of gameplay. Entries are in games-content.js. All playable art is original. */
 (() => {
   const {demos,sketches,frame,segments,bind}=window.DesignpediaPatternDemos;
   const clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
@@ -8,6 +8,12 @@
     const tick=now=>{if(!running||!root.isConnected)return;const seconds=clamp((now-last)/1000,0,.05);last=now;if(step(seconds)===false){running=false;return;}requestAnimationFrame(tick);};
     requestAnimationFrame(tick);
     return ()=>{running=false;};
+  }
+
+  /* Buttons beside a source clip jump to the moment they describe. */
+  function clipParts(root){
+    const video=root.querySelector('.clip-parts video'),buttons=root.querySelectorAll('[data-seek]');
+    buttons.forEach(button=>button.addEventListener('click',()=>{video.pause();video.currentTime=Number(button.dataset.seek);buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));}));
   }
 
   /* ---------- Trace and time ---------- */
@@ -97,11 +103,105 @@
     stage.addEventListener('pointerdown',event=>{locate(event);if(stage.dataset.state==='playing'){event.preventDefault();press();}});
     stage.addEventListener('keydown',event=>{if(event.key===' '&&stage.dataset.state==='playing'){event.preventDefault();if(!event.repeat)press();}});
     $('.trace-start').addEventListener('click',start);$('.trace-press').addEventListener('click',()=>{press();stage.focus({preventScroll:true});});
-    const video=$('.clip-parts video');root.querySelectorAll('[data-seek]').forEach(button=>button.addEventListener('click',()=>{video.pause();video.currentTime=Number(button.dataset.seek);root.querySelectorAll('[data-seek]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));}));
+    clipParts(root);
     bind(root,settings,()=>{
       reset();$('.trace-press').hidden=settings.prompts==='off';
       const {prompts,chaser}=settings;
       $('[data-reading]').textContent=prompts==='off'&&chaser==='none'?'Only steering is left. It is calm, and close to a drawing exercise.':prompts==='off'?'Steering and a chaser: a race, with nothing to do except keep moving.':chaser==='none'?'Steering and timing: satisfying, but nothing happens if you are slow.':chaser==='fast'?'Now the boosts matter. Without good presses, the trail will catch you.':'All three parts together. Watch the ring ahead and the trail behind.';
+    });
+  };
+
+  /* ---------- Lockpicking ---------- */
+  const lockParts=[
+    [0,'Two empty dials','The outer dial takes the green spark, the inner dial the red one. The keys are always on screen.'],
+    [7.6,'Sparks seated','Each spark drops into a slot. From now on, moving a spark turns its whole dial.'],
+    [21,'First gear answers','The green gear glows and turns. That dial is right, so half the problem is solved.'],
+    [60,'Second gear answers','The red gear in the middle turns by itself once the inner dial is right.'],
+    [65.5,'Hold both','Both gears run together for about two seconds before the lock gives in.'],
+    [68.3,'Bolt slides back','A flash, a released catch, and the bolt moves out of the way.']
+  ];
+  const gear=(teeth,inner,outer)=>{let d='';for(let i=0;i<teeth*4;i++){const a=Math.PI*2*(i-.5)/(teeth*4),r=i%4<2?outer:inner;d+=`${i?'L':'M'}${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;}return `<path d="${d}Z"/><circle r="${inner*.55}" class="gear-hole"/><path class="gear-mark" d="M0 ${-inner*.5}V${-inner*.9}"/>`;};
+  const slots=(count,radius,size)=>Array.from({length:count},(_,i)=>`<circle cy="${-radius}" r="${size}" transform="rotate(${i*360/count})"/>`).join('');
+  const lockWays=[
+    ['Find the spot','Skyrim','Turn the pick, test it, and feel how far the lock gives. A wrong spot strains the pick.','<path d="M30 78A70 70 0 0 1 170 78" fill="none" stroke="#c9cdf0" stroke-width="12"/><path d="M122 12A70 70 0 0 1 148 28" fill="none" stroke="#4fbf8b" stroke-width="12"/><circle cx="100" cy="82" r="20" fill="#5d63d8"/><path d="M100 82L133 24" stroke="#20233a" stroke-width="6" stroke-linecap="round"/>'],
+    ['Time each pin','Oblivion','Push a pin up and set it at the top. A miss breaks the pick and drops the pins.','<g fill="#c9cdf0"><rect x="30" y="14" width="20" height="44"/><rect x="60" y="14" width="20" height="44"/><rect x="120" y="14" width="20" height="60"/><rect x="150" y="14" width="20" height="60"/></g><rect x="90" y="14" width="20" height="34" fill="#4fbf8b"/><path d="M22 14H178" stroke="#5d63d8" stroke-width="6"/><path d="M178 96H100V58" fill="none" stroke="#20233a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ['Learn the order','Risen','Set the pins in the right order. This is a memory game in disguise.','<g fill="#c9cdf0"><rect x="24" y="30" width="30" height="50" rx="6"/><rect x="146" y="30" width="30" height="50" rx="6"/></g><g fill="#4fbf8b"><rect x="65" y="16" width="30" height="50" rx="6"/><rect x="105" y="16" width="30" height="50" rx="6"/></g><g fill="#20233a" font-size="19" font-weight="700" text-anchor="middle"><text x="39" y="62">3</text><text x="80" y="48">1</text><text x="120" y="48">2</text><text x="161" y="62">4</text></g>'],
+    ['Match the shape','Hillsfar','Fit the right picks to the lock before time runs out. A wrong pick breaks.','<path d="M28 20H172V56H140L128 40L116 56H88V38H66V56H28Z" fill="#5d63d8"/><path d="M116 92V76L128 60L140 76V92Z" fill="#4fbf8b"/><path d="M66 92V74H88V92Z" fill="#ffb05c"/>'],
+    ['Check the skill','World of Warcraft','There is no game. A high enough skill opens the lock.','<rect x="66" y="46" width="68" height="50" rx="9" fill="#5d63d8"/><path d="M80 46V32A20 20 0 0 1 120 32" fill="none" stroke="#20233a" stroke-width="8" stroke-linecap="round"/><path d="M86 71L97 82L116 60" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>']
+  ];
+  demos.lockpicking=(root,{announce})=>{
+    const settings={steps:'8',clue:'gear'};
+    root.innerHTML=frame({title:'Open the lock.',lead:'Drag a dial, or click the lock and use Q and E for green, A and D for red. Find where each gear starts to turn, then keep both there.',className:'trace-demo lock-demo',
+      controls:segments('steps','Positions per dial',[['8','8'],['24','24']],'8')+segments('clue','Clue',[['gear','Gear turns'],['warm','Warmer, colder'],['none','None']],'gear'),
+      body:`<div class="trace-layout" data-lock><div class="trace-stage lock-stage" tabindex="0" role="application" aria-label="A lock with two dials. Q and E turn the outer green dial. A and D turn the inner red dial."><svg viewBox="0 0 480 360" aria-hidden="true">
+        <rect x="14" y="14" width="452" height="332" rx="22" class="lock-plate"/><g class="lock-screws"><circle cx="36" cy="36" r="6"/><circle cx="444" cy="36" r="6"/><circle cx="36" cy="324" r="6"/><circle cx="444" cy="324" r="6"/></g>
+        <circle cx="194" cy="180" r="152" class="lock-well"/>
+        <g transform="translate(194 180)"><g data-dial="green" class="dial green"><circle r="144"/><g data-slots></g><circle cy="-118" r="19" class="seat"/><path class="spark" d="M0 -134L11 -118L0 -102L-11 -118Z"/></g>
+        <g data-dial="red" class="dial red"><circle r="92"/><g data-slots></g><circle cy="-70" r="16" class="seat"/><circle cy="-70" r="8" class="spark"/></g><circle r="46" class="lock-well"/><g data-gear="red" class="gear red">${gear(10,25,34)}</g></g>
+        <rect x="374" y="52" width="66" height="162" rx="10" class="lock-well"/><g data-bolt class="bolt"><rect x="384" y="62" width="46" height="142" rx="8"/><path d="M396 84H418M396 98H418"/></g><path d="M366 40H448V74H366Z" class="lock-cap"/>
+        <g transform="translate(402 276)"><circle r="50" class="lock-well"/><g data-gear="green" class="gear green">${gear(12,31,41)}</g></g></svg></div>
+        <div class="trace-side"><p class="trace-result" data-result aria-live="polite"></p><div class="lock-keys"><span>Green, outer</span><button type="button" data-turn="green" data-by="-1" aria-label="Turn green dial left"><kbd>Q</kbd></button><button type="button" data-turn="green" data-by="1" aria-label="Turn green dial right"><kbd>E</kbd></button><span>Red, inner</span><button type="button" data-turn="red" data-by="-1" aria-label="Turn red dial left"><kbd>A</kbd></button><button type="button" data-turn="red" data-by="1" aria-label="Turn red dial right"><kbd>D</kbd></button></div>
+        <dl class="trace-score"><div><dt>Green gear</dt><dd data-clue="green"></dd></div><div><dt>Red gear</dt><dd data-clue="red"></dd></div><div><dt>Turns used</dt><dd data-turns>0</dd></div></dl><button type="button" class="demo-action trace-press lock-new">New lock</button><p class="pattern-reading" data-reading></p></div></div>
+        <h3 class="game-heading">The original, taken apart</h3><div class="clip-parts clip-wide"><figure><video playsinline controls preload="metadata" poster="assets/games/lock-dials.jpg" src="assets/games/lock-dials.mp4" width="960" height="600" aria-label="A mechanical lock with two rings. The player turns each ring until a gear beside it spins, then the bolt slides away."></video><figcaption>Source: Hogwarts Legacy (Avalanche Software, published by Warner Bros. Games), opening a door with Alohomora on PC. Recorded by the owner of this site, December 2026. With sound.</figcaption></figure><ol>${lockParts.map(([time,name,text])=>`<li><button type="button" data-seek="${time}"><strong>${name}</strong><span>${text}</span></button></li>`).join('')}</ol></div>
+        <h3 class="game-heading">Five ways games open a lock</h3><ul class="setup-list lock-ways">${lockWays.map(([name,game,text,art])=>`<li><svg viewBox="0 0 200 108" aria-hidden="true">${art}</svg><div><h4>${name}</h4><p>${text}</p><p class="setup-example">${game}</p></div></li>`).join('')}</ul>`,
+      foot:'The playable lock and all drawings are original to Designpedia. The warmer and colder clue is an addition, not part of Hogwarts Legacy.'});
+    const $=selector=>root.querySelector(selector),names=['green','red'],holdTime=1.6,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stage=$('.lock-stage'),svg=$('.lock-stage svg');let lock,stop=()=>{};
+    const count=()=>Number(settings.steps);
+    const distance=name=>{const n=count(),gap=Math.abs(((lock[name].at-lock[name].goal)%n+n)%n);return Math.min(gap,n-gap);};
+    const say=(text,loud)=>{$('[data-result]').textContent=text;if(loud)announce?.(text);};
+    function clue(name){
+      const off=distance(name);
+      if(lock.open)return 'Turning';
+      if(settings.clue==='none')return 'Hidden';
+      if(!off)return 'Turning';
+      return settings.clue==='gear'?'Still':off/count()<=.13?'Hot':off/count()<=.26?'Warm':'Cold';
+    }
+    function update(){
+      names.forEach(name=>{$(`[data-clue="${name}"]`).textContent=clue(name);$(`[data-gear="${name}"]`).dataset.on=String(clue(name)==='Turning');$(`[data-dial="${name}"]`).dataset.at=lock[name].at;});
+      $('[data-turns]').textContent=lock.turns;
+    }
+    function turn(name,by){
+      if(lock.open||!by)return;
+      lock[name].at+=by;lock.turns+=Math.abs(by);lock.held=0;
+      const right=names.filter(n=>!distance(n));
+      if(settings.clue!=='none')say(right.length===2?'Both gears turn. Keep still.':right.length?`The ${right[0]} gear turns. Leave that dial and find the other.`:'Keep turning until a gear moves.');
+      update();
+    }
+    function fresh(){
+      stop();const n=count(),far=()=>Math.ceil(n/4)+Math.floor(Math.random()*(n/2));
+      lock={turns:0,held:0,open:false,slide:0,green:{at:0,shown:0,spin:0,goal:far()},red:{at:0,shown:0,spin:0,goal:far()}};
+      stage.dataset.state='playing';stage.dataset.green=lock.green.goal;stage.dataset.red=lock.red.goal;
+      root.querySelectorAll('[data-slots]').forEach((group,i)=>{group.innerHTML=slots(n,[118,70][i],n===8?[7,6][i]:[4,3][i]);});
+      say(settings.clue==='none'?'No clues this time. Leave each guess for a moment.':'Keep turning until a gear moves.');update();
+      stop=loop(root,seconds=>{
+        names.forEach(name=>{
+          const part=lock[name],goal=part.at*360/count(),state=clue(name);
+          part.shown=calm?goal:part.shown+(goal-part.shown)*Math.min(1,seconds*14);
+          if(state==='Turning'&&!calm)part.spin+=seconds*150;
+          const shake=calm||!['Hot','Warm'].includes(state)?0:Math.sin(performance.now()/(state==='Hot'?35:90))*(state==='Hot'?7:3);
+          $(`[data-dial="${name}"]`).setAttribute('transform',`rotate(${part.shown.toFixed(2)})`);$(`[data-gear="${name}"]`).setAttribute('transform',`rotate(${(part.spin+shake).toFixed(2)})`);
+        });
+        if(!lock.open&&names.every(name=>!distance(name))){lock.held+=seconds;if(lock.held>=holdTime){lock.open=true;stage.dataset.state='won';say(`Open, after ${lock.turns} turns.`,true);update();}}
+        if(lock.open)lock.slide=calm?1:Math.min(1,lock.slide+seconds*1.6);
+        $('[data-bolt]').setAttribute('transform',`translate(0 ${-132*lock.slide})`);
+      });
+    }
+    let drag=null;
+    const locate=event=>{const box=svg.getBoundingClientRect(),x=(event.clientX-box.left)*480/box.width-194,y=(event.clientY-box.top)*360/box.height-180;return {far:Math.hypot(x,y),angle:Math.atan2(x,-y)*180/Math.PI};};
+    stage.addEventListener('pointerdown',event=>{const spot=locate(event);if(spot.far>152||spot.far<34)return;drag={name:spot.far>93?'green':'red',angle:spot.angle,rest:0};stage.setPointerCapture(event.pointerId);});
+    stage.addEventListener('pointermove',event=>{
+      if(!drag)return;const angle=locate(event).angle;let change=angle-drag.angle;if(change>180)change-=360;if(change<-180)change+=360;
+      drag.angle=angle;drag.rest+=change;const step=360/count(),by=Math.round(drag.rest/step);if(by){drag.rest-=by*step;turn(drag.name,by);}
+    });
+    ['pointerup','pointercancel'].forEach(type=>stage.addEventListener(type,()=>{drag=null;}));
+    $('[data-lock]').addEventListener('keydown',event=>{const key={q:['green',-1],e:['green',1],a:['red',-1],d:['red',1]}[event.key.toLowerCase()];if(!key||event.ctrlKey||event.metaKey||event.altKey)return;event.preventDefault();turn(...key);});
+    root.querySelectorAll('[data-turn]').forEach(button=>button.addEventListener('click',()=>turn(button.dataset.turn,Number(button.dataset.by))));
+    $('.lock-new').addEventListener('click',()=>{fresh();stage.focus({preventScroll:true});});
+    clipParts(root);
+    bind(root,settings,()=>{
+      fresh();
+      $('[data-reading]').textContent=settings.clue==='none'?`Without a clue there are ${count()**2} combinations to try. This is guessing, not a puzzle.`:settings.clue==='warm'?'Now every turn tells you something, even a wrong one. You can home in instead of trying each place.':settings.steps==='24'?'More positions add searching, not thinking. Try the warmer and colder clue here.':'Each dial answers on its own, so two small searches replace one large one.';
     });
   };
 
@@ -254,6 +354,7 @@
   };
 
   sketches['trace-and-time']='<rect width="330" height="130" fill="#151d2c"/><path d="M60 96C90 6 160 6 178 66S250 122 276 34" fill="none" stroke="#b99a45" stroke-width="7"/><path d="M60 96C90 6 160 6 178 66" fill="none" stroke="#58a6ff" stroke-width="7"/><path d="M60 96C68 72 78 54 90 42" fill="none" stroke="#ff4a4a" stroke-width="9" stroke-linecap="round"/><g fill="#fff"><circle cx="124" cy="29" r="9"/></g><circle cx="178" cy="66" r="12" fill="#8fe3ff"/><circle cx="236" cy="96" r="10" fill="#151d2c" stroke="#f1dc93" stroke-width="4"/>';
+  sketches.lockpicking='<rect width="330" height="130" fill="#222b33"/><circle cx="150" cy="65" r="58" fill="#6f9c8d"/><g fill="#efe3bd"><circle cx="109" cy="24" r="12"/><circle cx="109" cy="106" r="7"/><circle cx="191" cy="24" r="7"/><circle cx="191" cy="106" r="12"/></g><circle cx="150" cy="65" r="38" fill="#b9767a"/><circle cx="121" cy="65" r="9" fill="#efe3bd"/><circle cx="121" cy="65" r="5" fill="#ff4a4a"/><circle cx="150" cy="65" r="17" fill="#222b33"/><path d="M191 98L198 106L191 114L184 106Z" fill="#1fae62"/><circle cx="252" cy="92" r="20" fill="#3fd68a"/><circle cx="252" cy="92" r="8" fill="#222b33"/><rect x="238" y="12" width="28" height="48" rx="6" fill="#d9c48d"/>';
   sketches['mini-games']=['timing','rhythm','catch','memory'].map((id,i)=>`<g transform="translate(${10+i*80} 30)"><rect width="70" height="70" rx="12" fill="${['#ffe2dd','#e6e8ff','#e2f4ea','#fff0c9'][i]}"/><svg x="10" y="10" width="50" height="50" viewBox="0 0 100 100" color="#20233a">${skillArt[id]}</svg></g>`).join('');
   sketches['gameplay-types']=['platform','puzzle','strategy','racing','adventure','party'].map((id,i)=>`<svg x="${2+(i%3)*110}" y="${2+Math.floor(i/3)*64}" width="106" height="60" viewBox="0 0 200 124" preserveAspectRatio="xMidYMid slice">${types.find(t=>t[0]===id)[8]}</svg>`).join('');
 })();
