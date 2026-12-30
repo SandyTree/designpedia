@@ -5,7 +5,7 @@ async function open(slug,width=1440){const page=await browser.newPage({viewport:
 const set=(page,key,option)=>page.locator(`[data-set="${key}"][data-option="${option}"]`).click();
 const result=page=>page.locator('.trace-result');
 async function layout(width){
-  for(const slug of ['trace-and-time','mini-games','gameplay-types']){
+  for(const slug of ['trace-and-time','lockpicking','mini-games','gameplay-types']){
     const page=await open(slug,width);
     for(const button of await page.locator('[data-set]').all()){
       if(!await button.isVisible())continue;
@@ -35,6 +35,16 @@ async function traceByMouse(){
 async function clip(){
   const page=await open('trace-and-time');const buttons=page.locator('[data-seek]');assert.equal(await buttons.count(),6);await buttons.nth(5).click();
   await page.waitForFunction(()=>{const v=document.querySelector('.clip-parts video');return v.readyState>=2&&!v.seeking&&v.currentTime>12;});assert.ok((await page.locator('.clip-parts figcaption').textContent()).includes('Hogwarts Legacy'));await page.close();
+}
+async function lock(){
+  const page=await open('lockpicking');const stage=page.locator('.lock-stage'),state=name=>stage.getAttribute(name),clue=name=>page.locator(`[data-clue="${name}"]`).textContent();
+  await stage.focus();for(let i=Number(await state('data-green'));i>0;i--){assert.equal(await clue('green'),'Still');await page.keyboard.press('e');}
+  assert.equal(await clue('green'),'Turning');for(let i=8-Number(await state('data-red'));i>0;i--)await page.keyboard.press('a');assert.equal(await clue('red'),'Turning');assert.equal(await state('data-state'),'playing');
+  await page.locator('.lock-stage[data-state="won"]').waitFor({timeout:6000});assert.match(await result(page).textContent(),/^Open, after \d+ turns\.$/);
+  await set(page,'clue','warm');await set(page,'steps','24');assert.equal(await state('data-state'),'playing');for(let i=Number(await state('data-green'));i>1;i--)await page.locator('[data-turn="green"][data-by="1"]').click();assert.equal(await clue('green'),'Hot');
+  await set(page,'steps','8');const box=await page.locator('.lock-stage svg').boundingBox(),spot=(r,deg)=>[box.x+(194+r*Math.sin(deg*Math.PI/180))*box.width/480,box.y+(180-r*Math.cos(deg*Math.PI/180))*box.height/360];
+  await page.mouse.move(...spot(118,0));await page.mouse.down();for(let d=0;d<=90;d+=10)await page.mouse.move(...spot(118,d));await page.mouse.up();assert.equal(await page.locator('[data-dial="green"]').getAttribute('data-at'),'2');assert.equal(await page.locator('[data-dial="red"]').getAttribute('data-at'),'0');
+  await page.locator('[data-seek]').nth(3).click();await page.waitForFunction(()=>{const v=document.querySelector('.clip-parts video');return v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-60)<1;});assert.equal(await page.evaluate(()=>document.querySelector('.clip-parts video').muted),false);await page.close();
 }
 async function timing(){
   const page=await open('mini-games');await page.locator('.mini-start').click();
@@ -68,11 +78,11 @@ async function count(){
 async function types(){
   const page=await open('gameplay-types');assert.equal(await page.locator('[data-type]:visible').count(),12);await set(page,'group','explore');assert.equal(await page.locator('[data-type]:visible').count(),2);assert.equal(await page.locator('.play-detail h3').textContent(),'Adventure');
   assert.equal(await page.locator('[data-type]:visible button[aria-pressed="true"]').count(),1);await set(page,'aim','Final Fantasy');assert.equal(await page.locator('[data-fun][data-on="true"]').count(),6);
-  await page.goto(base+'#/topics/'+encodeURIComponent('Game design'));await page.getByRole('heading',{name:'Game design',exact:true,level:1}).waitFor();assert.equal(await page.locator('.pattern-card').count(),4);await page.close();
+  await page.goto(base+'#/topics/'+encodeURIComponent('Game design'));await page.getByRole('heading',{name:'Game design',exact:true,level:1}).waitFor();assert.equal(await page.locator('.pattern-card').count(),5);await page.close();
 }
 try{
-  await Promise.all([layout(1440),layout(390),layout(320),clip(),types(),count()]);
+  await Promise.all([layout(1440),layout(390),layout(320),clip(),types(),count(),lock()]);
   await Promise.all([traceWins(),traceLoses(),traceByMouse()]);
   await Promise.all([timing(),mash(),memory()]);await Promise.all([rhythm(),catching()]);
-  assert.deepEqual(errors,[]);console.log('PASS: spell tracing by keyboard and mouse, six mini games played to the end, gameplay types and the source clip.');
+  assert.deepEqual(errors,[]);console.log('PASS: spell tracing by keyboard and mouse, the lock, six mini games played to the end, gameplay types and the source clip.');
 }finally{await browser.close();}

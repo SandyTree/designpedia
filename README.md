@@ -63,7 +63,7 @@ The “Updated” date on each page comes from Git history. Run `npm run dates` 
 
 ## Attribution
 
-Article references are linked in the interface. Explanations and illustrative demos were prepared for Designpedia; there are no personal records, and no imported third-party screenshots except the credited website previews in Design worth studying and one game recording in Trace-and-time mini game (see `MEDIA_CREDITS.md`). The private design references consulted during development are not included in this repository.
+Article references are linked in the interface. Explanations and illustrative demos were prepared for Designpedia; there are no personal records, and no imported third-party screenshots except the credited website previews in Design worth studying and two game recordings, in Trace-and-time mini game and Lockpicking mini game (see `MEDIA_CREDITS.md`). The private design references consulted during development are not included in this repository.
 
 The interface uses a small subset of Hugeicons free Stroke Rounded icons, distributed under the MIT license; see `THIRD_PARTY_NOTICES.md`.
 
@@ -105,4 +105,4 @@ The Resources collection also holds a gallery, Design worth studying, and three 
 
 Before adding an entry, search for its idea and other names first, and extend the existing entry if there is one. When two entries are combined, add the old slug to `moved` in `app.js` so that links and bookmarks still work. `npm test` fails when two entries share a title.
 
-`games-content.js`, `games-demos.js` and `games.css` hold the Game design entries Trace-and-time mini game, Mini games, and Types of gameplay. To add a mini game, add one to `games` in `games-demos.js` with a `play(stage,done)` function and a drawing in `skillArt`. To add a gameplay type, add a row to `types`. All playable art is original. `tests/games-browser.mjs` plays every game to the end.
+`games-content.js`, `games-demos.js` and `games.css` hold the Game design entries Trace-and-time mini game, Lockpicking mini game, Mini games, and Types of gameplay. To add a mini game, add one to `games` in `games-demos.js` with a `play(stage,done)` function and a drawing in `skillArt`. To add a gameplay type, add a row to `types`. All playable art is original. `tests/games-browser.mjs` plays every game to the end.

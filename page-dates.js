@@ -101,6 +101,7 @@ window.DesignpediaDates={
   'lewis-model':'2026-12-23',
   'life-sized-prototype':'2026-12-22',
   'link-tracking':'2026-12-22',
+  'lockpicking':'2026-12-30',
   'look-alike-think-alike':'2026-12-23',
   'mash-up':'2026-12-22',
   'masking-effect':'2026-12-22',
