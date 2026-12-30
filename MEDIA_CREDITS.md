@@ -23,6 +23,10 @@ Short, silent screen recordings and stills shown in Design worth studying. Recor
 
 Every award uses an original drawing from `covers.js`, not pictures from its site.
 
+## Game recording
+
+`assets/games/spell-tracing.mp4` and `.jpg` show the spell-learning mini game (Alohomora) from *Hogwarts Legacy*, developed by Avalanche Software and published by Warner Bros. Games. The site owner recorded it on PC in December 2026. It is trimmed to 14 seconds, scaled, and silent, and is used to explain the design pattern. The game and its artwork belong to their owners, and no permission has been obtained. Remove it if a rights holder asks.
+
 ## Film example
 
 *How to Train Your Dragon* (2010), © DreamWorks Animation. The site uses the Movieclips YouTube player after a deliberate play action, with direct original links. No video files are copied or hosted.
